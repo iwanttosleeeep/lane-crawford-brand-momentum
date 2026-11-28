@@ -1,0 +1,96 @@
+{
+  "run_fingerprint": "16f090caa073b28584e1ba03a75d5b0cb9b256c56f713bec697d36d08b8c70ba",
+  "sample": "outputs/images/sample_manifest.csv",
+  "sample_sha256": "34a39dd2b5829aa7b13edd5e9b7f285966757322a769f9124ffd056f6cea939d",
+  "brands": "brands.csv",
+  "brands_sha256": "1684489c41d5a8aa2b60987a519a94111f49bf0c779e4ab2677d4878fd7b7f3e",
+  "rows": 5863,
+  "library": "EasyOCR (JaidedAI)",
+  "languages": [
+    "en"
+  ],
+  "gpu": false,
+  "detector": {
+    "file": "craft_mlt_25k.pth",
+    "sha256": "4a5efbfb48b4081100544e75e1e2b57f8de3d84f213004b14b85fd4b3748db17",
+    "network": "CRAFT"
+  },
+  "recognizer": {
+    "file": "english_g2.pth",
+    "sha256": "e2272681d9d67a04e2dff396b6e95077bc19001f8f6d3593c307b9852e1c29e8",
+    "network": "CRNN english_g2"
+  },
+  "preprocessing": "PIL open -> convert('RGB') (no EXIF transpose, no resize by us); detector gets RGB, recogniser gets cv2 RGB2GRAY; EasyOCR resizes internally (canvas_size, mag_ratio)",
+  "detect": {
+    "min_size": 20,
+    "text_threshold": 0.7,
+    "low_text": 0.4,
+    "link_threshold": 0.4,
+    "canvas_size": 2560,
+    "mag_ratio": 1.0,
+    "slope_ths": 0.1,
+    "ycenter_ths": 0.5,
+    "height_ths": 0.5,
+    "width_ths": 0.5,
+    "add_margin": 0.1,
+    "reformat": false,
+    "optimal_num_chars": null,
+    "threshold": 0.2,
+    "bbox_min_score": 0.2,
+    "bbox_min_size": 3,
+    "max_candidates": 0
+  },
+  "recognize": {
+    "decoder": "greedy",
+    "beamWidth": 5,
+    "batch_size": 1,
+    "workers": 0,
+    "allowlist": null,
+    "blocklist": null,
+    "detail": 1,
+    "rotation_info": null,
+    "paragraph": false,
+    "contrast_ths": 0.1,
+    "adjust_contrast": 0.5,
+    "filter_ths": 0.003,
+    "y_ths": 0.5,
+    "x_ths": 1.0,
+    "reformat": false,
+    "output_format": "standard"
+  },
+  "min_confidence": 0.3,
+  "retained_region_rule": "conf >= min_confidence and text has >= 1 alphanumeric character",
+  "brand_match": "whole-word phrase match of normalise(brand_name) in normalise(' '.join(retained texts))",
+  "workers": 4,
+  "threads_per_worker": 4,
+  "chunk": 25,
+  "versions": {
+    "easyocr": "1.7.2",
+    "torch": "2.14.0+cpu",
+    "torchvision": "0.29.0+cpu",
+    "opencv-python-headless": "4.11.0.86",
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "pyarrow": "25.0.1",
+    "Pillow": "12.3.0"
+  },
+  "python": "3.10.11",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "elapsed_seconds_this_invocation": 13251.5,
+  "summary": {
+    "images_with_text": 2285,
+    "images_with_brand_mention": 507,
+    "raw_regions": 17181,
+    "retained_regions": 11146,
+    "retained_chars": 95285,
+    "raw_confidence_quantiles": {
+      "0.1": 0.032805997280470504,
+      "0.25": 0.16612636371412035,
+      "0.5": 0.5940717528062581,
+      "0.75": 0.9456758465809436,
+      "0.9": 0.9992822058265259
+    }
+  },
+  "output_sha256": "c9ac3929f7c4bee35e07c9b37b719efe631f8e2d4c480f38554fcd63bf0368ef"
+}

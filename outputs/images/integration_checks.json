@@ -1,0 +1,102 @@
+{
+  "checks": {
+    "sample_rows": 5863,
+    "sample_brands": 30,
+    "grid_rows": 750,
+    "grid_months": "2024-11 to 2026-11 (25)",
+    "sum_n_images": 5863,
+    "clip_rows": 5863,
+    "clip_missing_image_ids": 0,
+    "clip_feature_columns": 520,
+    "yolo_rows": 5863,
+    "yolo_missing_image_ids": 0,
+    "yolo_feature_columns": 81,
+    "ocr_rows": 5863,
+    "ocr_missing_image_ids": 0,
+    "ocr_feature_columns": 6,
+    "missing_brand_months": 15,
+    "missing_brand_month_list": {
+      "bang-olufsen": [
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02"
+      ],
+      "jo-malone-london": [
+        "2024-12"
+      ],
+      "marshall": [
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03"
+      ],
+      "nothing": [
+        "2025-11"
+      ],
+      "stanley": [
+        "2024-11",
+        "2024-12"
+      ],
+      "teenage-engineering": [
+        "2025-05"
+      ],
+      "trudon": [
+        "2025-03"
+      ]
+    },
+    "nan_only_where_no_valid_images": true,
+    "all_images_within_assigned_month": true,
+    "latest_image_timestamp": "2026-11-22T09:01:27Z",
+    "origin_rows": 570,
+    "origin_rows_full_3_month_window": 548,
+    "origin_rows_current_month_missing": 8,
+    "origin_rows_no_images_in_window": 5,
+    "origin_rows_incomplete_window_list": [
+      "bang-olufsen 2025-01 (0/3 months)",
+      "bang-olufsen 2025-02 (0/3 months)",
+      "bang-olufsen 2025-03 (1/3 months)",
+      "bang-olufsen 2025-04 (2/3 months)",
+      "jo-malone-london 2025-01 (2/3 months)",
+      "jo-malone-london 2025-02 (2/3 months)",
+      "marshall 2025-01 (0/3 months)",
+      "marshall 2025-02 (0/3 months)",
+      "marshall 2025-03 (0/3 months)",
+      "marshall 2025-04 (1/3 months)",
+      "marshall 2025-05 (2/3 months)",
+      "nothing 2025-11 (2/3 months)",
+      "nothing 2025-12 (2/3 months)",
+      "nothing 2026-01 (2/3 months)",
+      "stanley 2025-01 (1/3 months)",
+      "stanley 2025-02 (2/3 months)",
+      "teenage-engineering 2025-05 (2/3 months)",
+      "teenage-engineering 2025-06 (2/3 months)",
+      "teenage-engineering 2025-07 (2/3 months)",
+      "trudon 2025-03 (2/3 months)",
+      "trudon 2025-04 (2/3 months)",
+      "trudon 2025-05 (2/3 months)"
+    ],
+    "recompute_brand_months": 25,
+    "recompute_max_abs_error": 0.0,
+    "output_columns": 622,
+    "partial_months_flagged": [
+      "2026-11"
+    ]
+  },
+  "inputs": {
+    "sample_manifest.csv": "34a39dd2b5829aa7b13edd5e9b7f285966757322a769f9124ffd056f6cea939d",
+    "sample_coverage.csv": "e6f2a5fa875fe6886ca47b5121b081408db2349ea90ae62a288a86535183f28c",
+    "clip_features.parquet": "9332165c1d7eea06972f48c802db5858381d7b8733358e2c4046e003daeef61e",
+    "yolo_features.parquet": "6609bd86e12f1bd8e2ba00a6ae6e3c70a7b59b054006a7aa8f940220b66c97c0",
+    "ocr_features.parquet": "c9ac3929f7c4bee35e07c9b37b719efe631f8e2d4c480f38554fcd63bf0368ef",
+    "brands": "1684489c41d5a8aa2b60987a519a94111f49bf0c779e4ab2677d4878fd7b7f3e"
+  },
+  "outputs": {
+    "outputs/images/monthly_image_features.parquet": "67eff27ccd1c1083f2c157ef406849b8ce3ccf6ea0804d7fdc99f003708064d0",
+    "outputs/images/origin_image_availability.csv": "ac91e357943d162826ce995c132f077d8af96340aff6247bb06df64edf78d8c9"
+  },
+  "python": "3.10.11",
+  "pandas": "2.2.3",
+  "numpy": "2.1.3"
+}

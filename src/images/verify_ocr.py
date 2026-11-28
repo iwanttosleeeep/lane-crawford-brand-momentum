@@ -2,8 +2,8 @@
 
 Checks: exact image_id order/uniqueness vs sample; schema, dtypes, value ranges and
 internal consistency; every feature re-derived from the cached raw regions; output hash;
-a fresh re-inference of deterministic QC images (repeatability); and equivalence of the
-wrapper used in extract_ocr.py with EasyOCR's public ``Reader.readtext(file_path)``.
+a fresh re-inference of deterministic QC images (repeatability); and agreement (boxes must match;
+regions and features reported) of extract_ocr.py with EasyOCR's public ``Reader.readtext(file_path)``.
 Writes ``ocr_qc.csv`` (numbers only) and ``ocr_checks.json`` next to the table.
 
     python src/images/verify_ocr.py --images-root "<extracted images root>"
@@ -11,6 +11,7 @@ Writes ``ocr_qc.csv`` (numbers only) and ``ocr_checks.json`` next to the table.
 
 import argparse
 import json
+import os
 import shutil
 import sys
 import tempfile
@@ -32,7 +33,18 @@ def main():
     p.add_argument("--brands", type=Path, default=Path("brands.csv"))
     p.add_argument("--cache", type=Path, default=Path(".model-cache"))
     p.add_argument("--n-qc", type=int, default=16)
+    p.add_argument("--qc-tmp", type=Path,
+                   help="ASCII-only folder for the temporary copies passed to readtext(file_path); "
+                        "cv2.imread cannot open non-ASCII Windows paths. Default: system temp if its path "
+                        "is ASCII, else %%PUBLIC%%")
     args = p.parse_args()
+    qc_tmp_parent = args.qc_tmp
+    if qc_tmp_parent is None:
+        qc_tmp_parent = Path(tempfile.gettempdir())
+        if not str(qc_tmp_parent).isascii() and os.environ.get("PUBLIC", "").isascii():
+            qc_tmp_parent = Path(os.environ["PUBLIC"])
+    if not str(qc_tmp_parent).isascii():
+        raise SystemExit(f"--qc-tmp must be an ASCII-only path, got {qc_tmp_parent}")
     sample_path = args.sample or args.output / "sample_manifest.csv"
     sample = pd.read_csv(sample_path, dtype=str, keep_default_na=False)
     brands = pd.read_csv(args.brands, dtype=str, keep_default_na=False)
@@ -75,39 +87,73 @@ def main():
     reader = easyocr.Reader(LANGUAGES, gpu=False, model_storage_directory=str(args.cache / "easyocr"),
                             user_network_directory=str(args.cache / "easyocr"),
                             download_enabled=False, verbose=False)
-    rows, same_regions, same_official = [], 0, 0
-    tmp = Path(tempfile.mkdtemp(prefix="ocrqc_"))
+    def key(regions):
+        return [(r["text"], round(r["conf"], 4)) for r in regions]
+
+    def boxes(regions):
+        return [[[round(x, 2), round(y, 2)] for x, y in r["box"]] for r in regions]
+
+    import cv2
+    from PIL import Image
+    readtext_kwargs = {k: v for k, v in {**DETECT_SETTINGS, **RECOGNIZE_SETTINGS}.items()
+                       if k not in {"reformat", "optimal_num_chars"}}
+    rows = []
+    tmp = Path(tempfile.mkdtemp(prefix="ocrqc_", dir=qc_tmp_parent))
     try:
         for i in chosen:
-            image_id = sample.at[i, "image_id"]
+            image_id, slug = sample.at[i, "image_id"], sample.at[i, "slug"]
             cached = records[i]
             fresh = ocr_image(reader, args.images_root / image_id)
-            same = [(r["text"], round(r["conf"], 4)) for r in fresh["regions"]] == \
-                   [(r["text"], round(r["conf"], 4)) for r in cached["regions"]]
-            same_regions += same
             # EasyOCR's own file-path API (ASCII temp copy so cv2.imread can open it).
             ascii_copy = tmp / f"img{i}.jpg"
             shutil.copyfile(args.images_root / image_id, ascii_copy)
-            official = reader.readtext(str(ascii_copy), **{k: v for k, v in {**DETECT_SETTINGS, **RECOGNIZE_SETTINGS}.items()
-                                                           if k not in {"reformat", "optimal_num_chars"}})
-            official_regions = [(str(t), round(float(c), 4)) for _, t, c in official]
-            same_official += official_regions == [(r["text"], round(r["conf"], 4)) for r in fresh["regions"]]
+            official = reader.readtext(str(ascii_copy), **readtext_kwargs)
+            official_rec = dict(width=fresh["width"], height=fresh["height"],
+                                regions=[dict(box=[[float(x), float(y)] for x, y in b], text=str(t), conf=float(c))
+                                         for b, t, c in official])
+            with Image.open(ascii_copy) as im:
+                grey_ours = cv2.cvtColor(np.asarray(im.convert("RGB")), cv2.COLOR_RGB2GRAY).astype(int)
+            grey_official = cv2.imread(str(ascii_copy), cv2.IMREAD_GRAYSCALE).astype(int)
+            f_ours = derive_features(fresh, brand_of[slug])
+            f_off = derive_features(official_rec, brand_of[slug])
             f = table.loc[i]
-            rows.append(dict(image_id=image_id, slug=sample.at[i, "slug"], ocr_n_regions_all=int(f.ocr_n_regions_all),
-                             ocr_n_regions=int(f.ocr_n_regions), ocr_n_chars=int(f.ocr_n_chars),
-                             ocr_has_brand_mention=int(f.ocr_has_brand_mention),
-                             rerun_identical=int(same), official_readtext_identical=int(official_regions ==
-                             [(r["text"], round(r["conf"], 4)) for r in fresh["regions"]])))
+            rows.append(dict(
+                image_id=image_id, slug=slug, ocr_n_regions_all=int(f.ocr_n_regions_all),
+                ocr_n_regions=int(f.ocr_n_regions), ocr_n_chars=int(f.ocr_n_chars),
+                ocr_has_brand_mention=int(f.ocr_has_brand_mention),
+                rerun_identical=int(key(fresh["regions"]) == key(cached["regions"])
+                                    and boxes(fresh["regions"]) == boxes(cached["regions"])),
+                official_grey_max_abs_diff=int(np.abs(grey_ours - grey_official).max()),
+                official_boxes_identical=int(boxes(official_rec["regions"]) == boxes(fresh["regions"])),
+                official_regions_identical=int(key(official_rec["regions"]) == key(fresh["regions"])),
+                official_features_identical=int(all(abs(f_ours[c] - f_off[c]) < 1e-9 for c in FEATURE_COLUMNS)),
+                official_n_regions=f_off["ocr_n_regions"], official_n_chars=f_off["ocr_n_chars"],
+                official_has_brand_mention=f_off["ocr_has_brand_mention"]))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
-    pd.DataFrame(rows).to_csv(args.output / "ocr_qc.csv", index=False, lineterminator="\n")
-    checks.update(qc_images=len(chosen), qc_rerun_identical=same_regions, qc_official_readtext_identical=same_official)
+    qc = pd.DataFrame(rows)
+    qc.to_csv(args.output / "ocr_qc.csv", index=False, lineterminator="\n")
+    checks.update(
+        qc_images=len(chosen),
+        qc_rerun_identical=int(qc.rerun_identical.sum()),
+        qc_official_boxes_identical=int(qc.official_boxes_identical.sum()),
+        qc_official_regions_identical=int(qc.official_regions_identical.sum()),
+        qc_official_features_identical=int(qc.official_features_identical.sum()),
+        qc_official_has_text_agree=int(((qc.ocr_n_regions > 0) == (qc.official_n_regions > 0)).sum()),
+        qc_official_brand_mention_agree=int((qc.ocr_has_brand_mention == qc.official_has_brand_mention).sum()),
+        qc_official_max_abs_diff_n_regions=int((qc.ocr_n_regions - qc.official_n_regions).abs().max()),
+        qc_official_grey_max_abs_diff=int(qc.official_grey_max_abs_diff.max()),
+        qc_official_note=("readtext(file_path) decodes the recogniser's grey image with cv2.imread(IMREAD_GRAYSCALE); "
+                          "extract_ocr.py uses cvtColor(PIL RGB, RGB2GRAY). Detector input is the same RGB array, so "
+                          "boxes must match; recognition confidences may shift slightly."))
     checks["rows"] = len(table)
     checks["output_sha256"] = run["output_sha256"]
     (args.output / "ocr_checks.json").write_text(json.dumps(checks, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(checks, indent=2))
-    if same_regions != len(chosen) or same_official != len(chosen):
-        raise SystemExit("QC re-inference differed; see ocr_qc.csv")
+    if checks["qc_rerun_identical"] != len(chosen):
+        raise SystemExit("Fresh re-inference differed from the cache; see ocr_qc.csv")
+    if checks["qc_official_boxes_identical"] != len(chosen):
+        raise SystemExit("Detected boxes differ from EasyOCR readtext(file_path); see ocr_qc.csv")
 
 
 if __name__ == "__main__":

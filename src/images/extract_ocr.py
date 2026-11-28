@@ -119,11 +119,14 @@ def _init_worker(model_dir, threads):
 
 
 def ocr_image(reader, path):
-    """Equivalent of ``reader.readtext(path)`` for a file path, without OpenCV path decoding.
+    """``reader.readtext`` (detect + recognize) on a PIL-decoded image, without OpenCV path decoding.
 
-    PIL decodes the file to RGB exactly as in C's pipeline (no EXIF rotation). EasyOCR's
-    detector receives the RGB array and its recogniser the matching grey image, as in
-    EasyOCR's own file-path branch. This avoids cv2.imread failing on non-ASCII paths.
+    PIL decodes the file to RGB exactly as in C's pipeline (no EXIF rotation); this is the
+    same RGB array EasyOCR's file-path branch gives the detector. The recogniser gets
+    ``cv2.cvtColor(rgb, RGB2GRAY)``; EasyOCR's file-path branch instead decodes grey directly
+    (``cv2.imread(..., IMREAD_GRAYSCALE)``), which can differ by a few grey levels and so
+    shift some recognition confidences slightly (quantified by verify_ocr.py). This avoids
+    cv2.imread failing on non-ASCII paths.
     """
     import cv2
     from PIL import Image
