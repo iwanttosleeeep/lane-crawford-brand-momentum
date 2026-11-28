@@ -1,0 +1,17 @@
+image_id,slug,ocr_n_regions_all,ocr_n_regions,ocr_n_chars,ocr_has_brand_mention,rerun_identical,official_grey_max_abs_diff,official_boxes_identical,official_regions_identical,official_features_identical,official_n_regions,official_n_chars,official_has_brand_mention
+aesop/DF-UIQWsPPt_0.jpg,aesop,0,0,0,0,1,11,1,1,1,0,0,0
+anyahindmarch/DZfeea2DAjZ_0.jpg,anya-hindmarch,0,0,0,0,1,8,1,1,1,0,0,0
+artemide_lighting/DWEqGpyiA5-_0.jpg,artemide,0,0,0,0,1,8,1,1,1,0,0,0
+assouline/DPjRYaCDKAJ_0.jpg,assouline,10,2,11,1,1,4,1,0,1,2,11,1
+astierdevillatte/DQMWSChjMp7_0.jpg,astier-de-villatte,0,0,0,0,1,3,1,1,1,0,0,0
+baccarat/DcJWBXysDWZ_0.jpg,baccarat,0,0,0,0,1,6,1,1,1,0,0,0
+bangolufsen/DKreO15tO08_0.jpg,bang-olufsen,4,2,2,0,1,3,1,1,1,2,2,0
+buccellatimilan/DWWGCITCAkm_0.jpg,buccellati,0,0,0,0,1,8,1,1,1,0,0,0
+christofle/DHTv3B8tNdK_0.jpg,christofle,1,0,0,0,1,10,1,1,1,0,0,0
+flos/DE1029mOxeU_0.jpg,flos,0,0,0,0,1,5,1,1,1,0,0,0
+fortnums/DRwcaCSDQti_0.jpg,fortnum-mason,33,26,153,0,1,24,1,0,0,25,144,0
+frette/DfXT6fZDPWr_0.jpg,frette,2,2,2,0,1,2,1,1,1,2,2,0
+hermanmiller/DZ47sn4lpuQ_0.jpg,herman-miller,3,3,34,0,1,14,1,0,1,3,34,0
+jellycat/DWB0-2JDDdG_0.jpg,jellycat,6,4,27,0,1,5,1,0,1,4,27,0
+jomalonelondon/DY3q3p0DloL_0.jpg,jo-malone-london,2,0,0,0,1,9,1,0,1,0,0,0
+knoll/DWXxDxCFKvv_0.jpg,knoll,0,0,0,0,1,2,1,1,1,0,0,0

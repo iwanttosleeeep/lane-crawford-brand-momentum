@@ -1,0 +1,16 @@
+{
+  "schema_and_consistency": "passed",
+  "rederived_from_cache_max_abs_diff": 2.5180961094051213e-08,
+  "qc_images": 16,
+  "qc_rerun_identical": 16,
+  "qc_official_boxes_identical": 16,
+  "qc_official_regions_identical": 11,
+  "qc_official_features_identical": 15,
+  "qc_official_has_text_agree": 16,
+  "qc_official_brand_mention_agree": 16,
+  "qc_official_max_abs_diff_n_regions": 1,
+  "qc_official_grey_max_abs_diff": 24,
+  "qc_official_note": "readtext(file_path) decodes the recogniser's grey image with cv2.imread(IMREAD_GRAYSCALE); extract_ocr.py uses cvtColor(PIL RGB, RGB2GRAY). Detector input is the same RGB array, so boxes must match; recognition confidences may shift slightly.",
+  "rows": 5863,
+  "output_sha256": "c9ac3929f7c4bee35e07c9b37b719efe631f8e2d4c480f38554fcd63bf0368ef"
+}

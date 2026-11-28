@@ -32,6 +32,8 @@ This predicts the change between the **next three months** and **previous three 
 | **Google Trends collection scripts** | [src/trends/README.md](src/trends/README.md) | Original Worldwide collection/recheck/finalisation provenance and the separate resumable HK collector |
 | **HK Trends supplement** | [outputs/trends/hk_trends_monthly.csv](outputs/trends/hk_trends_monthly.csv) | 30 brands, 60 months; HK-specific sparse series with an explicit Baccarat topic exception |
 | **New-brand CLIP/YOLO features** | [outputs/new_brands/images/README.md](outputs/new_brands/images/README.md) | A's 280-image handoff for four candidates; never used for training or tuning |
+| **D: OCR + monthly image features** | [outputs/images/ocr_notes.md](outputs/images/ocr_notes.md) | `ocr_features.parquet`, `monthly_image_features.parquet` (750 slug x month rows); schema in [feature_dictionary.md](outputs/images/feature_dictionary.md), checks in [integration_checks.md](outputs/images/integration_checks.md) |
+| **D supplement: post activity** | [outputs/instagram/README.md](outputs/instagram/README.md) | `monthly_post_activity.csv`; engagement columns are descriptive only (point-in-time rule) |
 | **Other collection code** | See src/collection/README.md | Earlier Lane Crawford catalogue/brand-selection scripts remain to be restored |
 
 **Instagram dataset:** 22,850 downloaded images across 30 brands. See the included manifest for image metadata.
