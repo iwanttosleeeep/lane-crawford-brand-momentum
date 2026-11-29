@@ -1,0 +1,16 @@
+{
+  "arms": [
+    "image_only",
+    "trends_clip",
+    "trends_clip_yolo",
+    "trends_clip_yolo_ocr",
+    "trends_only",
+    "trends_semantic"
+  ],
+  "n_boot": 1000,
+  "seed": 2026,
+  "interval": [
+    2.5,
+    97.5
+  ]
+}

@@ -1,0 +1,4 @@
+split,rows,origins,note
+out_of_fold,90,"2025-10, 2025-12, 2026-02",Only the three designated validation months have a purged OOF fit. Other training origins have no out-of-fold prediction.
+test,90,2026-05..2026-07,"Locked backtest, scored once."
+future,90,"2026-08, 2026-09, 2026-10",No observed target yet.

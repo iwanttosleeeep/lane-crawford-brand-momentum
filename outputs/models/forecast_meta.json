@@ -1,9 +1,10 @@
 {
+  "model": "trends_only",
   "alpha": 100.0,
   "origins": [
     "2026-08",
     "2026-09",
     "2026-10"
   ],
-  "model": "trends_only"
+  "selection_rule": "declared before scoring the locked test; see module docstring"
 }

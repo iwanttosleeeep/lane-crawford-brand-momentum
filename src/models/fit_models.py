@@ -17,6 +17,7 @@ Run from the repository root after build_panel.py:
 
 import json
 import os
+import re
 
 import numpy as np
 import pandas as pd
@@ -36,11 +37,20 @@ os.makedirs(OUT, exist_ok=True)
 panel = pd.read_parquet(f"{OUT}/panel.parquet")
 
 TREND = ["lag_0", "lag_1", "lag_2", "roll3", "roll6", "growth_1", "growth_2", "growth_3"]
-CLIP = [c for c in panel.columns if c.startswith("clip_") and not c.startswith("clip_sem_")]
+# Exactly the 512 raw embedding dimensions. clip_visual_change and
+# clip_sem_* live in the separate semantic comparison, never in this block.
+CLIP = sorted(c for c in panel.columns if re.fullmatch(r"clip_\d{3}", c))
 SEM = sorted(c for c in panel.columns if c.startswith("clip_sem_"))
 YOLO = sorted(c for c in panel.columns if c.startswith("yolo_"))
 OCR = sorted(c for c in panel.columns if c.startswith("ocr_"))
 CHANGE = ["clip_visual_change"]
+
+# Contract check: the block sizes the README fixes. A prefix filter can silently
+# pick up extra columns, so assert instead of trusting the filter.
+assert len(TREND) == 8, len(TREND)
+assert len(CLIP) == 512, f"CLIP block must be 512 raw dims, got {len(CLIP)}"
+assert "clip_visual_change" not in CLIP
+assert len(SEM) == 8, len(SEM)
 
 VAL_ORIGINS = ["2025-10", "2025-12", "2026-02"]
 ALPHAS = [0.1, 1.0, 10.0, 100.0, 1000.0, 10000.0]
@@ -176,8 +186,37 @@ for c in img_cols:
 pd.DataFrame(screen).sort_values("spearman_with_target").to_csv(
     f"{OUT}/univariate_screen.csv", index=False)
 
+# Part B benchmarks delivered separately: growth continuation and pretrained
+# Chronos. They are NOT matched-data visual ablations, so they are labelled.
+BENCH = {
+    "outputs/trends/baseline_predictions_extension.csv": "B_growth_continuation",
+    "outputs/trends/pretrained_ts_predictions.csv": "B_chronos_t5_small",
+}
+bench_rows = []
+for path, name in BENCH.items():
+    if not os.path.exists(path):
+        continue
+    b = pd.read_csv(path)
+    if "model" in b.columns:
+        b = b[b["model"] == b["model"].iloc[0]]
+    sp = {m: float(spearmanr(g.y_true, g.y_pred).statistic)
+          for m, g in b.groupby("origin_month")}
+    bench_rows.append({
+        "model": name, "n_predictors": 0, "pca_components": 0, "alpha": float("nan"),
+        "cv_mae": float("nan"),
+        "test_mae": round(float(np.mean(np.abs(b.y_pred - b.y_true))), 4),
+        "spearman_2026-05": round(sp.get("2026-05", np.nan), 3),
+        "spearman_2026-06": round(sp.get("2026-06", np.nan), 3),
+        "spearman_2026-07": round(sp.get("2026-07", np.nan), 3),
+        "n_test": int(len(b)), "pred_sd": round(float(np.std(b.y_pred)), 4),
+    })
+bench_df = pd.DataFrame(bench_rows)
+
 res = pd.DataFrame(results).sort_values("test_mae")
 res.to_csv(f"{OUT}/model_comparison.csv", index=False)
+if len(bench_df):
+    pd.concat([res, bench_df]).sort_values("test_mae").to_csv(
+        f"{OUT}/model_comparison_with_benchmarks.csv", index=False)
 pd.concat(preds_all).to_csv(f"{OUT}/test_predictions.csv", index=False)
 pd.DataFrame(cv_log).to_csv(f"{OUT}/cv_grid.csv", index=False)
 

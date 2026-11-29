@@ -1,0 +1,2 @@
+comparison,predictors,post_activity_cols,alpha,cv_mae,test_mae,spearman_2026-05,spearman_2026-06,spearman_2026-07,pred_sd,n_test,note
+Trends + Instagram post activity,13,"n_posts_full, n_video_posts, share_video_posts, n_collab_posts, mean_hashtags",100.0,0.2518,0.2042,0.157,0.493,0.498,0.16,90,"Reported alongside, not merged into, the image-feature ladder."

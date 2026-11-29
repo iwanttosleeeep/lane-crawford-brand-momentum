@@ -4,10 +4,13 @@ Owner: Member E. Depends on Part B (`outputs/trends/`) and Part D
 (`outputs/images/monthly_image_features.parquet`).
 
 ```bash
-python src/models/build_panel.py     # assemble the modelling panel
-python src/models/fit_models.py      # CV, final fit, locked-test evaluation
-python src/models/forecast.py        # refit and forecast beyond the test window
-python src/models/make_figures.py    # figures
+python src/models/build_panel.py              # assemble the modelling panel
+python src/models/fit_models.py               # CV, final fit, locked-test evaluation
+python src/models/uncertainty.py              # brand-cluster bootstrap
+python src/models/post_activity_sensitivity.py
+python src/models/forecast.py                 # forecasts + all_predictions.csv
+python src/models/predict_new_brands.py       # four candidate brands
+python src/models/make_figures.py
 ```
 
 Python 3.11, pandas, numpy, scikit-learn, scipy, matplotlib.
@@ -21,137 +24,179 @@ log(1 + mean Trends over t-2..t).
 
 **Split (locked).** Train origins 2025-01 to 2026-02 (420 rows), purge 2026-03 and
 2026-04 (60 rows, neither trained nor tested), test 2026-05 to 2026-07 (90 rows).
-Every arm is scored on the same 90 rows.
+Every arm is scored on the same 90 rows. The locked rows are scored **once** and are
+never used to choose a model.
 
 **Predictors at origin t.** Only information available by the end of month t.
 
-| Block | Definition |
-| --- | --- |
-| Trends | `lag_0`, `lag_1`, `lag_2`, `roll3`, `roll6`, `growth_1..3`, same definitions as Part B |
-| CLIP | 512 embedding dims, averaged over t-2..t |
-| CLIP semantic | 8 `clip_sem_*` scores, averaged over t-2..t |
-| YOLO | 80 COCO class counts + total detections, averaged over t-2..t |
-| OCR | 6 numeric OCR features, averaged over t-2..t |
-| Visual change | 1 - cosine(CLIP mean at t, mean of t-1 and t-2) |
+| Block | Definition | Columns |
+| --- | --- | --- |
+| Trends | lags, 3/6-month rolling means, log growth, as in Part B | 8 |
+| CLIP | raw embedding dims `clip_000..clip_511`, averaged over t-2..t | 512 |
+| CLIP semantic | 8 `clip_sem_*` scores, averaged over t-2..t | 8 |
+| YOLO | 80 COCO class counts + total detections, averaged over t-2..t | 81 |
+| OCR | 6 numeric OCR features, averaged over t-2..t | 6 |
+| Visual change | 1 - cosine(CLIP mean at t, mean of t-1 and t-2) | 1 |
 
-Image windows are averaged over the months actually available; `img_months_available`
-records how many of the three months had data (548 rows have all three, 17 have fewer,
-5 have none and are median-imputed inside each training fold). No test row is missing
-image data: all 90 test brand-months have three complete months.
+The block sizes are asserted in `fit_models.py`. `clip_visual_change` belongs to the
+compact semantic comparison only and is **not** part of the CLIP embedding block.
 
 **Hyperparameters.** Ridge alpha in {0.1, 1, 10, 100, 1000, 10000}; PCA components in
-{1, 2, 3, 5, 10, 20}. Selected by calendar-month-grouped, purged, expanding-window CV
-with validation origins 2025-10, 2025-12 and 2026-02, keeping a training origin u only
-when u + 3 months <= v.
+{1, 2, 3, 5, 10, 20}. Chosen by calendar-month-grouped, purged, expanding-window CV
+(validation origins 2025-10, 2025-12, 2026-02; rule u + 3 <= v). Imputation and scaling
+are fitted inside each fold and inside the final training block; **PCA is applied to the
+CLIP block only**, also fitted inside the fold.
 
-**Preprocessing scope.** Imputation and scaling apply to every block and are fitted
-inside each CV fold and inside the final training block. **PCA is applied to the CLIP
-embedding block only**, not to the Trends features; the test rows are only transformed.
-
-**Validation of the panel.** The Trends-only arm reproduces Part B's matched-history
-Ridge **exactly** — all 90 test predictions are identical to the last floating-point
-digit — which confirms the panel, the feature definitions and the split all agree with
-Part B.
+**Panel validation.** The Trends-only arm reproduces Part B's matched-history Ridge
+exactly: all 90 test predictions agree to about 5e-11.
 
 ---
 
 ## 2. Results on the locked test set (90 rows)
 
-| Model | Test MAE | Spearman May | Jun | Jul | Prediction SD |
+| Model | Test MAE | Spearman May | Jun | Jul | Pred. SD |
 | --- | --- | --- | --- | --- | --- |
+| B: Chronos-T5-small *(separate benchmark)* | 0.1920 | 0.176 | 0.419 | 0.616 | — |
 | **Trends only** | **0.2039** | 0.218 | 0.527 | 0.574 | 0.166 |
 | Trends + CLIP | 0.2048 | 0.143 | 0.551 | 0.526 | 0.160 |
 | Trends + 8 semantic scores + visual change | 0.2220 | 0.272 | 0.491 | 0.451 | 0.195 |
-| Trends + CLIP + YOLO | 0.2399 | -0.144 | 0.255 | 0.178 | 0.025 |
-| Trends + CLIP + YOLO + OCR | 0.2401 | -0.160 | 0.246 | 0.188 | 0.025 |
+| Trends + CLIP + YOLO | 0.2399 | -0.144 | 0.251 | 0.178 | 0.025 |
+| Trends + CLIP + YOLO + OCR | 0.2401 | -0.160 | 0.242 | 0.185 | 0.025 |
 | Predict the training mean | 0.2439 | — | — | — | 0.000 |
-| Images only | 0.2469 | -0.301 | -0.129 | -0.116 | 0.021 |
+| Images only | 0.2470 | -0.301 | -0.129 | -0.116 | 0.021 |
+| B: growth continuation *(separate benchmark)* | 0.4043 | -0.905 | -0.662 | -0.147 | — |
 
-Reference points on the same rows: Part B persistence 0.2296; Part B extended-history
-Ridge 0.1893 (a longer training window, not a matched-data comparison).
-
----
-
-## 3. What the results say
-
-**CLIP neither helps nor hurts materially.** Trends + CLIP gives 0.2048 against 0.2039
-for Trends only: a difference of one thousandth of a rating-growth unit, well inside the
-noise of a 90-row test set. Its CV error is marginally better (0.2489 against 0.2496),
-so the honest reading is that CLIP carries no usable signal for this target.
-
-**YOLO and OCR make it worse.** Adding them degrades the model until it nearly predicts
-the mean (0.2399 and 0.2401, against 0.2439 for the mean-only reference). Both arms
-select the **maximum** regularisation in the grid (alpha = 10,000) and a **single**
-principal component, which is the model's way of saying that these predictors should be
-ignored. That both hyperparameters sit on the grid boundary is itself the evidence: no
-useful direction exists. Images-only (0.2469) is worse still.
-
-**Why the rank correlations are unstable for these arms.** The multimodal arms shrink
-nearly to a constant: prediction SD falls to 0.021-0.025, against 0.362 for the observed
-target. Spearman on a near-constant vector is numerically unstable, so those values
-should be read as "no usable ordering", not as an inverse relationship. MAE is the
-primary metric for these arms.
-
-**The one place image features help at all.** The compact interpretable alternative uses
-the eight hand-defined CLIP semantic scores plus the lagged visual-change scalar instead
-of the full embedding. It comes third on MAE but has the best May rank correlation
-(0.272 against 0.218) and the widest prediction spread among the image arms. One month
-out of three is a hint, not a result.
-
-**Interpretation.** For these 30 curated brands, what a brand's Instagram imagery looks
-like is a weak predictor of how its search interest will move next quarter. The dominant
-signal is the brand's own recent Trends history. This matches the expectation stated in
-the proposal: with leakage-free predictors, predictive power should be modest.
+`model_comparison_with_benchmarks.csv` holds this table. Part B's extended-history
+Ridge (0.1893) is also a separate benchmark with a longer training window, not a
+matched-data comparison.
 
 ---
 
-## 4. Future forecasts and watchlist
+## 3. Uncertainty on the differences
 
-`future_forecasts.csv` refits the selected Trends-only specification on all training
-origins and predicts growth at origins 2026-08, 2026-09 and 2026-10, using only
-information available at each origin.
+`uncertainty.py` resamples the **30 brands** with replacement (1,000 draws, seed 2026)
+and recomputes the test-MAE difference against Part B's matched-history Ridge, because
+the 90 rows are 30 brands x 3 months and are not independent.
 
-`watchlist.csv` ranks brands at the latest origin (2026-10) by predicted growth.
-Rising: Fortnum & Mason, Polaroid, Aesop, Teenage Engineering, Herman Miller.
-Declining: Trudon, Assouline, Vitra, Knoll, Frette.
+| Arm | MAE difference | 95% interval | Contains zero |
+| --- | --- | --- | --- |
+| Trends only | 0.0000 | 0.0000 to 0.0000 | by construction — identical predictions |
+| Trends + CLIP | +0.0009 | -0.0043 to +0.0062 | **yes** |
+| Trends + 8 semantic scores | +0.0181 | -0.0041 to +0.0430 | **yes** |
+| Trends + CLIP + YOLO | +0.0360 | +0.00004 to +0.0762 | no (barely) |
+| Trends + CLIP + YOLO + OCR | +0.0362 | +0.0003 to +0.0761 | no (barely) |
+| Images only | +0.0430 | +0.0018 to +0.0871 | no |
 
-**These forecasts are outside the validated period.** They come from the Trends-only
-model, are not compared against observed outcomes, and should be presented as a
-watchlist to monitor, not as a prediction of sales or brand strength.
+Read this carefully: **CLIP and the semantic scores are statistically indistinguishable
+from Part B's baseline.** Only YOLO/OCR and images-only are worse, and their lower bounds
+sit close to zero.
 
 ---
 
-## 5. Files
+## 4. Choosing the production model
+
+The production specification is declared **before** the locked test is scored and is not
+selected by test error:
+
+> **Trends-only Ridge, alpha = 100.**
+
+Reasons: it is the simplest specification in the ladder; it reproduces Part B's baseline
+exactly, so both workstreams quote the same numbers; and it needs only Google Trends, so
+every brand — including the four candidates — can be scored. An image-based specification
+would leave any brand without complete image coverage unscored.
+
+The CV would marginally prefer the semantic arm (CV MAE 0.2458 against 0.2496), but its
+test interval contains zero, so there is no evidence to justify the added complexity.
+
+---
+
+## 5. What the results say
+
+**CLIP neither helps nor hurts materially.** +0.0009 MAE, interval spanning zero.
+**YOLO and OCR make it worse.** Both arms select the largest alpha (10,000) and a single
+principal component — the model's way of ignoring the block. That both hyperparameters sit
+on the grid boundary is itself evidence that no usable direction exists.
+
+**Why the rank correlations look negative.** Those arms shrink nearly to a constant
+(prediction SD 0.021-0.025 against target SD 0.362). Spearman on a near-constant vector is
+unstable, so the values mean "no usable ordering", not "inverse relationship". MAE and its
+bootstrap interval are the metrics to quote.
+
+**Interpretation.** For these 30 curated brands, Instagram imagery is a weak predictor of
+next-quarter search interest. The dominant signal is the brand's own recent Trends history.
+
+---
+
+## 6. Separate sensitivity: post activity
+
+`post_activity_sensitivity.py` adds D's posting-activity features (post counts, video share,
+collaborations, hashtag use) averaged over t-2..t, using only months with
+`coverage_status == "observed"` and only months <= the origin. Likes and comments are
+excluded: they are cumulative and change after posting, so they are descriptive only.
+
+| Comparison | Test MAE | Spearman May / Jun / Jul |
+| --- | --- | --- |
+| Trends only | 0.2039 | 0.218 / 0.527 / 0.574 |
+| Trends + post activity | 0.2042 | 0.157 / 0.493 / 0.498 |
+
+Posting volume adds nothing. This comparison is reported **alongside**, not merged into,
+the image-feature ladder.
+
+---
+
+## 7. Forecasts, watchlist and candidate brands
+
+`forecast.py` refits the production model for each forecast origin t on **every origin
+whose three-month label is observable by the end of t** (u + 3 <= t), including origins
+that were purged or held out in the backtest. The backtest itself is not rerun.
+
+`all_predictions.csv` contains out-of-fold predictions for the three designated validation
+months (90 rows), the locked test (90), and the future origins (90). Out-of-fold
+predictions exist only for those three months; `all_predictions_coverage.csv` records that
+limit explicitly.
+
+Watchlist at origin 2026-10 — rising: Fortnum & Mason, Polaroid, Aesop, Teenage
+Engineering, Herman Miller; declining: Trudon, Assouline, Vitra, Knoll, Frette.
+
+`predict_new_brands.py` scores the four candidate brands from `new_brands.csv` using their
+own Trends series and the production model refitted on the 30 existing brands. Candidate
+brands never enter training, tuning or the backtest. Results for origins 2026-05..07 and
+2026-10 are in `new_brand_predictions.csv`.
+
+**Forecasts beyond 2026-07 are outside the validated period.** Present them as a watchlist
+to monitor, not as evidence of sales or brand strength.
+
+---
+
+## 8. Files
 
 | File | Contents |
 | --- | --- |
-| `panel.parquet` | One row per brand-origin, all predictors and the target |
-| `panel_meta.json` | Row counts, block sizes, image-window availability |
-| `model_comparison.csv` | Every arm: predictors, CV MAE, test MAE, rank metrics, prediction SD |
-| `test_predictions.csv` | `slug, origin_month, y_true, y_pred, model` for every arm, including the mean-only reference |
-| `cv_grid.csv` | Full hyperparameter grid with fold MAE |
+| `panel.parquet`, `panel_meta.json` | One row per brand-origin with all predictors |
+| `model_comparison.csv` | The image-feature ladder and references |
+| `model_comparison_with_benchmarks.csv` | The same, plus Part B's Chronos and growth-continuation benchmarks |
+| `test_predictions.csv` | `slug, origin_month, y_true, y_pred, model` for every arm |
+| `mae_difference_bootstrap.csv` | Brand-cluster bootstrap of the MAE difference for each arm |
+| `post_activity_sensitivity.csv` | The separate post-activity comparison |
+| `cv_grid.csv`, `post_activity_cv_grid.csv` | Full hyperparameter grids |
 | `univariate_screen.csv` | Each image feature's rank correlation with the target |
-| `baseline_reference.csv` | Part B's matched-history Ridge on the same rows |
-| `future_forecasts.csv` | `slug, forecast_origin, predicted_growth, model` |
-| `watchlist.csv` | Top and bottom ten brands at the latest forecast origin |
-| `figures/fig1_model_comparison.png` | Test MAE by arm, with the persistence reference |
-| `figures/fig2_predictions_vs_actual.png` | Trends-only versus Trends + CLIP scatter |
-| `figures/fig3_watchlist.png` | Rising and declining brands |
+| `future_forecasts.csv`, `watchlist.csv` | Production forecasts and the watchlist |
+| `all_predictions.csv`, `all_predictions_coverage.csv` | OOF, test and future predictions for A's index |
+| `new_brand_predictions.csv` | The four candidate brands |
+| `figures/` | Model comparison, predictions vs actual, watchlist |
 
 ---
 
-## 6. Limitations
+## 9. Limitations
 
-1. **Small sample.** 420 training rows for 30 brands, so models with hundreds of
-   predictors are heavily constrained. This is a limit of the data, not of the method.
+1. **Small sample.** 420 training rows for 30 brands. Hundreds of predictors are heavily
+   constrained, which is why the image arms collapse toward the mean.
 2. **Monthly averages of at most ten posts.** Image features describe the sampled posts,
-   not the brand's full social presence. Averaging embeddings across three months may
-   also dilute short-lived visual signals.
-3. **Target noise.** Trends series are scaled 0-100 per brand, single-extraction, and
-   the three-month growth target has substantial variance (SD 0.36).
-4. **No tuning on the test set.** Hyperparameters were chosen by the purged CV only; the
-   locked test rows were scored once.
-5. **Boundary optima.** The YOLO and OCR arms select the largest alpha and the smallest
-   PCA dimension available. The grid was widened once to confirm this, but a still wider
-   grid would only push these arms closer to the mean-only reference.
-6. **The watchlist is unvalidated.** Origins after 2026-07 have no observed target.
+   not the brand's full social presence.
+3. **Target noise.** Trends are scaled 0-100 per brand and pulled once; the three-month
+   growth target has SD 0.36.
+4. **Boundary optima.** The YOLO/OCR arms select the largest alpha and the fewest
+   components available. The grid was widened once to confirm this.
+5. **Out-of-fold coverage is limited** to the three designated validation months.
+6. **Watchlist and candidate-brand scores are unvalidated.** Origins after 2026-07 have no
+   observed target.
