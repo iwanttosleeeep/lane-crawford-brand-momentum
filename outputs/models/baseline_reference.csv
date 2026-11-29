@@ -1,0 +1,2 @@
+model,test_mae,spearman_2026-05,spearman_2026-06,spearman_2026-07,n_test
+B_ridge_matched (reference),0.2039,0.218,0.527,0.574,90
