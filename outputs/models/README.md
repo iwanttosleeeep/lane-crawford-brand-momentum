@@ -9,7 +9,8 @@ python src/models/fit_models.py               # CV, final fit, locked-test evalu
 python src/models/uncertainty.py              # brand-cluster bootstrap
 python src/models/post_activity_sensitivity.py
 python src/models/forecast.py                 # forecasts + all_predictions.csv
-python src/models/predict_new_brands.py       # four candidate brands
+python src/models/predict_new_brands.py       # candidate Trends-only forecasts
+python src/models/new_brand_multimodal.py     # unseen-brand image-model evaluation
 python src/models/make_figures.py
 ```
 
@@ -101,8 +102,8 @@ CV winner either.
 > **Trends-only Ridge, alpha = 100.**
 
 Reasons: it is the simplest specification in the ladder; it reproduces Part B's baseline
-exactly, so both workstreams quote the same numbers; and it needs only Google Trends, so
-every brand — including the four candidates with no image pipeline — can be scored.
+exactly, so both workstreams quote the same numbers; and it needs only Google Trends, so any brand with sufficient search history can be scored
+without requiring an image-feature pipeline.
 
 Stated plainly: the purged CV would prefer the semantic arm (CV MAE 0.2458 against
 0.2496). Choosing Trends-only is a **conservative operational decision** about
@@ -150,14 +151,16 @@ the image-feature ladder.
 whose three-month label is observable by the end of t** (u + 3 <= t), including origins
 that were purged or held out in the backtest. The backtest itself is not rerun.
 
-`all_predictions.csv` contains four blocks, 600 rows in total:
+`all_predictions.csv` contains four blocks, **510 distinct brand-origin predictions** in total (no duplicated `(slug, origin_month, model)` keys):
 
 | Block | Rows | Origins | Status |
 | --- | --- | --- | --- |
-| `rolling_retrospective` | 330 | 2025-04 .. 2026-02 (11 x 30) | retrospective rolling fits |
+| `rolling_retrospective` | 240 | 2025-04 .. 2026-02 (8 x 30; excludes three validation months) | retrospective rolling fits |
 | `out_of_fold` | 90 | 2025-10, 2025-12, 2026-02 | the designated validation months |
 | `test` | 90 | 2026-05 .. 2026-07 | locked backtest |
 | `future` | 90 | 2026-08 .. 2026-10 | no observed target |
+
+The 2025-10, 2025-12 and 2026-02 validation-month predictions appear **only** in the `out_of_fold` block, not duplicated in `rolling_retrospective`.
 
 **Important caveat on the rolling block.** Each origin v is fitted only on origins u with
 u + 3 <= v, with imputation and scaling fitted inside that subset, so no future label
@@ -208,6 +211,7 @@ All six months are required; nothing is zero-filled.
 
 | Arm (matched 420 training) | MAE over 12 brand-origins |
 | --- | --- |
+| **Zero-growth baseline (no training)** | **0.1559** |
 | Images only | 0.1585 |
 | Trends + CLIP + YOLO | 0.1636 |
 | Trends + CLIP + YOLO + OCR | 0.1638 |
@@ -215,13 +219,14 @@ All six months are required; nothing is zero-filled.
 | Trends + CLIP | 0.1958 |
 | Trends + 8 semantic scores | 0.2266 |
 
-**How to read this.** On these 12 rows the image arms look better than Trends-only. That
-is the **opposite** of the 30-brand result, and it is not evidence that images now work:
-12 rows from 4 brands is far too few to separate these arms, and the per-brand table
-(`new_brand_multimodal_metrics_by_brand.csv`) shows the ordering flipping between brands.
-The honest statement is that the out-of-brand check is inconclusive, and that it cannot be
-compared with the 30-brand MAE of 0.2039 because the population, the training window and
-the number of rows all differ.
+**How to read this.** On these 12 observations, Images-only and the YOLO-based arms
+beat Trends-only, but **none beats a no-training zero-growth forecast** (MAE 0.1559).
+The fitted image models are heavily regularised and produce near-constant predictions;
+low absolute error on this sample should not be interpreted as learning a useful visual
+signal. With only four unseen brands (three months each), per-brand rankings vary sharply.
+The unseen-brand result is inconclusive and should not be directly compared with the
+30-brand 90-row MAE: the 420-row training regime matches, but the evaluation populations
+and sizes differ. October candidate predictions have no observed future outcomes.
 
 ## 9. Files
 
@@ -239,7 +244,7 @@ the number of rows all differ.
 | `all_predictions.csv`, `all_predictions_coverage.csv` | OOF, test and future predictions for A's index |
 | `new_brand_predictions.csv` | Candidate brands, Trends-only, rolling fits |
 | `new_brand_backtest.csv`, `new_brand_backtest_metrics.csv` | Candidate trends-only backtest with observed targets |
-| `new_brand_multimodal_predictions.csv` | Candidate brands scored by every arm |
+| `new_brand_multimodal_predictions.csv` | Candidate brands scored by six fitted arms plus a no-training zero-growth reference |
 | `new_brand_multimodal_metrics.csv`, `..._by_brand.csv`, `..._coverage.csv` | Candidate metrics |
 | `figures/` | Model comparison, predictions vs actual, watchlist |
 
@@ -255,6 +260,6 @@ the number of rows all differ.
    growth target has SD 0.36.
 4. **Boundary optima.** The YOLO/OCR arms select the largest alpha and the fewest
    components available. The grid was widened once to confirm this.
-5. **Out-of-fold coverage is limited** to the three designated validation months.
-6. **Watchlist and candidate-brand scores are unvalidated.** Origins after 2026-07 have no
+5. **Validation-fold coverage is limited** to three designated months. Other historical predictions are retrospective rolling fits with a globally fixed alpha, not nested real-time model selection.
+6. **Future watchlist and October candidate forecasts are unvalidated.** Origins after 2026-07 have no
    observed target.
