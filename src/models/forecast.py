@@ -1,6 +1,6 @@
 """Part E — refit the production specification and produce future forecasts.
 
-Production specification, declared BEFORE the locked test was scored:
+Fixed production specification (simple operational baseline):
 
     Trends-only Ridge (alpha = 100)
 
@@ -123,7 +123,7 @@ for v in sorted(set(origin[panel.split == "train"])):
         "n_train_rows": len(tr)}))
 roll = pd.concat(roll_rows) if roll_rows else pd.DataFrame()
 
-# Out-of-fold predictions for the three designated validation months. These use
+# Designated validation-month predictions. These use
 # the same fixed alpha; they are included because the CV reports on them.
 VAL_ORIGINS = ["2025-10", "2025-12", "2026-02"]
 oof_rows = []
@@ -141,6 +141,12 @@ for v in VAL_ORIGINS:
         "n_train_rows": len(tr)}))
 oof = pd.concat(oof_rows)
 
+# Validation months also occur in rolling history with identical predictions.
+# Retain the validation-labelled rows and drop the rolling duplicates so A's
+# index has one observation per (slug, month, model).
+assert not oof.duplicated(["slug", "origin_month", "model"]).any()
+roll = roll[~roll["origin_month"].isin(VAL_ORIGINS)].copy()
+
 fut = fc.rename(columns={"forecast_origin": "origin_month"})[
     ["slug", "origin_month", "predicted_growth", "model"]].copy()
 fut["y_true"] = np.nan
@@ -150,6 +156,8 @@ fut["n_train_rows"] = fc["n_train_rows"].values
 
 allp = pd.concat([roll, oof, test, fut], ignore_index=True)[
     ["slug", "origin_month", "y_true", "y_pred", "model", "split", "n_train_rows"]]
+assert not allp.duplicated(["slug", "origin_month", "model"]).any(), "duplicated brand-origin predictions"
+assert len(allp) == 510, len(allp)  # 240 historical + 90 validation + 90 test + 90 future
 allp.to_csv(f"{OUT}/all_predictions.csv", index=False)
 
 # Coverage note, so that missing out-of-fold rows are explicit rather than implied.
@@ -157,8 +165,7 @@ roll_n = (allp.split == "rolling_retrospective").sum()
 cover = pd.DataFrame([{
     "split": "rolling_retrospective", "rows": int(roll_n),
     "origins": f"{ROLL_START}..{ROLL_END}",
-    "note": "Retrospective rolling fits with the globally fixed alpha (not nested "
-            "past-only selection). n_train_rows recorded per row; 2025-04 has 30 rows."},
+    "note": "Retrospective rolling fits with fixed alpha; validation months are excluded here and listed as out_of_fold. n_train_rows recorded per row."},
     {"split": "out_of_fold", "rows": int((allp.split == "out_of_fold").sum()),
      "origins": ", ".join(VAL_ORIGINS),
      "note": "The three designated validation months, same fixed alpha."},
