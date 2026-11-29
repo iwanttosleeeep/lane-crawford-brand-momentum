@@ -137,27 +137,42 @@ for arm, groups in ARM_BLOCKS.items():
                     "status": status, "n_train_rows": int(len(train)),
                 })
 
+# No-training comparator: always predict zero future growth.
+# This reference is separate from the six fitted image/Trends arms.
+for _, r in nb_panel.iterrows():
+    o = str(r["origin_month"])
+    truth, status = (observed_target(r.slug, o) if o in BACKTEST_ORIGINS
+                     else (np.nan, "no observed future window"))
+    rows.append({
+        "slug": r.slug, "brand_name": r.brand_name, "forecast_origin": o,
+        "model": "zero_growth_baseline", "fit": "no_fit", "y_pred": 0.0,
+        "y_true": truth, "abs_error": abs(truth) if np.isfinite(truth) else np.nan,
+        "status": status, "n_train_rows": 0,
+    })
+
 pred = pd.DataFrame(rows)
+assert not pred.duplicated(["slug", "forecast_origin", "model"]).any()
 pred.to_csv(f"{OUT}/new_brand_multimodal_predictions.csv", index=False)
 
 # ----------------------------------------------------------------- metrics --
-bt = pred[(pred.fit == "matched_420") & pred.y_true.notna()]
+bt = pred[pred.forecast_origin.isin(BACKTEST_ORIGINS) & pred.y_true.notna()]
 per_brand = (bt.groupby(["model", "slug", "brand_name"])
              .agg(n=("abs_error", "size"), mae=("abs_error", "mean")).reset_index())
 pooled = (bt.groupby("model")
           .agg(n_rows=("abs_error", "size"), mae=("abs_error", "mean"),
                n_brands=("slug", "nunique")).reset_index())
 pooled["fit"] = "matched_420 (May–Jul backtest)"
+pooled.loc[pooled.model == "zero_growth_baseline", "fit"] = "no_fit (May–Jul reference)"
 pooled["note"] = "Candidate brands only; not comparable with the 30-brand MAE 0.2039."
 per_brand.to_csv(f"{OUT}/new_brand_multimodal_metrics_by_brand.csv", index=False)
 pooled.to_csv(f"{OUT}/new_brand_multimodal_metrics.csv", index=False)
 
 oct_rows = pred[pred.forecast_origin == LATEST_ORIGIN]
 coverage = pd.DataFrame([
-    {"fit": "matched_420", "origins": "2026-05..2026-07", "rows": int(len(bt)),
-     "note": "12 brand-origins per arm where all six target months are observed."},
+    {"fit": "matched_420 + no_fit reference", "origins": "2026-05..2026-07", "rows": int(len(bt)),
+     "note": "12 brand-origins per each of 6 fitted arms and the zero-growth reference."},
     {"fit": "updated_oct", "origins": LATEST_ORIGIN, "rows": int(len(oct_rows)),
-     "note": "Predictions only: Nov 2026–Jan 2027 is not observed."},
+     "note": "Predictions only for 6 arms plus the zero-growth reference; future target not observed."},
 ])
 coverage.to_csv(f"{OUT}/new_brand_multimodal_coverage.csv", index=False)
 
