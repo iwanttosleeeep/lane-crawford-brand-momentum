@@ -1,0 +1,5 @@
+split,rows,origins,note
+rolling_retrospective,240,2025-04..2026-02,Retrospective rolling fits with global alpha; excludes 2025-10 and 2025-12 and 2026-02 which appear in the separate out_of_fold block.
+out_of_fold,90,"2025-10, 2025-12, 2026-02","The three designated validation months, same fixed alpha."
+test,90,2026-05..2026-07,"Locked backtest, scored once."
+future,90,"2026-08, 2026-09, 2026-10",No observed target yet.

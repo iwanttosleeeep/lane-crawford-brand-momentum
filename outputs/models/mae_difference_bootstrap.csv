@@ -1,0 +1,7 @@
+model,reference,observed_mae_difference,boot_ci_low,boot_ci_high,share_draws_with_positive_difference,predictions_identical_to_baseline,n_brands,n_rows,n_boot,seed,interval_contains_zero
+image_only,B_ridge_matched,0.043042,0.00177,0.087116,0.981,False,30,90,1000,2026,False
+trends_clip,B_ridge_matched,0.00089,-0.004336,0.006222,0.616,False,30,90,1000,2026,True
+trends_clip_yolo,B_ridge_matched,0.036032,3.6e-05,0.07619,0.975,False,30,90,1000,2026,False
+trends_clip_yolo_ocr,B_ridge_matched,0.036206,0.000302,0.076148,0.976,False,30,90,1000,2026,False
+trends_only,B_ridge_matched,0.0,0.0,0.0,0.0,True,30,90,1000,2026,True
+trends_semantic,B_ridge_matched,0.018078,-0.004102,0.043041,0.942,False,30,90,1000,2026,True

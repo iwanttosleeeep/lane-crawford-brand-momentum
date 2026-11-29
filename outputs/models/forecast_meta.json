@@ -1,0 +1,10 @@
+{
+  "model": "trends_only",
+  "alpha": 100.0,
+  "origins": [
+    "2026-08",
+    "2026-09",
+    "2026-10"
+  ],
+  "selection_rule": "fixed production choice: simplest specification, reproduces Part B exactly, Trends-only coverage for new brands; not the CV-optimal arm and not chosen on the locked test"
+}

@@ -1,0 +1,8 @@
+model,n_rows,mae,n_brands,fit,note
+image_only,12,0.15847916192619035,4,matched_420 (May–Jul backtest),Candidate brands only; not comparable with the 30-brand MAE 0.2039.
+trends_clip,12,0.19582131177709053,4,matched_420 (May–Jul backtest),Candidate brands only; not comparable with the 30-brand MAE 0.2039.
+trends_clip_yolo,12,0.1636004909978136,4,matched_420 (May–Jul backtest),Candidate brands only; not comparable with the 30-brand MAE 0.2039.
+trends_clip_yolo_ocr,12,0.16384084126555887,4,matched_420 (May–Jul backtest),Candidate brands only; not comparable with the 30-brand MAE 0.2039.
+trends_only,12,0.18912096907128276,4,matched_420 (May–Jul backtest),Candidate brands only; not comparable with the 30-brand MAE 0.2039.
+trends_semantic,12,0.2265978403755743,4,matched_420 (May–Jul backtest),Candidate brands only; not comparable with the 30-brand MAE 0.2039.
+zero_growth_baseline,12,0.15591172422561875,4,no_fit (May–Jul reference),No-training comparator: always predict zero growth
