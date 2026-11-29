@@ -23,3 +23,7 @@ trends_semantic,baggu,BAGGU,3,0.23108031389989958
 trends_semantic,dusen-dusen,Dusen Dusen,3,0.20514163780140302
 trends_semantic,our-place,Our Place,3,0.1761223016722985
 trends_semantic,owala,Owala,3,0.294047108128696
+zero_growth_baseline,baggu,BAGGU,3,0.07477611186911481
+zero_growth_baseline,dusen-dusen,Dusen Dusen,3,0.2115471298975494
+zero_growth_baseline,our-place,Our Place,3,0.07358289227389155
+zero_growth_baseline,owala,Owala,3,0.2637407628619193
