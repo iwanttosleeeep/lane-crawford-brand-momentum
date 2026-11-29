@@ -95,3 +95,19 @@ owala,Owala,2026-10,image_only,updated_oct,0.012779148237873591,,,no observed fu
 baggu,BAGGU,2026-10,image_only,updated_oct,0.02043274547304992,,,no observed future window,570
 our-place,Our Place,2026-10,image_only,updated_oct,0.007492251650768916,,,no observed future window,570
 dusen-dusen,Dusen Dusen,2026-10,image_only,updated_oct,0.018676550069848565,,,no observed future window,570
+owala,Owala,2026-05,zero_growth_baseline,no_fit,0.0,0.2657138562895027,0.2657138562895027,observed,0
+baggu,BAGGU,2026-05,zero_growth_baseline,no_fit,0.0,0.08203607733060458,0.08203607733060458,observed,0
+our-place,Our Place,2026-05,zero_growth_baseline,no_fit,0.0,-0.12158532160612179,0.12158532160612179,observed,0
+dusen-dusen,Dusen Dusen,2026-05,zero_growth_baseline,no_fit,0.0,-0.28905024888630315,0.28905024888630315,observed,0
+owala,Owala,2026-06,zero_growth_baseline,no_fit,0.0,0.3574541141619063,0.3574541141619063,observed,0
+baggu,BAGGU,2026-06,zero_growth_baseline,no_fit,0.0,0.1417754623996048,0.1417754623996048,observed,0
+our-place,Our Place,2026-06,zero_growth_baseline,no_fit,0.0,-0.02922396212457068,0.02922396212457068,observed,0
+dusen-dusen,Dusen Dusen,2026-06,zero_growth_baseline,no_fit,0.0,-0.2116399035181784,0.2116399035181784,observed,0
+owala,Owala,2026-07,zero_growth_baseline,no_fit,0.0,0.1680543181343488,0.1680543181343488,observed,0
+baggu,BAGGU,2026-07,zero_growth_baseline,no_fit,0.0,0.0005167958771350456,0.0005167958771350456,observed,0
+our-place,Our Place,2026-07,zero_growth_baseline,no_fit,0.0,0.06993939309098218,0.06993939309098218,observed,0
+dusen-dusen,Dusen Dusen,2026-07,zero_growth_baseline,no_fit,0.0,-0.1339512372881666,0.1339512372881666,observed,0
+owala,Owala,2026-10,zero_growth_baseline,no_fit,0.0,,,no observed future window,0
+baggu,BAGGU,2026-10,zero_growth_baseline,no_fit,0.0,,,no observed future window,0
+our-place,Our Place,2026-10,zero_growth_baseline,no_fit,0.0,,,no observed future window,0
+dusen-dusen,Dusen Dusen,2026-10,zero_growth_baseline,no_fit,0.0,,,no observed future window,0
