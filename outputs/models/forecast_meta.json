@@ -6,5 +6,5 @@
     "2026-09",
     "2026-10"
   ],
-  "selection_rule": "declared before scoring the locked test; see module docstring"
+  "selection_rule": "fixed production choice: simplest specification, reproduces Part B exactly, Trends-only coverage for new brands; not the CV-optimal arm and not chosen on the locked test"
 }

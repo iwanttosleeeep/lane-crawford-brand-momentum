@@ -1,0 +1,25 @@
+model,slug,brand_name,n,mae
+image_only,baggu,BAGGU,3,0.05718486897048675
+image_only,dusen-dusen,Dusen Dusen,3,0.2559556515152332
+image_only,our-place,Our Place,3,0.09178451617549199
+image_only,owala,Owala,3,0.2289916110435495
+trends_clip,baggu,BAGGU,3,0.1614199864465831
+trends_clip,dusen-dusen,Dusen Dusen,3,0.22381572028077454
+trends_clip,our-place,Our Place,3,0.11667912070198706
+trends_clip,owala,Owala,3,0.28137041967901744
+trends_clip_yolo,baggu,BAGGU,3,0.06668381666563811
+trends_clip_yolo,dusen-dusen,Dusen Dusen,3,0.25490528996723827
+trends_clip_yolo,our-place,Our Place,3,0.09075700284978126
+trends_clip_yolo,owala,Owala,3,0.2420558545085968
+trends_clip_yolo_ocr,baggu,BAGGU,3,0.06690285274118457
+trends_clip_yolo_ocr,dusen-dusen,Dusen Dusen,3,0.2547018348164792
+trends_clip_yolo_ocr,our-place,Our Place,3,0.09204226570980094
+trends_clip_yolo_ocr,owala,Owala,3,0.24171641179477085
+trends_only,baggu,BAGGU,3,0.14763089951070466
+trends_only,dusen-dusen,Dusen Dusen,3,0.21514458113770563
+trends_only,our-place,Our Place,3,0.1294659931119584
+trends_only,owala,Owala,3,0.26424240252476244
+trends_semantic,baggu,BAGGU,3,0.23108031389989958
+trends_semantic,dusen-dusen,Dusen Dusen,3,0.20514163780140302
+trends_semantic,our-place,Our Place,3,0.1761223016722985
+trends_semantic,owala,Owala,3,0.294047108128696

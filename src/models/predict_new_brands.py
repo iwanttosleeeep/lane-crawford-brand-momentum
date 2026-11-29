@@ -116,7 +116,42 @@ def main() -> None:
                          "status": "scored"})
 
     out = pd.DataFrame(rows)
+
+    # Observed targets for origins whose three future months are all available.
+    # Part B's formula: arithmetic mean before log1p.
+    def observed_target(slug: str, t: str, member: str):
+        ser = load_new_brand_series(slug, member)
+        need = [shift(t, -2), shift(t, -1), t, shift(t, 1), shift(t, 2), shift(t, 3)]
+        miss = [m for m in need if m not in ser.index or not np.isfinite(ser.get(m, np.nan))]
+        if miss:
+            return np.nan, "missing months: " + ",".join(miss)
+        return float(np.log1p(np.mean([ser[m] for m in need[3:]]))
+                     - np.log1p(np.mean([ser[m] for m in need[:3]]))), "observed"
+
+    members = dict(zip(new["slug"], new["trends_file"].astype(str)))
+    out["y_true"] = [
+        observed_target(r.slug, r.forecast_origin, members[r.slug])[0]
+        if r.status == "scored" else np.nan
+        for r in out.itertuples(index=False)]
+    out["target_status"] = [
+        observed_target(r.slug, r.forecast_origin, members[r.slug])[1]
+        if r.status == "scored" else "not scored"
+        for r in out.itertuples(index=False)]
+    out["abs_error"] = (out["y_true"] - out["predicted_growth"]).abs()
+
     out.to_csv(args.out, index=False)
+
+    bt = out[out["target_status"] == "observed"].copy()
+    bt[["slug", "brand_name", "forecast_origin", "y_true", "predicted_growth",
+        "abs_error", "model", "target_status", "n_train_rows"]].rename(
+        columns={"predicted_growth": "y_pred"}).to_csv(
+        f"{OUT}/new_brand_backtest.csv", index=False)
+    if len(bt):
+        m = (bt.groupby("brand_name")
+             .agg(n=("abs_error", "size"), mae=("abs_error", "mean")).reset_index())
+        m.to_csv(f"{OUT}/new_brand_backtest_metrics.csv", index=False)
+        print(m.round(4).to_string(index=False))
+        print(f"pooled MAE over {len(bt)} rows: {bt.abs_error.mean():.4f}")
     print(out.to_string(index=False))
     print(f"\nwritten {args.out}")
     print("New brands were never used for training, tuning or the backtest.")

@@ -64,7 +64,7 @@ exactly: all 90 test predictions agree to about 5e-11.
 | Trends + CLIP + YOLO + OCR | 0.2401 | -0.160 | 0.242 | 0.185 | 0.025 |
 | Predict the training mean | 0.2439 | — | — | — | 0.000 |
 | Images only | 0.2470 | -0.301 | -0.129 | -0.116 | 0.021 |
-| B: growth continuation *(separate benchmark)* | 0.4043 | -0.905 | -0.662 | -0.147 | — |
+| B: growth continuation *(separate benchmark)* | 0.4043 | -0.528 | -0.662 | -0.147 | — |
 
 `model_comparison_with_benchmarks.csv` holds this table. Part B's extended-history
 Ridge (0.1893) is also a separate benchmark with a longer training window, not a
@@ -95,20 +95,20 @@ sit close to zero.
 
 ## 4. Choosing the production model
 
-The production specification is declared **before** the locked test is scored and is not
-selected by test error:
+The production specification is a **fixed choice**: not the test-set winner, and not the
+CV winner either.
 
 > **Trends-only Ridge, alpha = 100.**
 
 Reasons: it is the simplest specification in the ladder; it reproduces Part B's baseline
 exactly, so both workstreams quote the same numbers; and it needs only Google Trends, so
-every brand — including the four candidates — can be scored. An image-based specification
-would leave any brand without complete image coverage unscored.
+every brand — including the four candidates with no image pipeline — can be scored.
 
-The CV would marginally prefer the semantic arm (CV MAE 0.2458 against 0.2496), but its
-test interval contains zero, so there is no evidence to justify the added complexity.
-
----
+Stated plainly: the purged CV would prefer the semantic arm (CV MAE 0.2458 against
+0.2496). Choosing Trends-only is a **conservative operational decision** about
+interpretability, coverage and comparability with Part B, **not the CV-optimal arm**. The
+locked test plays no part in the choice; its results in section 2 are final evaluation
+evidence and are not used to revisit or justify the decision.
 
 ## 5. What the results say
 
@@ -144,19 +144,32 @@ the image-feature ladder.
 
 ---
 
-## 7. Forecasts, watchlist and candidate brands
+## 7. Forecasts and watchlist
 
 `forecast.py` refits the production model for each forecast origin t on **every origin
 whose three-month label is observable by the end of t** (u + 3 <= t), including origins
 that were purged or held out in the backtest. The backtest itself is not rerun.
 
-`all_predictions.csv` contains out-of-fold predictions for the three designated validation
-months (90 rows), the locked test (90), and the future origins (90). Out-of-fold
-predictions exist only for those three months; `all_predictions_coverage.csv` records that
-limit explicitly.
+`all_predictions.csv` contains four blocks, 600 rows in total:
 
-Watchlist at origin 2026-10 — rising: Fortnum & Mason, Polaroid, Aesop, Teenage
-Engineering, Herman Miller; declining: Trudon, Assouline, Vitra, Knoll, Frette.
+| Block | Rows | Origins | Status |
+| --- | --- | --- | --- |
+| `rolling_retrospective` | 330 | 2025-04 .. 2026-02 (11 x 30) | retrospective rolling fits |
+| `out_of_fold` | 90 | 2025-10, 2025-12, 2026-02 | the designated validation months |
+| `test` | 90 | 2026-05 .. 2026-07 | locked backtest |
+| `future` | 90 | 2026-08 .. 2026-10 | no observed target |
+
+**Important caveat on the rolling block.** Each origin v is fitted only on origins u with
+u + 3 <= v, with imputation and scaling fitted inside that subset, so no future label
+enters the predictors or the fit. But the model form and the hyperparameter (alpha = 100)
+are the globally fixed production choices, so these are **retrospective rolling-fit
+predictions**, not leakage-free real-time out-of-fold predictions. The earliest origin,
+2025-04, has only 30 training rows; `n_train_rows` is recorded per row so A can filter by
+sample size. `all_predictions_coverage.csv` documents every block.
+
+Watchlist at origin 2026-10, taken directly from `watchlist.csv` — rising: Fortnum &
+Mason, Teenage Engineering, Polaroid, Aesop, Tom Dixon; declining: Trudon, Assouline,
+Vitra, Knoll, Frette.
 
 `predict_new_brands.py` scores the four candidate brands from `new_brands.csv` using their
 own Trends series and the production model refitted on the 30 existing brands. Candidate
@@ -168,7 +181,49 @@ to monitor, not as evidence of sales or brand strength.
 
 ---
 
-## 8. Files
+## 8. Out-of-brand generalisation: the four candidate brands
+
+`new_brand_multimodal.py` scores the four candidate brands (Owala, BAGGU, Our Place,
+Dusen Dusen) with **every arm of the ladder**, fitted on the 30 original brands only. This
+is a separate out-of-brand analysis, not part of the ladder, and it is not used to choose
+the production model.
+
+**Features.** Built by the shared builder in `e_common.py` with the same definitions as
+the 30-brand panel: 8 past-only Trends predictors, image features averaged over t-2..t
+with availability recorded, and `clip_visual_change`. Candidate images begin in 2026-02,
+so earlier months are missing rather than zero.
+
+**Training regimes.** May–July 2026 uses the original matched-history block (420 rows)
+with the hyperparameters from the 30-brand CV, so the comparison with the 30-brand locked
+test stays honest. 2026-10 refits on every 30-brand label observable by end-October
+(u + 3 <= 2026-10) and publishes predictions only, because Nov 2026–Jan 2027 is not
+observed.
+
+**Observed targets** for May–July use Part B's formula with the arithmetic mean taken
+before the log:
+
+    log1p(mean(GT[t+1..t+3])) - log1p(mean(GT[t-2..t]))
+
+All six months are required; nothing is zero-filled.
+
+| Arm (matched 420 training) | MAE over 12 brand-origins |
+| --- | --- |
+| Images only | 0.1585 |
+| Trends + CLIP + YOLO | 0.1636 |
+| Trends + CLIP + YOLO + OCR | 0.1638 |
+| Trends only | 0.1891 |
+| Trends + CLIP | 0.1958 |
+| Trends + 8 semantic scores | 0.2266 |
+
+**How to read this.** On these 12 rows the image arms look better than Trends-only. That
+is the **opposite** of the 30-brand result, and it is not evidence that images now work:
+12 rows from 4 brands is far too few to separate these arms, and the per-brand table
+(`new_brand_multimodal_metrics_by_brand.csv`) shows the ordering flipping between brands.
+The honest statement is that the out-of-brand check is inconclusive, and that it cannot be
+compared with the 30-brand MAE of 0.2039 because the population, the training window and
+the number of rows all differ.
+
+## 9. Files
 
 | File | Contents |
 | --- | --- |
@@ -182,12 +237,15 @@ to monitor, not as evidence of sales or brand strength.
 | `univariate_screen.csv` | Each image feature's rank correlation with the target |
 | `future_forecasts.csv`, `watchlist.csv` | Production forecasts and the watchlist |
 | `all_predictions.csv`, `all_predictions_coverage.csv` | OOF, test and future predictions for A's index |
-| `new_brand_predictions.csv` | The four candidate brands |
+| `new_brand_predictions.csv` | Candidate brands, Trends-only, rolling fits |
+| `new_brand_backtest.csv`, `new_brand_backtest_metrics.csv` | Candidate trends-only backtest with observed targets |
+| `new_brand_multimodal_predictions.csv` | Candidate brands scored by every arm |
+| `new_brand_multimodal_metrics.csv`, `..._by_brand.csv`, `..._coverage.csv` | Candidate metrics |
 | `figures/` | Model comparison, predictions vs actual, watchlist |
 
 ---
 
-## 9. Limitations
+## 10. Limitations
 
 1. **Small sample.** 420 training rows for 30 brands. Hundreds of predictors are heavily
    constrained, which is why the image arms collapse toward the mean.

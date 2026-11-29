@@ -52,8 +52,20 @@ for arm in ARMS:
         diffs[b] = (np.mean(np.abs(sample.y_pred - sample.y_true))
                     - np.mean(np.abs(sample.y_base - sample.y_true)))
 
+    # The Trends-only arm reproduces Part B's Ridge to ~1e-11. That is roundoff,
+    # not a difference: treat identical predictions as exactly equal so the
+    # reference comparison cannot report a spurious positive share.
+    identical = float(np.max(np.abs(df.y_pred - df.y_base))) < 1e-9
+    if identical:
+        diffs[:] = 0.0
+    if arm == "trends_only":
+        assert identical, "trends_only must reproduce the Part B baseline"
+        assert np.all(diffs == 0.0)
+
     obs = float(np.mean(np.abs(df.y_pred - df.y_true))
                 - np.mean(np.abs(df.y_base - df.y_true)))
+    if identical:
+        obs = 0.0
     lo, hi = np.percentile(diffs, [LO, HI])
     records.append({
         "model": arm,
@@ -62,6 +74,7 @@ for arm in ARMS:
         "boot_ci_low": round(float(lo), 6),
         "boot_ci_high": round(float(hi), 6),
         "share_draws_with_positive_difference": round(float(np.mean(diffs > 0)), 3),
+        "predictions_identical_to_baseline": identical,
         "n_brands": len(brands), "n_rows": len(df),
         "n_boot": N_BOOT, "seed": SEED,
         "interval_contains_zero": bool(lo <= 0 <= hi),

@@ -20,7 +20,7 @@ import os
 import numpy as np
 import pandas as pd
 
-from e_common import load_trends, shift, trend_features
+from e_common import build_panel_rows, load_trends
 
 TARGETS = "outputs/trends/targets_and_split.csv"
 TRENDS = "outputs/trends/trends_monthly.csv"
@@ -51,53 +51,8 @@ CLIP_DIM = pd.DataFrame(images[CLIP].to_numpy(float))
 images[CLIP] = CLIP_DIM.to_numpy(float)
 
 
-def image_window(slug: str, t: str) -> dict:
-    """Average each image feature over t-2 .. t, and count available months."""
-    months = [t, shift(t, -1), shift(t, -2)]
-    sub = images[(images["slug"] == slug) & (images["month"].isin(months))]
-    sub = sub.set_index("month").reindex(months)
-    avail = sub["image_data_available"].fillna(0).astype(int).to_numpy()
-    out = {"img_months_available": int(avail.sum())}
-    if avail.sum() == 0:
-        for c in CLIP + CLIP_SEM + YOLO + OCR:
-            out[c] = np.nan
-        return out
-    use = sub.iloc[avail.astype(bool)]
-    for c in CLIP + CLIP_SEM + YOLO + OCR:
-        out[c] = float(np.nanmean(use[c].to_numpy(float))) if c in use.columns else np.nan
-    return out
-
-
-def visual_change(slug: str, t: str) -> float:
-    """1 - cosine between the CLIP mean at t and the mean of t-1 and t-2."""
-    months = [t, shift(t, -1), shift(t, -2)]
-    sub = images[(images["slug"] == slug) & (images["month"].isin(months))]
-    sub = sub.set_index("month").reindex(months)
-    if not np.isfinite(sub.loc[t, "image_data_available"]) or sub.loc[t, "image_data_available"] != 1:
-        return np.nan
-    cur = sub.loc[t, CLIP].to_numpy(float)
-    prior_rows = [sub.loc[m, CLIP].to_numpy(float) for m in months[1:]
-                  if np.isfinite(sub.loc[m, "image_data_available"]) and sub.loc[m, "image_data_available"] == 1]
-    if not prior_rows:
-        return np.nan
-    prior = np.nanmean(np.vstack(prior_rows), axis=0)
-    cur, prior = np.nan_to_num(cur), np.nan_to_num(prior)
-    denom = np.linalg.norm(cur) * np.linalg.norm(prior)
-    if denom == 0:
-        return np.nan
-    return float(1 - np.dot(cur, prior) / denom)
-
-
-rows = []
-for _, r in targets.iterrows():
-    slug, t = r["slug"], r["origin_month"]
-    rec = {"slug": slug, "origin_month": t, "target_growth": r["target_growth"], "split": r["split"]}
-    rec.update(trend_features(trend_wide, slug, t))
-    rec.update(image_window(slug, t))
-    rec["clip_visual_change"] = visual_change(slug, t)
-    rows.append(rec)
-
-panel = pd.DataFrame(rows)
+BLOCKS = {"clip": CLIP, "sem": CLIP_SEM, "yolo": YOLO, "ocr": OCR}
+panel = build_panel_rows(targets, trend_wide, images, BLOCKS)
 panel.to_parquet(f"{OUT}/panel.parquet", index=False)
 
 meta = {

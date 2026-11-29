@@ -98,8 +98,33 @@ test = pd.read_csv(f"{OUT}/test_predictions.csv")
 test = test[test.model == PRODUCTION_MODEL].copy()
 test["split"] = "test"
 
-# Out-of-fold predictions: only the three designated validation months have a
-# valid purged training set, so OOF exists for those 90 rows and nowhere else.
+# Rolling historical predictions for every training origin that has at least one
+# earlier origin whose three-month label is already observed.
+#
+# These are RETROSPECTIVE rolling-fit predictions: the model form and the
+# hyperparameter (alpha = 100) are the globally fixed production choices, so the
+# early rows were not produced by a nested, past-only model-selection rule. They
+# must not be described as leakage-free real-time out-of-fold predictions.
+ROLL_START, ROLL_END = "2025-04", "2026-02"
+roll_rows = []
+for v in sorted(set(origin[panel.split == "train"])):
+    if not (ROLL_START <= v <= ROLL_END):
+        continue
+    tr = panel[(panel.split == "train") & (origin.apply(lambda u: plus_months(u, 3) <= v))]
+    va = panel[(panel.split == "train") & (origin == v)]
+    if len(tr) < 30 or len(va) == 0:
+        continue
+    pipe = fit_pipeline(tr)
+    roll_rows.append(pd.DataFrame({
+        "slug": va["slug"].values, "origin_month": va["origin_month"].astype(str).values,
+        "y_true": va["target_growth"].values,
+        "y_pred": pipe.predict(va[TREND_COLS]),
+        "model": PRODUCTION_MODEL, "split": "rolling_retrospective",
+        "n_train_rows": len(tr)}))
+roll = pd.concat(roll_rows) if roll_rows else pd.DataFrame()
+
+# Out-of-fold predictions for the three designated validation months. These use
+# the same fixed alpha; they are included because the CV reports on them.
 VAL_ORIGINS = ["2025-10", "2025-12", "2026-02"]
 oof_rows = []
 for v in VAL_ORIGINS:
@@ -112,7 +137,8 @@ for v in VAL_ORIGINS:
         "slug": va["slug"].values, "origin_month": va["origin_month"].astype(str).values,
         "y_true": va["target_growth"].values,
         "y_pred": pipe.predict(va[TREND_COLS]),
-        "model": PRODUCTION_MODEL, "split": "out_of_fold"}))
+        "model": PRODUCTION_MODEL, "split": "out_of_fold",
+        "n_train_rows": len(tr)}))
 oof = pd.concat(oof_rows)
 
 fut = fc.rename(columns={"forecast_origin": "origin_month"})[
@@ -120,17 +146,22 @@ fut = fc.rename(columns={"forecast_origin": "origin_month"})[
 fut["y_true"] = np.nan
 fut["y_pred"] = fut.pop("predicted_growth")
 fut["split"] = "future"
+fut["n_train_rows"] = fc["n_train_rows"].values
 
-allp = pd.concat([oof, test, fut], ignore_index=True)[
-    ["slug", "origin_month", "y_true", "y_pred", "model", "split"]]
+allp = pd.concat([roll, oof, test, fut], ignore_index=True)[
+    ["slug", "origin_month", "y_true", "y_pred", "model", "split", "n_train_rows"]]
 allp.to_csv(f"{OUT}/all_predictions.csv", index=False)
 
 # Coverage note, so that missing out-of-fold rows are explicit rather than implied.
+roll_n = (allp.split == "rolling_retrospective").sum()
 cover = pd.DataFrame([{
-    "split": "out_of_fold", "rows": int((allp.split == "out_of_fold").sum()),
-    "origins": ", ".join(VAL_ORIGINS),
-    "note": "Only the three designated validation months have a purged OOF fit. "
-            "Other training origins have no out-of-fold prediction."},
+    "split": "rolling_retrospective", "rows": int(roll_n),
+    "origins": f"{ROLL_START}..{ROLL_END}",
+    "note": "Retrospective rolling fits with the globally fixed alpha (not nested "
+            "past-only selection). n_train_rows recorded per row; 2025-04 has 30 rows."},
+    {"split": "out_of_fold", "rows": int((allp.split == "out_of_fold").sum()),
+     "origins": ", ".join(VAL_ORIGINS),
+     "note": "The three designated validation months, same fixed alpha."},
     {"split": "test", "rows": int((allp.split == "test").sum()),
      "origins": "2026-05..2026-07", "note": "Locked backtest, scored once."},
     {"split": "future", "rows": int((allp.split == "future").sum()),
@@ -141,5 +172,5 @@ print(f"production model {PRODUCTION_MODEL}, alpha={ALPHA}")
 print(f"forecasts: {len(fc)} rows | all_predictions: {len(allp)} rows")
 print(cover.to_string(index=False))
 json.dump({"model": PRODUCTION_MODEL, "alpha": ALPHA, "origins": FORECAST_ORIGINS,
-           "selection_rule": "declared before scoring the locked test; see module docstring"},
+           "selection_rule": "fixed production choice: simplest specification, reproduces Part B exactly, Trends-only coverage for new brands; not the CV-optimal arm and not chosen on the locked test"},
           open(f"{OUT}/forecast_meta.json", "w"), indent=2)

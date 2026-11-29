@@ -22,12 +22,8 @@ import re
 import numpy as np
 import pandas as pd
 from scipy.stats import spearmanr
-from sklearn.compose import ColumnTransformer
-from sklearn.decomposition import PCA
-from sklearn.impute import SimpleImputer
-from sklearn.linear_model import Ridge
-from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import StandardScaler
+
+from e_common import build_model_pipeline
 
 SEED = 2026
 BASELINE = "outputs/trends/baseline_predictions.csv"
@@ -75,26 +71,6 @@ def plus_months(m: str, k: int) -> str:
     return f"{y:04d}-{mo:02d}"
 
 
-def build_pipeline(cols, pca_cols, n_pca, alpha):
-    """Scale every block; compress only the named block with PCA."""
-    pca_cols = [c for c in (pca_cols or []) if c in cols]
-    rest = [c for c in cols if c not in pca_cols]
-    parts = []
-    if pca_cols:
-        parts.append(("clip_pca", Pipeline([
-            ("impute", SimpleImputer(strategy="median")),
-            ("scale", StandardScaler()),
-            ("pca", PCA(n_components=min(n_pca, len(pca_cols)), random_state=SEED)),
-        ]), pca_cols))
-    if rest:
-        parts.append(("rest", Pipeline([
-            ("impute", SimpleImputer(strategy="median")),
-            ("scale", StandardScaler()),
-        ]), rest))
-    return Pipeline([("prep", ColumnTransformer(parts, remainder="drop")),
-                     ("ridge", Ridge(alpha=alpha))])
-
-
 def cv_mae(X, y, origin, split, pca_cols, n_pca, alpha):
     maes = []
     for v in VAL_ORIGINS:
@@ -102,7 +78,7 @@ def cv_mae(X, y, origin, split, pca_cols, n_pca, alpha):
         va = origin == v
         if tr.sum() < 30 or va.sum() == 0:
             continue
-        pipe = build_pipeline(list(X.columns), pca_cols, n_pca, alpha)
+        pipe = build_model_pipeline(list(X.columns), pca_cols, n_pca, alpha)
         pipe.fit(X[tr], y[tr])
         maes.append(float(np.mean(np.abs(pipe.predict(X[va]) - y[va]))))
     return float(np.mean(maes)) if maes else np.nan
@@ -132,7 +108,7 @@ for arm, spec in ARMS.items():
 
     cv_score, n_pca, alpha = best
     tr, te = split == "train", split == "test"
-    pipe = build_pipeline(cols, pca_cols, n_pca or 0, alpha)
+    pipe = build_model_pipeline(cols, pca_cols, n_pca or 0, alpha)
     pipe.fit(X[tr], y[tr])
     pred = pipe.predict(X[te])
 
