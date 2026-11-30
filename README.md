@@ -18,7 +18,7 @@ This is next-three-month versus past-three-month search-interest growth, not sal
 
 ### Status — 30 November 2026
 
-The core analyses and all supplementary experiments through PR #13 are merged into main. **Freeze the analysis**: do not collect more data, add models, alter the frozen protocol or tune against the test set merely to improve results. Remaining work is independent verification, commercial synthesis, presentation/video and the final report.
+The core analyses and supplementary experiments are merged through PR #13; the presentation package (PR #15) and buyer-facing business interpretation (PR #16) are also merged into main. **Freeze the analysis**: do not collect more data, add models, alter the frozen protocol or tune against the test set merely to improve results. Remaining work is independent verification and review resolutions, final presentation preparation, video recording/submission and the IEEE report.
 
 | Deliverable | Status | Evidence |
 | --- | --- | --- |
@@ -33,7 +33,10 @@ The core analyses and all supplementary experiments through PR #13 are merged in
 | Static dashboard | Complete; final review pending | [Dashboard](docs/dashboard/index.html), [rebuild/deploy instructions](docs/dashboard/README.md) |
 | Topic/query level-shift check | Complete, supplementary | [Level-shift results](outputs/trends/level_shift_check/README.md) |
 | Remaining independent reviews | Pending | Section 7 |
-| Business synthesis, slides, video and final report | Pending | Sections 3, 5 and 8 |
+| Business interpretation and buyer recommendations | Complete; independent review pending | [Business interpretation](outputs/interpretation/business_interpretation.md) |
+| Presentation slides and speaker notes | 14-slide package delivered; final checks pending | [Presentation README](presentation/README.md), [PDF](presentation/Brand_Momentum_Presentation.pdf), [slides with notes](presentation/index.html) |
+| Presentation video | Pending | Section 5 |
+| Final IEEE report | Pending | Sections 5 and 8 |
 
 ### Main findings
 
@@ -123,13 +126,13 @@ Workstream ownership stays A–E. Completed means the outputs are committed and 
 
 ### A — Data collection, downstream analysis and business synthesis
 
-**Completed:** portfolio/candidate data collection, numeric post metadata, four-candidate CLIP/YOLO/OCR feature handoff, caption analysis, seasonal and Chronos interval supplements, Brand Momentum Index, dashboard, and targeted Trends topic/query robustness check. E completed the candidate forecast and backtest computation.
+**Completed:** portfolio/candidate data collection, numeric post metadata, four-candidate CLIP/YOLO/OCR feature handoff, caption analysis, seasonal and Chronos interval supplements, Brand Momentum Index, dashboard, targeted Trends topic/query robustness check, and [buyer-facing business interpretation](outputs/interpretation/business_interpretation.md) (PR #16). E completed the candidate forecast and backtest computation. The interpretation covers the October-origin watchlist for November 2026–January 2027, seasonal/interval/topic-shift cautions, visual and caption profiles, four candidate cases, proposed monthly buyer workflow and limitations. The 14-slide presentation and speaker notes are also delivered (PR #15).
 
 **Current index specification:** [PR #11's frozen protocol](outputs/index/PROTOCOL.md) supersedes the preliminary 28 Nov plan. Components are search YoY growth, E's predicted growth, posting change and keyword-based announcement share. Search YoY replaces the preliminary recent-growth wording; announcement share replaces the planned CLIP visual-change component because the index now examines a separate, interpretable brand-activity proxy. CLIP visual change remains in E's compact semantic-model comparison and CLIP visual themes remain available in the dashboard. This is an explicitly documented post-hoc design, not a modification of E's frozen evaluation or a claim that caption signals improve forecasts.
 
 PCA and equal-weight scaling use only 89 complete training rows from three designated validation-origin forecast months. The full 660-row grid preserves unavailable origins. Test comparison uses all 90 common rows; the index underperforms E's forecast. The four candidates use frozen portfolio transforms without portfolio ranks or colours. Green/amber/red are relative index ranks, not buying signals or absolute growth predictions.
 
-**Remaining by 5 Dec:** finalise the evidence-linked commercial synthesis, including the original-brand forecast watchlist, visual themes, model disagreement and data-quality caveats, and four candidate cases. The dashboard already provides a buyer-oriented first draft; use [the dashboard](docs/dashboard/README.md) and committed figures rather than recomputing the analysis. Keep forecast direction separate from descriptive index scores, and flag Aesop, Artemide and Jo Malone London for source-quality caution. Confirm presentation-ready materials and dashboard deployment if needed.
+**Remaining by 5 Dec:** coordinate C→A review of the delivered business interpretation, dashboard and supplementary analyses; resolve any material findings. Keep forecast direction separate from descriptive index scores, and retain source-quality cautions for Aesop, Artemide and Jo Malone London. The analytical work and buyer recommendations are delivered; no further modelling is required. Coordinate the final slide checks, member names on the cover, rehearsal, video recording/submission, and report preparation with the group. Verify GitHub Pages deployment if using the live dashboard demo. See [presentation preparation instructions](presentation/README.md).
 
 ### B — Google Trends, targets and baseline forecasting
 
@@ -251,10 +254,11 @@ The condition addresses **forecast-time data availability**, not simply autocorr
 | 25–29 Nov | Data, fixed split, image sample, feature handoffs and B/C/D deliverables | Completed |
 | 29 Nov | E model comparison and candidate forecasts merged | Completed |
 | 30 Nov | C→D review, caption analysis, index, dashboard and supplementary checks merged | Completed |
+| 30 Nov | Buyer-facing business interpretation and 14-slide presentation with speaker notes/PDF merged (PRs #15–16) | Delivered; final checks pending |
 | **1 Dec** | B→C independent review | Pending |
 | **3 Dec** | C→B and C→E independent reviews; flag any blockers promptly | Pending |
-| **5 Dec** | C→A independent review; final business synthesis and review resolutions | Pending |
-| **6 Dec** | Figures, slides and video ready for group review | Pending |
+| **5 Dec** | C→A independent review of delivered business synthesis and other A outputs; review resolutions | Pending |
+| **6 Dec** | Final slide/figure checks, cover names, rehearsal, dashboard-demo check and video ready for group review | Slides and figures delivered; final checks/recording pending |
 | **7 Dec** | Presentation video submission | Pending |
 | **11 Dec** | Selected-group live presentation (10-minute presentation + 5-minute Q&A) | As applicable |
 | **18 Dec** | Final IEEE report (maximum 4 A4 pages) | Pending |
@@ -300,7 +304,7 @@ The lecturer requires verification of coding-agent output. **Do not use the orig
 | C | D — OCR, monthly integration and activity | [`reviews/C_reviews_D.md`](reviews/C_reviews_D.md) | Completed (PR #9) |
 | C | B — Trends provenance, target/split, baselines, Chronos, HK and descriptive shifts | `reviews/C_reviews_B.md` | 3 Dec, pending |
 | C | E — preprocessing/CV, test metrics, bootstrap, forecasts and candidate multimodal evaluation | `reviews/C_reviews_E.md` | 3 Dec, pending |
-| C | A — data/candidate handoffs, caption audit, seasonal and Chronos interval supplements, index, dashboard, topic/query check and interpretation | `reviews/C_reviews_A.md` | 5 Dec, pending |
+| C | A — data/candidate handoffs, caption audit, seasonal and Chronos interval supplements, index, dashboard, topic/query check and business interpretation (PR #16) | `reviews/C_reviews_A.md` | 5 Dec, pending |
 
 For C→A, review the additional analyses and dashboard from their frozen inputs, not the entire original image pipeline a second time. For C→B and C→E, independently recompute selected results and check the point-in-time protocol rather than requiring full pretrained-model inference reruns. Reuse already documented evidence as context, but identify which checks are independently executed and which are inspected only. A finding about C's own original CLIP/YOLO work must be assessed by B, not signed off by C.
 
@@ -308,8 +312,8 @@ Each review records reviewer/tool/session, commit and files checked, commands/re
 
 ## 8. Final deliverables
 
-**Completed analytical package:** dataset/provenance; matched and extended Trends baselines; pretrained Chronos benchmark; shared-test multimodal ablation; MAE/rank and uncertainty evaluation; visual/caption findings; forecast watchlist; candidate-brand evaluation; descriptive index; static dashboard and source code.
+**Completed analytical and presentation package:** dataset/provenance; matched and extended Trends baselines; pretrained Chronos benchmark; shared-test multimodal ablation; MAE/rank and uncertainty evaluation; visual/caption findings; forecast watchlist; candidate-brand evaluation; descriptive index; static dashboard and source code; [business recommendations](outputs/interpretation/business_interpretation.md); and the [14-slide deck, PDF and speaker notes](presentation/README.md).
 
-**Remaining group submission:** formal independent reviews and resolutions, evidence-linked business recommendations, figures/slides, presentation video and final IEEE report (maximum 4 A4 pages). Use the existing figures and tables. Prioritise the frozen core evaluation; report the additional experiments as supplementary or post-hoc where appropriate. Do not claim that the PCA index predicts demand, that a sampling interval is calibrated, or that topic/query discrepancies establish real sales changes.
+**Remaining group submission:** formal independent reviews and resolutions, final slide and speaker-note checks, member names, rehearsal, presentation video recording/submission and final IEEE report (maximum 4 A4 pages). The master presentation sources are under `presentation/`; rebuild the combined HTML and PDF together after edits. Verify the dashboard link/demo before recording. Use the existing figures and tables. Prioritise the frozen core evaluation; report the additional experiments as supplementary or post-hoc where appropriate. Do not claim that the PCA index predicts demand, that a sampling interval is calibrated, or that topic/query discrepancies establish real sales changes.
 
 The video is due 7 Dec; the recorded video's exact duration and format are not established in this README. The live presentation on 11 Dec is 10 minutes plus 5 minutes of Q&A for selected groups. The final report is due 18 Dec.
