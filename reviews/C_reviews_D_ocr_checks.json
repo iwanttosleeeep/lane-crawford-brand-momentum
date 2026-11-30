@@ -1,0 +1,259 @@
+{
+  "method": "Independent Reader.detect(RGB) plus Reader.recognize(RGB2GRAY), no imports from D implementation",
+  "python": "3.12.14",
+  "versions": {
+    "easyocr": "1.7.2",
+    "torch": "2.8.0+cpu",
+    "torchvision": "0.23.0+cpu",
+    "opencv-python-headless": "5.1.0.95",
+    "numpy": "2.3.5",
+    "Pillow": "13.0.0"
+  },
+  "weights_match_D_sha256": true,
+  "images_checked": 8,
+  "integer_features_matching": 8,
+  "all_features_matching_at_1e_6": 8,
+  "max_absolute_feature_difference": 5.244942313797907e-09,
+  "records": [
+    {
+      "image_id": "aesop/DC1n-QDtFer_0.jpg",
+      "slug": "aesop",
+      "saved": {
+        "ocr_has_text": 0.0,
+        "ocr_n_regions": 0.0,
+        "ocr_n_chars": 0.0,
+        "ocr_has_brand_mention": 0.0,
+        "ocr_n_regions_all": 0.0,
+        "ocr_text_area_share": 0.0
+      },
+      "recomputed": {
+        "ocr_has_text": 0,
+        "ocr_n_regions": 0,
+        "ocr_n_chars": 0,
+        "ocr_has_brand_mention": 0,
+        "ocr_n_regions_all": 0,
+        "ocr_text_area_share": 0.0
+      },
+      "differences": {
+        "ocr_has_text": 0.0,
+        "ocr_n_regions": 0.0,
+        "ocr_n_chars": 0.0,
+        "ocr_has_brand_mention": 0.0,
+        "ocr_n_regions_all": 0.0,
+        "ocr_text_area_share": 0.0
+      },
+      "integer_features_match": true,
+      "all_features_match_at_1e_6": true
+    },
+    {
+      "image_id": "aesop/DB80l0RxBan_0.jpg",
+      "slug": "aesop",
+      "saved": {
+        "ocr_has_text": 1.0,
+        "ocr_n_regions": 2.0,
+        "ocr_n_chars": 11.0,
+        "ocr_has_brand_mention": 1.0,
+        "ocr_n_regions_all": 2.0,
+        "ocr_text_area_share": 0.003940829075872898
+      },
+      "recomputed": {
+        "ocr_has_text": 1,
+        "ocr_n_regions": 2,
+        "ocr_n_chars": 11,
+        "ocr_has_brand_mention": 1,
+        "ocr_n_regions_all": 2,
+        "ocr_text_area_share": 0.003940829136141636
+      },
+      "differences": {
+        "ocr_has_text": 0.0,
+        "ocr_n_regions": 0.0,
+        "ocr_n_chars": 0.0,
+        "ocr_has_brand_mention": 0.0,
+        "ocr_n_regions_all": 0.0,
+        "ocr_text_area_share": 6.026873791697973e-11
+      },
+      "integer_features_match": true,
+      "all_features_match_at_1e_6": true
+    },
+    {
+      "image_id": "bangolufsen/DLVNTdktvtI_0.jpg",
+      "slug": "bang-olufsen",
+      "saved": {
+        "ocr_has_text": 1.0,
+        "ocr_n_regions": 2.0,
+        "ocr_n_chars": 11.0,
+        "ocr_has_brand_mention": 1.0,
+        "ocr_n_regions_all": 2.0,
+        "ocr_text_area_share": 0.0013354701222851872
+      },
+      "recomputed": {
+        "ocr_has_text": 1,
+        "ocr_n_regions": 2,
+        "ocr_n_chars": 11,
+        "ocr_has_brand_mention": 1,
+        "ocr_n_regions_all": 2,
+        "ocr_text_area_share": 0.0013354700854700855
+      },
+      "differences": {
+        "ocr_has_text": 0.0,
+        "ocr_n_regions": 0.0,
+        "ocr_n_chars": 0.0,
+        "ocr_has_brand_mention": 0.0,
+        "ocr_n_regions_all": 0.0,
+        "ocr_text_area_share": -3.6815101748383094e-11
+      },
+      "integer_features_match": true,
+      "all_features_match_at_1e_6": true
+    },
+    {
+      "image_id": "jomalonelondon/DCJ28q4tsN5_0.jpg",
+      "slug": "jo-malone-london",
+      "saved": {
+        "ocr_has_text": 1.0,
+        "ocr_n_regions": 3.0,
+        "ocr_n_chars": 16.0,
+        "ocr_has_brand_mention": 1.0,
+        "ocr_n_regions_all": 5.0,
+        "ocr_text_area_share": 0.01935150846838951
+      },
+      "recomputed": {
+        "ocr_has_text": 1,
+        "ocr_n_regions": 3,
+        "ocr_n_chars": 16,
+        "ocr_has_brand_mention": 1,
+        "ocr_n_regions_all": 5,
+        "ocr_text_area_share": 0.019351507781294824
+      },
+      "differences": {
+        "ocr_has_text": 0.0,
+        "ocr_n_regions": 0.0,
+        "ocr_n_chars": 0.0,
+        "ocr_has_brand_mention": 0.0,
+        "ocr_n_regions_all": 0.0,
+        "ocr_text_area_share": -6.870946867021388e-10
+      },
+      "integer_features_match": true,
+      "all_features_match_at_1e_6": true
+    },
+    {
+      "image_id": "nothing/DDrb6gJTZWn_0.jpg",
+      "slug": "nothing",
+      "saved": {
+        "ocr_has_text": 1.0,
+        "ocr_n_regions": 1.0,
+        "ocr_n_chars": 7.0,
+        "ocr_has_brand_mention": 1.0,
+        "ocr_n_regions_all": 1.0,
+        "ocr_text_area_share": 0.0029168836772441864
+      },
+      "recomputed": {
+        "ocr_has_text": 1,
+        "ocr_n_regions": 1,
+        "ocr_n_chars": 7,
+        "ocr_has_brand_mention": 1,
+        "ocr_n_regions_all": 1,
+        "ocr_text_area_share": 0.002916883699309307
+      },
+      "differences": {
+        "ocr_has_text": 0.0,
+        "ocr_n_regions": 0.0,
+        "ocr_n_chars": 0.0,
+        "ocr_has_brand_mention": 0.0,
+        "ocr_n_regions_all": 0.0,
+        "ocr_text_area_share": 2.206512056401877e-11
+      },
+      "integer_features_match": true,
+      "all_features_match_at_1e_6": true
+    },
+    {
+      "image_id": "ouraring/DCFeRCfN9Og_0.jpg",
+      "slug": "oura",
+      "saved": {
+        "ocr_has_text": 1.0,
+        "ocr_n_regions": 15.0,
+        "ocr_n_chars": 153.0,
+        "ocr_has_brand_mention": 1.0,
+        "ocr_n_regions_all": 15.0,
+        "ocr_text_area_share": 0.11027999222278595
+      },
+      "recomputed": {
+        "ocr_has_text": 1,
+        "ocr_n_regions": 15,
+        "ocr_n_chars": 153,
+        "ocr_has_brand_mention": 1,
+        "ocr_n_regions_all": 15,
+        "ocr_text_area_share": 0.1102799912939395
+      },
+      "differences": {
+        "ocr_has_text": 0.0,
+        "ocr_n_regions": 0.0,
+        "ocr_n_chars": 0.0,
+        "ocr_has_brand_mention": 0.0,
+        "ocr_n_regions_all": 0.0,
+        "ocr_text_area_share": -9.28846444203657e-10
+      },
+      "integer_features_match": true,
+      "all_features_match_at_1e_6": true
+    },
+    {
+      "image_id": "jellycat/DH5Xz3OMJhu_0.jpg",
+      "slug": "jellycat",
+      "saved": {
+        "ocr_has_text": 1.0,
+        "ocr_n_regions": 3.0,
+        "ocr_n_chars": 35.0,
+        "ocr_has_brand_mention": 1.0,
+        "ocr_n_regions_all": 4.0,
+        "ocr_text_area_share": 0.05112805217504501
+      },
+      "recomputed": {
+        "ocr_has_text": 1,
+        "ocr_n_regions": 3,
+        "ocr_n_chars": 35,
+        "ocr_has_brand_mention": 1,
+        "ocr_n_regions_all": 4,
+        "ocr_text_area_share": 0.051128050449082085
+      },
+      "differences": {
+        "ocr_has_text": 0.0,
+        "ocr_n_regions": 0.0,
+        "ocr_n_chars": 0.0,
+        "ocr_has_brand_mention": 0.0,
+        "ocr_n_regions_all": 0.0,
+        "ocr_text_area_share": -1.725962928134095e-09
+      },
+      "integer_features_match": true,
+      "all_features_match_at_1e_6": true
+    },
+    {
+      "image_id": "fortnums/DCls0bWPgCn_0.jpg",
+      "slug": "fortnum-mason",
+      "saved": {
+        "ocr_has_text": 1.0,
+        "ocr_n_regions": 19.0,
+        "ocr_n_chars": 137.0,
+        "ocr_has_brand_mention": 1.0,
+        "ocr_n_regions_all": 21.0,
+        "ocr_text_area_share": 0.16528990864753723
+      },
+      "recomputed": {
+        "ocr_has_text": 1,
+        "ocr_n_regions": 19,
+        "ocr_n_chars": 137,
+        "ocr_has_brand_mention": 1,
+        "ocr_n_regions_all": 21,
+        "ocr_text_area_share": 0.16528990340259492
+      },
+      "differences": {
+        "ocr_has_text": 0.0,
+        "ocr_n_regions": 0.0,
+        "ocr_n_chars": 0.0,
+        "ocr_has_brand_mention": 0.0,
+        "ocr_n_regions_all": 0.0,
+        "ocr_text_area_share": -5.244942313797907e-09
+      },
+      "integer_features_match": true,
+      "all_features_match_at_1e_6": true
+    }
+  ]
+}
