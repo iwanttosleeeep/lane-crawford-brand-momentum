@@ -1,0 +1,25 @@
+{
+  "input_rows": 1732,
+  "month_mismatches_vs_timestamp": 0,
+  "posts_after_snapshot": 0,
+  "duplicate_post_rows": 0,
+  "conflicting_duplicates": 0,
+  "unique_posts": 1732,
+  "video_views_non_missing": 0,
+  "output_rows": 100,
+  "brands": 4,
+  "months": "2024-11 to 2026-11",
+  "sum_n_posts_full": 1732,
+  "posts_missing_likes": 8,
+  "video_posts": 642,
+  "video_posts_with_plays": 642,
+  "coverage_status_counts": {
+    "observed": 96,
+    "observed_partial_month": 4
+  },
+  "months_without_posts": {},
+  "latest_post_timestamp": "2026-11-24T01:16:27Z",
+  "snapshot_date": "2026-11-24",
+  "output_sha256": "83d2bdd41e2517e109cb86aae5435b968064342a3d169a4292d58832b6a0f179",
+  "input_sha256": "85f550b55d8b9a7a180c0597e36d270825f02fa27d9dcf7cfc3bc537af936e6a"
+}
