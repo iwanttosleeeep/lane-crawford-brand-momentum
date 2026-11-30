@@ -1,0 +1,4 @@
+slug,pearson_fresh_vs_stored,n_complete_pairs,stored_before,stored_after,fresh_before,fresh_after,stored_after_before_ratio,fresh_after_before_ratio,stored_log_level_ratio,fresh_log_level_ratio,shift_still_present,stored_search_vs_last_year,fresh_search_vs_last_year
+aesop,0.998979553821,59,55.25,8.25,55,8,0.149321266968,0.145454545455,-1.90165514005,-1.92789164355,True,-1.89316480504,-1.88825729763
+artemide,0.99967465564,59,15,70.2,6,27.6,4.68,4.6,1.54329810993,1.5260563035,True,1.47067415764,1.3583719005
+jo-malone-london,0.998834276461,59,6.43333333333,39.55,4.18333333333,25.5666666667,6.14766839378,6.11155378486,1.81607288697,1.8101810428,True,1.69656139076,1.63420894717

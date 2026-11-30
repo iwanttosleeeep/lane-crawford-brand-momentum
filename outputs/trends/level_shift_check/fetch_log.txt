@@ -1,0 +1,6 @@
+[2026-11-30T12:10:15Z] Joint comparison: aesop: ['/m/0j_3lkw', 'Aesop skincare', 'Aesop']
+[2026-11-30T12:10:20Z] Saved aesop: 262 weekly points, 3 jointly fetched series
+[2026-11-30T12:10:31Z] Joint comparison: artemide: ['/m/026p2z5', 'Artemide']
+[2026-11-30T12:10:35Z] Saved artemide: 262 weekly points, 2 jointly fetched series
+[2026-11-30T12:10:48Z] Joint comparison: jo-malone-london: ['/g/11b6s_y1x9', 'Jo Malone London perfume', 'Jo Malone']
+[2026-11-30T12:10:53Z] Saved jo-malone-london: 262 weekly points, 3 jointly fetched series

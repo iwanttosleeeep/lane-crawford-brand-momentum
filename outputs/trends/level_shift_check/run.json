@@ -1,0 +1,125 @@
+{
+  "started_at_utc": "2026-11-30T12:10:15+00:00",
+  "status": "complete",
+  "one_collection_run": true,
+  "source_commit": "5a6ec4f1ec11f389ca148c944d4eda18c6e14a30",
+  "code_sha256": "275327bbe7063185b27482c6480a9d9a5cafcf864881b7e9bcac79ac66c337a4",
+  "collector_sha256": "d59257a3b151f7756f364af2d799ac4e6ada835db2d8bdca787f3ac5ac9693d4",
+  "stored_trends_sha256": "6f5ec79e9f29df880508e3339d2b3c5af96e81f3243090cacc349f1d365bd080",
+  "brands_sha256": "89cb00e794ef8e00f99b304fff728b5c7a21aceb13914c9126c303171b5855fe",
+  "versions": {
+    "python": "3.14.6",
+    "pytrends": "4.9.2",
+    "pandas": "3.0.6",
+    "numpy": "2.5.3",
+    "requests": "2.34.2"
+  },
+  "settings": {
+    "timeframe": "today 5-y",
+    "geo": "",
+    "cat": 0,
+    "gprop": "",
+    "hl": "en-US",
+    "tz": 0,
+    "timeout": [
+      10,
+      30
+    ],
+    "delay": 10.0,
+    "delay_jitter": [
+      0,
+      3
+    ],
+    "max_429_retries": 3,
+    "backoff": 60.0,
+    "backoff_jitter": [
+      0,
+      10
+    ]
+  },
+  "brands": {
+    "aesop": {
+      "topic": {
+        "mid": "/m/0j_3lkw",
+        "name": "Aesop",
+        "type": "Topic"
+      },
+      "queries": [
+        {
+          "text": "Aesop skincare",
+          "eligible_for_verdict": true
+        },
+        {
+          "text": "Aesop",
+          "eligible_for_verdict": false
+        }
+      ],
+      "columns_in_request_order": [
+        "topic",
+        "query_1",
+        "query_2"
+      ],
+      "started_at_utc": "2026-11-30T12:10:15+00:00",
+      "status": "success",
+      "n_weekly_points": 262,
+      "weekly_sha256": "56746f5c70b61e4e0b29e90ddf8d782f2e9c5aefd9ce37416cbcb865fd4b85b6",
+      "first_date": "2021-11-28 00:00:00",
+      "last_date": "2026-11-29 00:00:00",
+      "finished_at_utc": "2026-11-30T12:10:20+00:00"
+    },
+    "artemide": {
+      "topic": {
+        "mid": "/m/026p2z5",
+        "name": "Artemide",
+        "type": "Topic"
+      },
+      "queries": [
+        {
+          "text": "Artemide",
+          "eligible_for_verdict": true
+        }
+      ],
+      "columns_in_request_order": [
+        "topic",
+        "query_1"
+      ],
+      "started_at_utc": "2026-11-30T12:10:31+00:00",
+      "status": "success",
+      "n_weekly_points": 262,
+      "weekly_sha256": "260545c131374cc722786b9ebb674df7b29a7e7578fde07da1843325eee7676e",
+      "first_date": "2021-11-28 00:00:00",
+      "last_date": "2026-11-29 00:00:00",
+      "finished_at_utc": "2026-11-30T12:10:35+00:00"
+    },
+    "jo-malone-london": {
+      "topic": {
+        "mid": "/g/11b6s_y1x9",
+        "name": "Jo Malone London",
+        "type": "Topic"
+      },
+      "queries": [
+        {
+          "text": "Jo Malone London perfume",
+          "eligible_for_verdict": true
+        },
+        {
+          "text": "Jo Malone",
+          "eligible_for_verdict": true
+        }
+      ],
+      "columns_in_request_order": [
+        "topic",
+        "query_1",
+        "query_2"
+      ],
+      "started_at_utc": "2026-11-30T12:10:48+00:00",
+      "status": "success",
+      "n_weekly_points": 262,
+      "weekly_sha256": "64fc08e87cea6014f9662f15e0778571e8b69d45f5247cb306eb5769d559a9db",
+      "first_date": "2021-11-28 00:00:00",
+      "last_date": "2026-11-29 00:00:00",
+      "finished_at_utc": "2026-11-30T12:10:53+00:00"
+    }
+  },
+  "finished_at_utc": "2026-11-30T12:10:53+00:00"
+}
