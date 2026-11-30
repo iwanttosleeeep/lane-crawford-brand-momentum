@@ -1,0 +1,16 @@
+{
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "system": "You label Instagram posts from official brand accounts. Answer with one word: Yes or No.",
+  "question": "Does this post ANNOUNCE something new that was not available or happening before: a new product, new collection or colourway, a new collaboration, a pre-order, a new store, or an upcoming event? Answer No if it mainly shows or describes products that are already available, tells a brand or craft story, gives tips or recipes, or is a seasonal greeting without a new item.\n\nPost: \"{text}\"\n\nAnswer:",
+  "keyword_rule": "\\b(new|introducing|just dropped|now available|available now|pre-?order|launch(es|ing|ed)?|coming soon|arrives?|debut(s|ing)?|unveil(s|ing)?|first look|limited edition|opening|now open|nouveau|nouvelle)\\b",
+  "threshold": 0.5,
+  "dry_run": false,
+  "model_commit": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "transformers": "4.57.1",
+  "torch": "2.14.1+cu130",
+  "posts": 13896,
+  "with_caption": 13862,
+  "llm_new_share": 0.2402,
+  "kw_new_share": 0.2447,
+  "audit_seed": 31
+}

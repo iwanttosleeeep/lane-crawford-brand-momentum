@@ -1,0 +1,33 @@
+{
+  "model": "MoritzLaurer/deberta-v3-base-zeroshot-v2.0",
+  "hypothesis_template": "This Instagram post is about {}.",
+  "labels": {
+    "launch": "a new product launch or new collection",
+    "collab": "a collaboration with another brand, artist or celebrity",
+    "seasonal": "a holiday, gift or seasonal campaign",
+    "sale": "a sale, discount or special offer",
+    "event": "an event, pop-up or store opening",
+    "story": "brand heritage, craft or behind the scenes",
+    "product": "showcasing an existing product and how to use it",
+    "casual": "a casual, humorous or community engagement post"
+  },
+  "multi_label": false,
+  "dry_run": false,
+  "audit_seed": 2026,
+  "model_commit": null,
+  "transformers": "5.22.1",
+  "torch": "2.14.1+cu130",
+  "posts": 13896,
+  "with_caption": 13862,
+  "top_label_counts": {
+    "seasonal": 2305,
+    "event": 1034,
+    "story": 2330,
+    "launch": 3721,
+    "collab": 948,
+    "product": 325,
+    "casual": 2808,
+    "sale": 391,
+    "no_caption": 34
+  }
+}
