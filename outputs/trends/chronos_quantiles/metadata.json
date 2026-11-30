@@ -1,0 +1,92 @@
+{
+  "model": "amazon/chronos-t5-small",
+  "revision": "a971ba21945c4f1796b17a91fe69214b5f4ad472",
+  "reported_environment": {
+    "python": "3.11.8",
+    "torch": "2.14.1+cpu",
+    "transformers": "5.20.2",
+    "chronos-forecasting": "2.3.2"
+  },
+  "python": "3.11.8",
+  "platform": "Linux-6.8.0-1073-azure-x86_64-with-glibc2.35",
+  "numpy": "2.4.6",
+  "pandas": "3.1.1",
+  "device": "cpu",
+  "dtype": "torch.float32",
+  "torch_num_threads": 1,
+  "context_length_limit": 512,
+  "prediction_length": 3,
+  "num_samples": 100,
+  "seed": 2026,
+  "seed_set_after_model_load": true,
+  "batch_size": 5,
+  "ordering": "origin_month then slug, ascending",
+  "sampling": {
+    "temperature": 1.0,
+    "top_k": 50,
+    "top_p": 1.0,
+    "source": "pinned checkpoint chronos_config defaults"
+  },
+  "b_point_decoding": {
+    "num_samples": 1,
+    "seed": 42,
+    "temperature": 1.0,
+    "top_k": 1,
+    "top_p": 1.0
+  },
+  "clipping": [
+    0.0,
+    100.0
+  ],
+  "quantiles": [
+    0.1,
+    0.5,
+    0.9
+  ],
+  "quantile_method": "linear",
+  "n_brand_origins": 180,
+  "n_paths": 18000,
+  "n_test": 90,
+  "test_origins": [
+    "2026-05",
+    "2026-06",
+    "2026-07"
+  ],
+  "forecast_origins": [
+    "2026-08",
+    "2026-09",
+    "2026-10"
+  ],
+  "input_meta": {
+    "excluded_months": [
+      "2026-11"
+    ],
+    "n_input_rows": 1827,
+    "n_excluded_rows": 30,
+    "n_duplicate_keys": 0,
+    "n_observed_rows": 1797,
+    "n_slugs": 30,
+    "trends_sha256": "6f5ec79e9f29df880508e3339d2b3c5af96e81f3243090cacc349f1d365bd080",
+    "targets_sha256": "3afd26285f7abe52c6547582724b733678adfe495341f6357b1a282a8bf83854",
+    "flags_sha256": "5127ecefdc9861d3b0c9ba820e5e47c42b6d7795be7b7d7905201b4925b8b090"
+  },
+  "baseline_script_sha256": "240ffb82dd4726e6e05e91fdd1317461d93db4f58a7e4ec52b25a3f5789045aa",
+  "analysis_script_sha256": "30565effe43e5f6438fe59a33379b7322f0735193e8953f7db6a561cc0b1d248",
+  "source_commit": "94bdef8afde4dba8a912cb817e6b39882a10821a",
+  "elapsed_sampling_seconds": 146.611602699,
+  "raw_min": 7.327058142436726e-07,
+  "raw_max": 129.32650756835938,
+  "clipped_below_zero": 0,
+  "clipped_above_100": 241,
+  "original_files_unchanged": true,
+  "protected_file_count": 231,
+  "github_run_url": "https://github.com/iwanttosleeeep/lane-crawford-brand-momentum/actions/runs/46368307887",
+  "output_sha256": {
+    "calibration.csv": "35e77f0fddaa1ddc646f530430a8376a6a43556199669dcec3aff3f82ecc6c4c",
+    "forecast_2026-10.csv": "90f8d33ad9e233d39a1725a2c39e768276164cf2693e9fbf998c7fe04089c8b4",
+    "growth_quantiles.csv": "e44ac46218365d1db85b7914d03e26190c30968a9925ba7759c04d8e8fa7745f",
+    "requirements_runtime.txt": "b5627c3ea7cefb330e8d72d0c8f0f4dac8c337ae1ec51ddd51c013f6950464e9",
+    "sample_paths.npz": "cc47a4cd90497ac1d0869051d38e58bfbd2cf94929fc1721d689160ce88143c4",
+    "test_calibration_details.csv": "dfee05d4e19172725364e72d42b4d0f9b4f9ec225270d7b10b2e61d23dd4d740"
+  }
+}
