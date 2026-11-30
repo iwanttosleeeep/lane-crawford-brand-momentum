@@ -1,0 +1,151 @@
+{
+  "python": "3.12.14",
+  "pandas": "3.0.1",
+  "numpy": "2.3.5",
+  "revision": "81502fbfe11231ff50991c8be18e1cc088ed6e95",
+  "d_owned_changes_since_pr5": [],
+  "image_aggregation": {
+    "sample_rows": 5863,
+    "grid_rows": 750,
+    "features": 607,
+    "valid_months": 735,
+    "empty_months": [
+      [
+        "bang-olufsen",
+        "2024-11"
+      ],
+      [
+        "bang-olufsen",
+        "2024-12"
+      ],
+      [
+        "bang-olufsen",
+        "2025-01"
+      ],
+      [
+        "bang-olufsen",
+        "2025-02"
+      ],
+      [
+        "jo-malone-london",
+        "2024-12"
+      ],
+      [
+        "marshall",
+        "2024-11"
+      ],
+      [
+        "marshall",
+        "2024-12"
+      ],
+      [
+        "marshall",
+        "2025-01"
+      ],
+      [
+        "marshall",
+        "2025-02"
+      ],
+      [
+        "marshall",
+        "2025-03"
+      ],
+      [
+        "nothing",
+        "2025-11"
+      ],
+      [
+        "stanley",
+        "2024-11"
+      ],
+      [
+        "stanley",
+        "2024-12"
+      ],
+      [
+        "teenage-engineering",
+        "2025-05"
+      ],
+      [
+        "trudon",
+        "2025-03"
+      ]
+    ],
+    "numeric_cells_compared": 446145,
+    "max_absolute_error": 0.0,
+    "origin_rows": 570,
+    "complete_origin_windows": 548,
+    "ocr_totals": {
+      "ocr_has_text": 2285.0,
+      "ocr_n_regions": 11146.0,
+      "ocr_n_chars": 95285.0,
+      "ocr_has_brand_mention": 507.0,
+      "ocr_n_regions_all": 17181.0,
+      "ocr_text_area_share": 125.07362365722656
+    }
+  },
+  "ocr_dtypes": {
+    "ocr_has_text": "int8",
+    "ocr_n_regions": "int32",
+    "ocr_n_chars": "int32",
+    "ocr_has_brand_mention": "int8",
+    "ocr_n_regions_all": "int32",
+    "ocr_text_area_share": "float32"
+  },
+  "raw_image_hashes": {
+    "manifest_rows": 22882,
+    "manifest_sha256": "5f15fd97dd8ec091b6aea6c71b953e29f993d68f6615f9f81fab2a9bac1bb74c",
+    "checked": 5863,
+    "matched": 5863
+  },
+  "activity": {
+    "posts": 12164,
+    "rows": 750,
+    "observed_months": 737,
+    "missing_likes": 459,
+    "sample_posts_in_export": 5863,
+    "coverage_status": {
+      "observed": 707,
+      "observed_partial_month": 30,
+      "before_first_observed_post": 10,
+      "no_post_in_export_unverified": 3
+    },
+    "max_csv_rounding_error": {
+      "n_posts_full": 0,
+      "n_video_posts": 0,
+      "n_collab_posts": 0,
+      "share_video_posts": 4.838709677379427e-07,
+      "mean_hashtags": 4.615384615291873e-05,
+      "n_posts_like_observed": 0,
+      "n_posts_comment_observed": 0,
+      "mean_likes_observed": 0.5,
+      "median_likes_observed": 0.5,
+      "mean_log1p_likes_observed": 4.849440474608002e-05,
+      "mean_comments_observed": 0.003913043478178224,
+      "median_comments_observed": 0
+    }
+  },
+  "sha256": {
+    "brands.csv": "1684489c41d5a8aa2b60987a519a94111f49bf0c779e4ab2677d4878fd7b7f3e",
+    "outputs/images/sample_manifest.csv": "34a39dd2b5829aa7b13edd5e9b7f285966757322a769f9124ffd056f6cea939d",
+    "outputs/images/sample_coverage.csv": "e6f2a5fa875fe6886ca47b5121b081408db2349ea90ae62a288a86535183f28c",
+    "outputs/images/clip_features.parquet": "9332165c1d7eea06972f48c802db5858381d7b8733358e2c4046e003daeef61e",
+    "outputs/images/yolo_features.parquet": "6609bd86e12f1bd8e2ba00a6ae6e3c70a7b59b054006a7aa8f940220b66c97c0",
+    "outputs/images/ocr_features.parquet": "c9ac3929f7c4bee35e07c9b37b719efe631f8e2d4c480f38554fcd63bf0368ef",
+    "outputs/images/monthly_image_features.parquet": "67eff27ccd1c1083f2c157ef406849b8ce3ccf6ea0804d7fdc99f003708064d0",
+    "outputs/images/origin_image_availability.csv": "333ebd93ff13c65394665cb016f5c83e2d7f533e77916223b638a458d45c9938",
+    "data/instagram/post_engagement.csv": "98e502df7ef70bf5365d5eff1854964c1b73613576c26566c18582e5614141ee",
+    "outputs/instagram/monthly_post_activity.csv": "88e39cf865ef36cf92b84e0986ac0d11fd6407c0d959bc8ec29881d245982472",
+    "src/images/extract_ocr.py": "f639022c1d493f9653333f6248e4cfb3f08705364e3484f9e6f7afa564a2d09a",
+    "src/images/build_monthly_features.py": "a9f2f58bb7078e09ec671cfea5e88d0a44ea8a1bfcb571ecac77d4b93c35d1b0",
+    "src/images/verify_ocr.py": "de26dc24c08c327d193c70a84a90784a7007ea9077f94998b708a034d1e0b28d",
+    "src/instagram/build_post_activity.py": "bedc0d735158ef39c5ceb3dde5057defe09e6c9c786fc79bd9e8c332adce50a5"
+  },
+  "origin_csv_line_endings": {
+    "checkout_crlf_lines": 571,
+    "canonical_lf_sha256": "ac91e357943d162826ce995c132f077d8af96340aff6247bb06df64edf78d8c9",
+    "git_blob_sha256": "ac91e357943d162826ce995c132f077d8af96340aff6247bb06df64edf78d8c9",
+    "matches_recorded_integration_output": true
+  },
+  "all_assertions_passed": true
+}
