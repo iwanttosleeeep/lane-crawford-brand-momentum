@@ -1,0 +1,21 @@
+<section id="results">
+<p class="eye">04 · Results</p>
+<h2>Images did not improve the forecast</h2>
+<p class="small" style="margin-top:16px">Mean absolute error on the locked test, 90 brand-months. Shorter is better.</p>
+<div class="col" style="margin-top:40px; gap:8px">
+<div class="bar-row grow" style="--i:0"><p class="bl">Ridge, Trends only, full history</p><div class="track"><div class="bar trends" style="width:745px"></div></div><p class="bv">0.189</p></div>
+<div class="bar-row grow" style="--i:1"><p class="bl">Chronos, pretrained, no training</p><div class="track"><div class="bar trends" style="width:757px"></div></div><p class="bv">0.192</p></div>
+<div class="bar-row ref grow" style="--i:2"><p class="bl">Ridge, Trends only (reference)</p><div class="track"><div class="bar trends" style="width:805px"></div></div><p class="bv">0.204</p></div>
+<div class="bar-row grow" style="--i:3"><p class="bl">+ CLIP embeddings</p><div class="track"><div class="bar img" style="width:808px"></div></div><p class="bv">0.205</p></div>
+<div class="bar-row grow" style="--i:4"><p class="bl">+ CLIP visual themes</p><div class="track"><div class="bar img" style="width:876px"></div></div><p class="bv">0.222</p></div>
+<div class="bar-row grow" style="--i:5"><p class="bl">No change (predict 0)</p><div class="track"><div class="bar naive" style="width:907px"></div></div><p class="bv">0.230</p></div>
+<div class="bar-row grow" style="--i:6"><p class="bl">+ CLIP + YOLO</p><div class="track"><div class="bar img" style="width:947px"></div></div><p class="bv">0.240</p></div>
+<div class="bar-row grow" style="--i:7"><p class="bl">+ CLIP + YOLO + OCR</p><div class="track"><div class="bar img" style="width:947px"></div></div><p class="bv">0.240</p></div>
+<div class="bar-row grow" style="--i:8"><p class="bl">Predict the training mean</p><div class="track"><div class="bar naive" style="width:962px"></div></div><p class="bv">0.244</p></div>
+<div class="bar-row grow" style="--i:9"><p class="bl">Images only</p><div class="track"><div class="bar img" style="width:974px"></div></div><p class="bv">0.247</p></div>
+</div>
+<div class="spacer"></div>
+<p class="small" style="max-width:1664px; font-size:26px"><b style="color:var(--reb)">Blue</b> Trends only · <b style="color:var(--peak)">Orange</b> + image features · CLIP +0.001 (interval includes 0) · YOLO +0.036 (excludes 0)</p>
+<p class="pg"></p>
+<aside>This is the main result. Every model was scored on the same 90 test rows. The best forecasts use Trends history alone: Ridge with the full history, and Chronos with no training at all. Adding CLIP embeddings to the Trends model changed nothing, with an interval that includes zero. Adding YOLO object counts made it significantly worse, and images alone were worse than predicting the average. Official brand images reflect each brand’s marketing calendar, not consumer demand, and with 420 training rows the hundreds of image dimensions mostly add noise.</aside>
+</section>
