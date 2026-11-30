@@ -1,0 +1,3 @@
+model,reference,observed_mae_difference,boot_ci_low,boot_ci_high,share_draws_with_positive_difference,predictions_identical_to_baseline,n_brands,n_rows,n_boot,seed,interval_contains_zero,analysis_status
+seasonal_naive,trends_only,0.178744,0.09165,0.266634,1.0,False,30,90,1000,2026,False,post-hoc
+trends_seasonal,trends_only,0.042617,0.015757,0.074597,1.0,False,30,90,1000,2026,False,post-hoc

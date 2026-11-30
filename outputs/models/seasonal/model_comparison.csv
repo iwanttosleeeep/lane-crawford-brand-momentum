@@ -1,0 +1,4 @@
+model,n_predictors,pca_components,alpha,cv_mae,test_mae,spearman_2026-05,spearman_2026-06,spearman_2026-07,n_test,pred_sd,analysis_status
+trends_only,8,0,100.0,0.2496,0.2039,0.218,0.527,0.574,90,0.1655,post-hoc
+seasonal_naive,1,0,,,0.3827,-0.183,-0.556,-0.323,90,0.2876,post-hoc
+trends_seasonal,9,0,10.0,0.2319,0.2465,0.171,0.311,0.5,90,0.1869,post-hoc
