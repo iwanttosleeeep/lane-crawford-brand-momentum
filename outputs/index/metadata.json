@@ -1,0 +1,65 @@
+{
+  "source_base_commit": "345d465b46a4f3ec21dfc7eb4c5c10b2b668dafe",
+  "protocol_commit": "be116b22938cfe4b9d77aa81b8c49d9830e546ce",
+  "protocol_sha256": "3e0fe4739952c898811beaae9e77fcaea34addfaf8fda3e68f1b2a79c9f518eb",
+  "code_commit": "e09b9792cb12c827a45b968f7fbe7ac9f9955cc3",
+  "code_sha256": "2e7cf0944ea41162d354dca2221c5d9a3ec140efe4bdbbfbd20cbcff71855ade",
+  "execution_head": "e09b9792cb12c827a45b968f7fbe7ac9f9955cc3",
+  "versions": {
+    "python": "3.14.6",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2"
+  },
+  "analysis_status": "post-hoc exploratory",
+  "input_sha256": {
+    "brands.csv": "89cb00e794ef8e00f99b304fff728b5c7a21aceb13914c9126c303171b5855fe",
+    "new_brands.csv": "ccdb44c103f8911f6896eedc7f4a710fba8ea5b8915836853669ca0277f9e038",
+    "Google Trends New Brands.zip": "f389822363bf1c9fbbf100a040a22a7a021d459c117728e8f069a0e96acb1b09",
+    "outputs/trends/trends_monthly.csv": "6f5ec79e9f29df880508e3339d2b3c5af96e81f3243090cacc349f1d365bd080",
+    "outputs/trends/targets_and_split.csv": "3afd26285f7abe52c6547582724b733678adfe495341f6357b1a282a8bf83854",
+    "outputs/models/all_predictions.csv": "f00de7fb9ecd2cd3ae62787a0ce0703acb4096585c07e5640045f7e5b8f4ced9",
+    "outputs/models/new_brand_predictions.csv": "81f556f4195def25fa625305a4ffa4ed3bcc1e3a5a4642394f3937a851d2dbbb",
+    "outputs/instagram/monthly_post_activity.csv": "c8bc80b3294ea26d0d84d8119b3f9fee1ddc0dd0523b07f3cc4e3a4b24941461",
+    "outputs/instagram/README.md": "d02f15d41168d77d0396b3a9d4c2bd8358b6cef1dba2f6a649b35d1c2e9f87d1",
+    "data/instagram/post_engagement.csv": "98e502df7ef70bf5365d5eff1854964c1b73613576c26566c18582e5614141ee",
+    "data/instagram/post_engagement_new_brands.csv": "85f550b55d8b9a7a180c0597e36d270825f02fa27d9dcf7cfc3bc537af936e6a",
+    "data/instagram/caption_news/post_caption_news.csv": "355e6fbfa3e8eb301ac625b4f31e88324f47b29872c389b81004f093085f719a",
+    "data/instagram/caption_news/README.md": "56713e866b77b6d301edc3416f79ab0fac3492b52f65679c7882821ef8e648c9",
+    "data/instagram/caption_news/caption_news_run.json": "832295f5675eabafdd1740af0e22eff779b5b5f05f06ab68c252a1c453ce4a39",
+    "outputs/trends/chronos_quantiles/growth_quantiles.csv": "e44ac46218365d1db85b7914d03e26190c30968a9925ba7759c04d8e8fa7745f",
+    "outputs/trends/chronos_quantiles/metadata.json": "616905299562369bac3b43fd7d30332652e0dc6b66360413cdcdb09a2a366dba",
+    "outputs/models/seasonal/sign_disagreements_2026-10.csv": "1dc484d512ad278a4d334c782ae1d4fdcc329395c45c6e7b968958d4bb8a554d",
+    "src/instagram/build_post_activity.py": "250c941933c2decfe36a80d43d39aea5fa0ea4a27b34076e4b69ed472ebe7133"
+  },
+  "n_fit_rows": 89,
+  "fit_origins": [
+    "2025-10",
+    "2025-12",
+    "2026-02"
+  ],
+  "fit_rows_by_origin": {
+    "2025-10": 29,
+    "2025-12": 30,
+    "2026-02": 30
+  },
+  "test_exclusions": 0,
+  "common_test_rows": 90,
+  "caption_checks": {
+    "numeric_posts": 13896,
+    "caption_rows": 13896,
+    "post_key_and_month_match": true,
+    "caption_text_read_or_saved": false
+  },
+  "bootstrap_draws": 1000,
+  "bootstrap_seed": 2026,
+  "bootstrap_draw_indices_sha256": "4ec8df52c3136d22c7ec5710483bc3c05ada6a66db2ba92e078d34c8c960cf9e",
+  "protocol_deviations": [],
+  "existing_rows": 660,
+  "scored_existing_rows": 269,
+  "new_brand_rows": 4,
+  "new_brand_scored": 4,
+  "invariants_passed": true
+}
