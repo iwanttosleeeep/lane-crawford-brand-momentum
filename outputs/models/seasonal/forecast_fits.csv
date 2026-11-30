@@ -1,0 +1,4 @@
+forecast_origin,n_train_rows,latest_training_origin,alpha,analysis_status
+2026-08,510,2026-05,10.0,post-hoc
+2026-09,540,2026-06,10.0,post-hoc
+2026-10,570,2026-07,10.0,post-hoc

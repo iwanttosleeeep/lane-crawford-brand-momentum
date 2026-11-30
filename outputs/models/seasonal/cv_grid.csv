@@ -1,0 +1,7 @@
+model,n_pca,alpha,cv_mae,analysis_status
+trends_seasonal,0,0.1,0.23577728672057022,post-hoc
+trends_seasonal,0,1.0,0.2337232382129042,post-hoc
+trends_seasonal,0,10.0,0.23192900662175284,post-hoc
+trends_seasonal,0,100.0,0.2340253433097151,post-hoc
+trends_seasonal,0,1000.0,0.24508768886476626,post-hoc
+trends_seasonal,0,10000.0,0.2686454801393875,post-hoc

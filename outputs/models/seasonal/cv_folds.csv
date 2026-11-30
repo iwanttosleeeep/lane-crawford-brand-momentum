@@ -1,0 +1,4 @@
+validation_origin,latest_training_origin,train_rows,validation_rows,analysis_status
+2025-10,2025-07,210,30,post-hoc
+2025-12,2025-09,270,30,post-hoc
+2026-02,2025-11,330,30,post-hoc
