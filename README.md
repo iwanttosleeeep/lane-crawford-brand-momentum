@@ -2,21 +2,48 @@
 
 CUHK STAT6207 Applied Deep Learning · Group 14 · Topic 2: Lane Crawford Brand Discovery
 
-## 1. Project objective
+## 1. Project objective and current status
 
 **Research question:** Can features extracted from brands' Instagram images using pretrained deep learning models improve forecasts of future Google Trends interest, compared with a Trends-only baseline?
 
-We study **30 existing Lane Crawford brands**. The core deliverable is an evaluated forecast and a **rising / declining brands watchlist**, supported by image-feature analysis and commercial interpretation. An optional new-brand case study may be added if required by the final scope and feasible within the data budget; do not delay the core evaluated forecast for it.
+We study **30 existing Lane Crawford brands**, plus four separate candidate brands (BAGGU, Dusen Dusen, Our Place and Owala). The deliverables are evaluated forecasts, a descriptive Brand Momentum Index, a buyer-oriented watchlist and commercial recommendations.
 
-**Pipeline:** Instagram posts → pretrained CLIP / YOLO / OCR → brand-month image features; historical Google Trends → prediction targets and baseline; combine both → multimodal forecasting → quantitative evaluation → brand analysis.
+**Pipeline:** Instagram posts → pretrained CLIP / YOLO / OCR → brand-month image features; historical Google Trends → targets and baseline forecasts; combine both → multimodal evaluation → descriptive index, watchlist and dashboard. Caption analysis and pretrained Chronos provide supplementary evidence.
 
-**Primary prediction target (proposed):** For brand b at forecast origin month t,
+**Frozen prediction target:** For brand b at forecast origin month t,
 
 y(b,t) = log(1 + mean Google Trends during t+1 to t+3) − log(1 + mean Google Trends during t−2 to t).
 
-This predicts the change between the **next three months** and **previous three months** of average search interest. B and E must jointly confirm and freeze this exact definition before modelling; do not independently implement different targets.
+This is next-three-month versus past-three-month search-interest growth, not sales or absolute search volume. The frozen chronological split is **420 train / 60 purge / 90 test** brand-months (Section 4). Candidate brands never enter training or tuning.
 
-**Evaluation:** follow the **fixed, purged chronological split in Section 4** and compare MAE and cross-brand Spearman on identical held-out months. The final protocol uses **14 training origins, 2 purged origins and 3 test origins**, giving an approximately **82/18** split of retained origins (close to the required 80/20). Report the actual number of valid brand-month rows.
+### Status — 30 November 2026
+
+The core analyses and all supplementary experiments through PR #13 are merged into main. **Freeze the analysis**: do not collect more data, add models, alter the frozen protocol or tune against the test set merely to improve results. Remaining work is independent verification, commercial synthesis, presentation/video and the final report.
+
+| Deliverable | Status | Evidence |
+| --- | --- | --- |
+| B: Trends baselines, Chronos, HK and momentum shifts | Complete | [Trends results](outputs/trends/README.md) |
+| C: frozen sample, CLIP and YOLO | Complete | [Image feature notes](outputs/images/clip_yolo_notes.md) |
+| D: OCR, monthly integration and post activity | Complete; independently reviewed | [Integration checks](outputs/images/integration_checks.md), [C's review](reviews/C_reviews_D.md) |
+| E: model comparison, evaluation, forecasts and candidate backtest | Complete | [Model results](outputs/models/README.md) |
+| A: four candidate brands and image handoff | Complete | [Candidate features](outputs/new_brands/images/README.md), [candidate results](outputs/models/new_brand_multimodal_metrics.csv) |
+| Seasonal sensitivity and Chronos intervals | Complete, supplementary | [Seasonal results](outputs/models/seasonal/README.md), [Chronos calibration](outputs/trends/chronos_quantiles/README.md) |
+| Caption analysis | Complete, exploratory | [Caption audit](data/instagram/caption_audit_metrics.md), [announcement signal](data/instagram/caption_news/README.md) |
+| Brand Momentum Index | Complete, exploratory | [Frozen protocol](outputs/index/PROTOCOL.md), [results](outputs/index/README.md) |
+| Static dashboard | Complete; final review pending | [Dashboard](docs/dashboard/index.html), [rebuild/deploy instructions](docs/dashboard/README.md) |
+| Topic/query level-shift check | Complete, supplementary | [Level-shift results](outputs/trends/level_shift_check/README.md) |
+| Remaining independent reviews | Pending | Section 7 |
+| Business synthesis, slides, video and final report | Pending | Sections 3, 5 and 8 |
+
+### Main findings
+
+- On the common 90-row locked test, matched-history Trends-only Ridge MAE = **0.2039**; adding CLIP = **0.2048**, adding YOLO = **0.2399**, and adding OCR = **0.2401**. CLIP shows no demonstrated improvement; the larger image blocks perform worse. Extended-history Ridge (0.1893) and pretrained Chronos (0.1920) are separate benchmarks, not matched-data image ablations.
+- The 30-brand production watchlist uses fixed Trends-only Ridge. Posting-activity and seasonal sensitivities do not improve its test MAE. The four-brand external check includes all image-model arms; none beats the zero-growth reference (0.1559 MAE, 12 observed candidate rows).
+- Chronos sampling q50 MAE is 0.1828; its nominal central 80% sampling intervals cover only 44/90 test outcomes (48.89%). These are not calibrated 80% prediction guarantees.
+- The exploratory PCA index has pooled test Spearman −0.3835 versus +0.4687 for E's forecast alone. Keep it as a descriptive composite, not a validated future-demand ranking or buying recommendation.
+- The fresh Google Trends topic series reproduce the Aesop, Artemide and Jo Malone London shifts, but none meets the predeclared query-confirmation rule. Treat these as topic/query discrepancies, not proven demand changes or proven classification artefacts.
+
+See each linked report for precise methods, uncertainty, coverage and limitations. Preserve negative results.
 
 ## 2. Available data and access
 
@@ -31,7 +58,7 @@ This predicts the change between the **next three months** and **previous three 
 | **src/collection/APIFY_RUNS.md** | This repository | Recorded run settings, returned item counts and which three exports formed the final dataset |
 | **Google Trends collection scripts** | [src/trends/README.md](src/trends/README.md) | Original Worldwide collection/recheck/finalisation provenance and the separate resumable HK collector |
 | **HK Trends supplement** | [outputs/trends/hk_trends_monthly.csv](outputs/trends/hk_trends_monthly.csv) | 30 brands, 60 months; HK-specific sparse series with an explicit Baccarat topic exception |
-| **New-brand CLIP/YOLO features** | [outputs/new_brands/images/README.md](outputs/new_brands/images/README.md) | A's 280-image handoff for four candidates; never used for training or tuning |
+| **New-brand CLIP/YOLO/OCR features** | [outputs/new_brands/images/README.md](outputs/new_brands/images/README.md) | A's 280-image handoff and 100-row integrated monthly grid for four candidates; never used for training or tuning |
 | **D: OCR + monthly image features** | [outputs/images/ocr_notes.md](outputs/images/ocr_notes.md) | `ocr_features.parquet`, `monthly_image_features.parquet` (750 slug x month rows); schema in [feature_dictionary.md](outputs/images/feature_dictionary.md), checks in [integration_checks.md](outputs/images/integration_checks.md) |
 | **D supplement: post activity** | [outputs/instagram/README.md](outputs/instagram/README.md) | `monthly_post_activity.csv`; engagement columns are descriptive only (point-in-time rule) |
 | **Other collection code** | See src/collection/README.md | Earlier Lane Crawford catalogue/brand-selection scripts remain to be restored |
@@ -71,7 +98,7 @@ The **numeric-only** post metadata extracts have now been checked and committed.
 | Dataset | Repository path | Scope | Valid posts | UTC post dates | Apify snapshot |
 | --- | --- | --- | ---: | --- | --- |
 | Existing portfolio | [`data/instagram/post_engagement.csv`](data/instagram/post_engagement.csv) | 30 official brand accounts from `brands.csv` | **12,164** | 2024-11-01 to 2026-11-22 | **2026-11-22** |
-| Optional new-brand candidates | [`data/instagram/post_engagement_new_brands.csv`](data/instagram/post_engagement_new_brands.csv) | BAGGU, Dusen Dusen, Our Place, Owala | **1,732** | 2024-11-01 to 2026-11-24 | **2026-11-24** |
+| New-brand candidates | [`data/instagram/post_engagement_new_brands.csv`](data/instagram/post_engagement_new_brands.csv) | BAGGU, Dusen Dusen, Our Place, Owala | **1,732** | 2024-11-01 to 2026-11-24 | **2026-11-24** |
 
 - The existing-brand file matches the documented final Apify runs: **12,167** retrieved items minus **three** `restricted_page` error items = **12,164** post rows; `trudon.json` contributes 286, `part1.json` 2,858, and `part2.json` 9,020. Both uploads have unique `shortCode` values, valid UTC timestamps/month keys, valid nonnegative integer fields and correct account sets. **No duplicate post keys** appeared within or across these two extracts. These are *structural checks* of the supplied CSVs, not a second independent rerun of the original JSON-to-CSV extraction.
 - **CSV schema:** `handle, shortCode, timestamp, month, type, is_collab, likes, comments, video_views, video_plays, n_hashtags, n_mentions, caption_chars, source_export`. `type` is Image/Sidecar/Video; `is_collab` is the export-derived binary account/owner mismatch indicator, **not** verified evidence of a paid endorsement. `n_mentions` counts textual @-mentions **within the account's own post caption**, not consumer conversations or independent third-party brand mentions.
@@ -79,182 +106,62 @@ The **numeric-only** post metadata extracts have now been checked and committed.
 - **Coverage:** 2026-11 is an **incomplete month** in both extracts (snapshot dates above); exclude it from complete-month trend analyses. Known existing-brand zero-post months within 2024-11 to 2026-10 include early unavailable data for Bang & Olufsen, Marshall and Stanley, plus a December 2024 gap for Jo Malone London, May 2025 for Teenage Engineering, and March 2025 for Trudon. Do not interpret missing post history as confirmed no activity without independent coverage evidence. The snapshot/extraction does not guarantee exhaustive historic Instagram coverage.
 - **Time validity / leakage:** `likes`, `comments` and `video_plays` are **cumulative counts measured in Nov 2026**, not verified historical point-in-time counts. **Using t−1 posts at a 2025 forecast origin does not fix this.** These variables may support **descriptive** engagement analysis, but should **not** enter E's locked historical prediction ablation unless genuinely historical snapshots/point-in-time evidence become available. Post publication dates and derived monthly post counts are different: they may be considered as historical activity *proxies*, subject to source completeness, unchanged time splits, and E's agreement.
 - **Privacy and interpretation:** no raw caption text, @usernames, consumer identities, personal URLs or media links are included. `shortCode` identifies public posts; `source_export` contains source filenames only. Highly skewed engagement counts mean that a simple arithmetic mean may be driven by viral outliers; present counts/coverage and consider medians or transparent `log1p` summaries. The new-brand file is **not** part of the fixed 30-brand training/testing design and should not be pooled into its models.
-- **Ownership:** A supplied these files; D may build a **separate** `slug × month` social-activity summary as described in the D supplement below. Preserve the original `outputs/images/monthly_image_features` and E's core evaluation unchanged. Additional data or a composite Momentum Index are not substitutes for validated out-of-sample forecasting.
+- **Ownership:** A supplied these files; D completed the separate portfolio `slug × month` post-activity summary, and the index builder reuses D's script for the candidates. Preserve the original `outputs/images/monthly_image_features` and E's core evaluation unchanged. Additional data or a composite Momentum Index are not substitutes for validated out-of-sample forecasting.
 
- Ignore irrelevant Mac archive entries such as `.DS_Store` and `__MACOSX/` when reading the Trends ZIP; re-zipping is optional.
+Ignore irrelevant Mac archive entries such as `.DS_Store` and `__MACOSX/` when reading the Trends ZIP; re-zipping is optional.
 
 ### Known coverage issues and data limitations (check before modelling)
 
-- **Instagram availability (reported from the collection):** Bang & Olufsen and Marshall have posts starting **2025-03**; Stanley starts **2025-01**. Older posts appear unavailable/archived, but archival cause is not independently verified. **Jo Malone London has no posts for 2024-12**. C/D should confirm the observed coverage against the manifest and preserve missing brand-months instead of imputing them as zero image content.
-- **Artemide Google Trends (unverified anomaly):** Search interest reportedly jumps substantially in **2025-11**. B should inspect the actual series, source term and adjacent months, investigate whether this reflects interest, a one-off event or measurement/definition change, and report the outcome. **Do not silently cap or remove the observation.**
+- **Instagram availability (reported from the collection):** Bang & Olufsen and Marshall have posts starting **2025-03**; Stanley starts **2025-01**. Older posts appear unavailable/archived, but archival cause is not independently verified. **Jo Malone London has no posts for 2024-12**. C/D confirmed coverage against the manifest and preserved missing brand-months rather than imputing zero image content; see [the independent review](reviews/C_reviews_D.md).
+- **Google Trends level shifts:** Artemide's November 2025 jump was retained. PR #13 checked Artemide, Aesop and Jo Malone London using fresh joint topic/query comparisons. The original topic shifts persist but are not confirmed by the selected queries; the cause is unresolved. See [the level-shift check](outputs/trends/level_shift_check/README.md). Do not silently cap, replace or remove these observations.
 - **Google Trends scaling:** Values are 0–100 within each retrieved series over the full five-year window; later peaks influence how earlier months are scaled, so historical backtesting has a **look-ahead-in-the-source** limitation. Use within-brand changes or lagged ratios where appropriate rather than treating raw levels as comparable across brands. The proposed `log(1+value)` growth target is **not exactly scale-invariant**, especially near zero. State this limitation in the report; avoid claiming that the +1 transform fully fixes scaling.
 - **Sampling uncertainty:** Google Trends was pulled **once** per series; Google Trends values can vary when a query is rerun because of sampling. No repeat-extraction reliability study was conducted.
 
-## 3. Team responsibilities
+## 3. Team responsibilities and remaining work
 
-The owner labels are **A–E**; members B–E should claim their role in the group chat.
+Workstream ownership stays A–E. Completed means the outputs are committed and available, not that every independent review has been completed. Do not rerun completed work unless a review identifies a material problem.
 
-### A — Data collection and business analysis (already assigned)
+### A — Data collection, downstream analysis and business synthesis
 
-**Already done:** Select the 30 brands; collect and download Instagram images; provide the brand list and Google Trends archive.
+**Completed:** portfolio/candidate data collection, numeric post metadata, four-candidate CLIP/YOLO/OCR feature handoff, caption analysis, seasonal and Chronos interval supplements, Brand Momentum Index, dashboard, and targeted Trends topic/query robustness check. E completed the candidate forecast and backtest computation.
 
-**Remaining work:**
-- Share image ZIP and the data manifest with the group and confirm teammates can access them.
-- Clarify brand/Instagram handle mappings and missing-file questions.
-- After E produces validated forecasts, prepare a concise interpretation of rising/declining brands, visual themes, and Lane Crawford relevance.
-- **Optional / scope-dependent extension:** by **2 Dec**, decide whether a small set of new brands not currently sold by Lane Crawford can be investigated. Confirm if the lecturer/TA requires it. New brands also need Instagram and Google Trends inputs and could incur **additional Apify charges**; if pursued, collect within the remaining paid-plan window and before the 5 Dec analysis deadline. Do not assume existing 30-brand data suffice to score new brands.
+**Current index specification:** [PR #11's frozen protocol](outputs/index/PROTOCOL.md) supersedes the preliminary 28 Nov plan. Components are search YoY growth, E's predicted growth, posting change and keyword-based announcement share. Search YoY replaces the preliminary recent-growth wording; announcement share replaces the planned CLIP visual-change component because the index now examines a separate, interpretable brand-activity proxy. CLIP visual change remains in E's compact semantic-model comparison and CLIP visual themes remain available in the dashboard. This is an explicitly documented post-hoc design, not a modification of E's frozen evaluation or a claim that caption signals improve forecasts.
 
-**Deliverable:** Data handoff plus a short, evidence-linked business recommendations section. A is **not** responsible for training the baseline or running image models.
+PCA and equal-weight scaling use only 89 complete training rows from three designated validation-origin forecast months. The full 660-row grid preserves unavailable origins. Test comparison uses all 90 common rows; the index underperforms E's forecast. The four candidates use frozen portfolio transforms without portfolio ranks or colours. Green/amber/red are relative index ranks, not buying signals or absolute growth predictions.
 
-#### 28 Nov additions — A
+**Remaining by 5 Dec:** finalise the evidence-linked commercial synthesis, including the original-brand forecast watchlist, visual themes, model disagreement and data-quality caveats, and four candidate cases. The dashboard already provides a buyer-oriented first draft; use [the dashboard](docs/dashboard/README.md) and committed figures rather than recomputing the analysis. Keep forecast direction separate from descriptive index scores, and flag Aesop, Artemide and Jo Malone London for source-quality caution. Confirm presentation-ready materials and dashboard deployment if needed.
 
-- **Brand Momentum Index:** Combine per brand-month signals (recent Trends growth, E's predicted growth, post-activity change, and CLIP visual change) using PCA **fitted on training origins only**; assign green/amber/red labels using fixed thresholds stated in advance.
-- **New-brand case study:** Run C/D/E scripts on BAGGU, Dusen Dusen, Our Place, and Owala; report test-month errors as an unseen-brand check and their latest-origin forecasts.
-- **Lightweight dashboard:** Present the watchlist and Brand Momentum Index.
+### B — Google Trends, targets and baseline forecasting
 
-### B — Google Trends, target construction, and baseline forecasting
+**Completed:** cleaned Worldwide Trends, validity/coverage checks, fixed target and split, persistence and matched/extended-history Ridge, expanded alpha grid, growth-continuation benchmark, pretrained Chronos point forecasts, HK coverage and descriptive momentum shifts.
 
-**Inputs:** brands.csv; Google Trends.zip.
+Handoffs: [Trends README](outputs/trends/README.md), `trends_monthly.csv`, `targets_and_split.csv`, `baseline_predictions.csv`, `baseline_metrics.csv` and the separate supplementary files under `outputs/trends/`. The HK supplement does not replace the primary Worldwide series. The matched-history baseline must remain identical to E's Trends-only reference.
 
-**Tasks:**
-1. Extract the Trends ZIP and merge the 30 brand series by **slug and month**. Verify month continuity, validity dates, numeric fields and query/topic choices. Handle pre-validity entries for **Nothing** as unavailable, not observed zero. Check the reported **Artemide 2025-11 jump** and document any conclusion rather than automatically correcting it.
-2. Exclude incomplete November 2026 from measured monthly targets. Document geographic scope, per-series 0–100 scaling, single-extraction sampling uncertainty, and historical-source look-ahead. Prefer lagged within-brand growth/ratios to unqualified raw Trends levels; the agreed target may still use log(1+value) but its scaling sensitivity must be disclosed.
-3. Confirm with E the **fixed forecast origins and purged train/test split in Section 4 by 25 Nov**. Target labels require three complete future months. Do not randomly split rows, use purged origins for training, or let training labels extend into the test period.
-4. Implement (a) persistence/no-change and (b) regularised Ridge using historical Trends lags, rolling means and within-brand growth. Produce **two Ridge training-window variants**: **matched-history** (the same Jan 2025–Feb 2026 training origins as E), and **extended-history** (use all eligible pre-test Trends-only history from approximately 2022 onward, respecting each brand's valid_from and the same purge/availability cut-off). The extended model is a **separate longer-history benchmark**, not a matched-data ablation against E; it may or may not perform better.
-5. Tune hyperparameters using **purged expanding-window validation grouped by calendar origin month** within the training period (see Section 4), not random K-fold or row-wise gaps on brand-month rows. Report validation folds, selected settings, held-out MAE and per-month brand-rank Spearman when defined. Save test predictions **on exactly the same three test months and same brand rows as E** for both matched-history and extended-history variants. Report missing/insufficient historical rows.
+**Remaining:** independent review of C's own work (Section 7), respond to C's review of B, and support the report/presentation. No new model or collection required.
 
-**Required outputs:**
-- outputs/trends/trends_monthly.csv — slug, month, trend_value, valid_from (plus documented source metadata).
-- outputs/trends/targets_and_split.csv — slug, origin_month, target_growth, split (and any historical features).
-- outputs/trends/baseline_predictions.csv — slug, origin_month, y_true, y_pred, model, training_window (matched_history or extended_history).
-- outputs/trends/baseline_metrics.csv and outputs/trends/README.md — results for both training histories, coverage, anomaly checks, limitations and reproducible run instructions.
+### C — CLIP/YOLO and independent review coordination
 
-**Required handoff by 25 Nov:** Confirm the fixed target and split with E before either model is finalised. **Final deliverables: 29 Nov.** E independently reviews B's results by **1 Dec**.
+**Completed:** frozen 5,863-image sample, per-image CLIP (512 embedding dimensions plus eight semantic scores), YOLO (81 numerical fields), coverage/QC and reproducible extraction commands. See [CLIP/YOLO notes](outputs/images/clip_yolo_notes.md) and the files under `outputs/images/`.
 
-#### B extension — 27 Nov 2026: pretrained time-series benchmark, HK coverage and momentum shifts
+C also completed the independent D review in [PR #9](https://github.com/iwanttosleeeep/lane-crawford-brand-momentum/pull/9): full aggregation verification, source-image hash checks, eight-image independent OCR rerun and post-activity reconstruction.
 
-**Why this was added:** The Lane Crawford partner's original brief proposes (i) external social/search signals, (ii) momentum-shift detection, (iii) a composite Brand Momentum Index and (iv) trend-velocity forecasting. The lecturer/TA's later Q&A specifically asks students to use **different pretrained deep-learning models** and validate predictions with historical Google Trends. These are **supplementary B tasks**, not changes to the agreed core Google Trends target, split or handoff to E. The multi-signal index and business watchlist remain **A's downstream responsibility**, after evaluated forecasts are available; B should not invent index weights or alter the target.
+**Remaining:** coordinate independent reviews of A, B and E as specified in Section 7. C does not review C's own work; B retains that independent assignment. Use separate fresh review sessions, record actual evidence and limitations, and do not rerun the entire project unnecessarily.
 
-**Already completed; DO NOT rerun or replace just to add the extension:** B's 30-brand Trends clean/merge, fixed targets/split, and persistence + Ridge baselines are recorded in \`outputs/trends/\`. The locked panel has 420 train, 60 purge and 90 test brand-origins; the Ridge baseline uses exactly the May–July 2026 holdout. Existing files, row keys, source scaling and split rules are frozen. Continue to honor the original 29 Nov handoff and 1 Dec independent review.
+### D — OCR, monthly integration and post activity
 
-**Priority 1 — One zero-shot pretrained time-series model (Chronos OR TimesFM; supplementary benchmark).**
+**Completed:** per-image EasyOCR features on C's exact sample, one-to-one integration by image_id, 750 brand-month image-feature rows (735 observed, 15 missing), 607 numerical model features, time/coverage checks and the separate 750-row post-activity table. The scripts accept configurable candidate-brand paths.
 
-- Choose **one** accessible pretrained time-series foundation model (for example, Amazon Chronos or Google TimesFM), not both by default. Use its genuine pretrained weights, **inference only**; document the exact model identifier/checkpoint, package version, context length, inference settings, random seed if applicable and device. If setup/model download is blocked, document the blocker rather than delaying the core handoff.
-- **Input:** each brand's historical monthly \`trend_value\` in \`outputs/trends/trends_monthly.csv\`, using only months up to and including the forecast-origin \`t\`. **Never** provide future GT values, the target column or test outcomes as input. At each origin \`t\`, predict the three monthly values for \`t+1, t+2, t+3\`. If necessary, choose and document a fixed nonnegative-value handling rule before examining test metrics (GT is defined on 0–100); do not tune the rule on holdout performance.
-- Convert these 3 predicted months to the **same y scale** as B/E: \`y_pred = log1p(mean(pred_GT[t+1:t+3])) - log1p(mean(actual_GT[t-2:t]))\`. The arithmetic mean is taken **before** \`log1p\`. This is a forecast of *within-brand search-interest change*, not predicted sales, absolute search volume or a separately validated composite brand index.
-- Run the model on the **same frozen 90 test rows** (\`slug, origin_month\`; May–July 2026) and calculate held-out **MAE** and **per-origin-month cross-brand Spearman** against \`target_growth\`. If some brands cannot produce a forecast, report exclusions and additionally evaluate any comparators on the identical subset; never silently change E's main 90-row comparison.
-- Present results as a **supplementary zero-shot pretrained baseline**, next to Ridge matched-history (MAE 0.203914), Ridge extended-history (MAE 0.189297) and no-change persistence (MAE 0.229590). These Ridge values are **existing reference figures**, not the expected result of the new model. The pretrained model has external pretraining; it is **not** a matched-training-data ablation proving the impact of Instagram visual features. Model selection must be fixed before reading test results; disclose the source's full-window scaling/look-ahead limitation.
-- **Additive deliverables:** \`src/trends/pretrained_ts_baseline.py\` (or a reproducible notebook), \`outputs/trends/pretrained_ts_predictions.csv\` with \`slug, origin_month, y_true, y_pred, model\`, and \`outputs/trends/pretrained_ts_report.md\` with checkpoint, conversion formula, settings, coverage, metrics, limitations and a run command. **Do not overwrite** \`baseline_predictions.csv\`, \`baseline_metrics.csv\` or \`targets_and_split.csv\`.
+Handoffs: [OCR notes](outputs/images/ocr_notes.md), [feature dictionary](outputs/images/feature_dictionary.md), [integration checks](outputs/images/integration_checks.md), [post-activity README](outputs/instagram/README.md). C's formal review is complete.
 
-**Priority 2 — Hong Kong Google Trends coverage audit (geography robustness; feasibility first).**
+**Remaining:** respond to any integration issues and support report/presentation. The previous D→E review assignment is transferred to C; no duplicate review is required.
 
-- **First verify** the geo selection of the existing 30 original Google Trends exports from their original extraction metadata/process. The README does not itself establish that their collection geo is Worldwide; **report observed provenance rather than assuming** it.
-- Query the same **30 slugs** with the **same brand query vs topic identifiers**, category settings, data frequency and, insofar as available, the same time window as the original series, but set **geo = HK**. Document exceptions, failed/ambiguous queries, retrieval date, and the effect of per-query 0–100 normalization and Google Trends sampling. Do not substitute new terms silently to improve coverage. Do not overwrite the main Trends source, which underpins the frozen model evaluation.
-- Audit each HK series: available months; monthly zeros and missingness; unusually sparse or unstable brands; availability of the **six months required per target** around the **same 19 forecast origins (Jan 2025–Jul 2026)**; and how many brand-origin rows would support a meaningful HK-only evaluation. A recorded zero GT score is **not** the same as a failed or missing retrieval; distinguish both.
-- Only **if coverage is adequate** consider a small, clearly labelled HK sensitivity analysis using the **same target definition** and chronological safeguards. HK Trends is independently rescaled, so a worldwide-trained model/absolute brand ranking must **not** be assumed transferable. If HK is too sparse, stop at the coverage audit and give the evidence-based reason it cannot replace the main series.
-- **Additive deliverables:** \`outputs/trends/hk_coverage_report.md\` including a brand-by-brand coverage table, source settings, zero/missingness summary and go/no-go recommendation; optionally \`outputs/trends/hk_trends_monthly.csv\` and \`src/trends/audit_hk_trends.py\` if retrieval succeeds. No change to current targets, B/E handoff or test split.
+### E — Multimodal prediction, evaluation and forecasts
 
-**Priority 3 — Descriptive momentum change-point analysis (only if Priorities 1–2 and original duties are secure).**
+**Completed:** matched-data image ablation ladder, compact CLIP semantic comparison, purged CV, brand-cluster bootstrap, separate post-activity comparison and B benchmark table; final Trends-only Ridge forecasts and watchlist; 510 unique existing-brand predictions (330 historical, 90 test, 90 future); 112 candidate predictions across six fitted arms plus zero-growth reference.
 
-- The partner's proposed **CUSUM change-point analysis** is a **suggested method**, not a requirement to replace the deep-learning approach. As an optional analysis, use the already cleaned monthly Trends data to identify and visualize notable **within-brand** shifts or turning points. Predeclare whether using CUSUM (with threshold/reference choice explained) or a simpler rolling-growth/shift rule, and use the same definition across brands when possible.
-- Output 2–3 **illustrative brand examples**, with charted months and the corresponding observed values; note seasonal spikes, sampling/scaling issues and the fact that **retrospective detection is not an ex-ante forecast**. In particular, do not claim the cause of the Artemide Nov 2025 spike is established by the data.
-- **Optional deliverable:** \`outputs/trends/momentum_shift_notes.md\` plus figures/code. A may reuse the verified examples in Data Analytics / Business Value; the composite Index is still A's task.
+Handoffs: [Model README](outputs/models/README.md), `model_comparison.csv`, `test_predictions.csv`, `future_forecasts.csv`, `all_predictions.csv`, `new_brand_multimodal_predictions.csv`, `new_brand_multimodal_metrics.csv` and figures under `outputs/models/`. Historical predictions include retrospective rolling fits with a globally fixed alpha; do not label all historical rows as leakage-free OOF.
 
-**Coordination and stop conditions**
-
-- **Do not modify** the 30 brand definitions, target formula, January 2025–February 2026 train range, March–April 2026 purge, May–July 2026 holdout, or E's planned Trends+CLIP/YOLO/OCR ablation.
-- **Required original work comes first.** B may deliver Priority 1 and/or Priority 2 independently; Priority 3 is optional. If only one is feasible, prioritize the reproducible pretrained time-series benchmark; otherwise explain the blocker and provide the HK coverage audit. Extra models are not automatically better or required to establish the value of visual features.
-- Please alert A and E before changing any shared schema. Put extension files under their **new paths** and link them from \`outputs/trends/README.md\` when complete. Report actual results only after running the code; do not promise a specific runtime, accuracy gain or HK data coverage.
-
-#### 28 Nov additions — B (small follow-ups to delivered work)
-
-- Extend the Ridge alpha candidate grid with **1000** and **10000** (matched-history selected **100**, the previous upper boundary). Re-select using the existing validation procedure and report whether the chosen alpha changes.
-- Add a **growth-continuation** baseline: `y_hat(t) = log1p(mean Trends[t-2..t]) - log1p(mean Trends[t-5..t-3])`. Evaluate on the **same 90 test rows**. Unlike persistence (`y_hat = 0`, undefined Spearman), this provides a rankable naive benchmark.
-
-### C — CLIP and YOLO feature extraction
-
-**Inputs:** images.zip; image manifest; brands.csv.
-
-**Tasks:**
-1. Check image files against the manifest and exclude failed/missing entries. Sample **up to 10 distinct posts per brand-month, selecting the first available image slide from each post** (smallest numeric slide index), with a fixed seed. Never treat different slides of the same post as different sampled posts. Freeze a single sample manifest by **25 Nov**; D must not resample independently. Preserve all months and report coverage.
-2. Run **pretrained CLIP** on the sampled images for visual embeddings (e.g., CLIP ViT-B/32). **In addition, calculate the eight predefined zero-shot image–text similarity scores from Section 4**, using the same image embeddings and matching CLIP text encoder (no second image inference pass). Record checkpoint, image/text preprocessing, prompt strings and output dimensions; do not fit PCA using the full dataset.
-3. Run **pretrained YOLO** (e.g., YOLO11n) on the **same sample** to extract interpretable object-class counts/presences. Record checkpoint, confidence threshold and classes; note that a generic object detector may not recognise specialised luxury-product categories.
-4. Save **per-image** features (not only monthly summaries), identify missing/broken files, and perform a small visual spot-check of detections/semantic outputs.
-5. Provide a simple reproducible run command or notebook. Reuse an available GPU when possible; do not require each member to process all 22,850 files.
-
-**Required outputs:**
-- outputs/images/sample_manifest.csv — **image_id, file, handle, slug, shortCode, slide, timestamp, month**; set image_id equal to the manifest-relative **file** path (e.g., handle/shortCode_slide.jpg), and ensure one unique row per image.
-- outputs/images/clip_features.parquet (or CSV) — one row per sampled image, keyed by image_id; retain the original CLIP dimensions and add eight `clip_sem_*` similarity columns in this **same file** (no additional handoff).
-- outputs/images/yolo_features.parquet (or CSV) — one row per sampled image, keyed by image_id.
-- outputs/images/clip_yolo_notes.md — model versions, sample coverage, feature definitions, QC and reproducible commands.
-
-**Required handoffs:** Send D the frozen **sample_manifest.csv** by **25 Nov** and both complete **per-image CLIP and YOLO feature files** by **28 Nov**, so D can integrate them. Final C documentation/QC is due **29 Nov**. B independently reviews C by **1 Dec**.
-
-### D — OCR and monthly feature integration
-
-**Inputs:** C's exact sample_manifest.csv; the corresponding image files; C's CLIP/YOLO outputs.
-
-**Tasks:**
-1. Run **pretrained OCR** (e.g., EasyOCR English) on **exactly the images listed in C's frozen sample_manifest.csv**. Derive compact numeric features such as has_text, number of detected text regions, total characters, or presence of the brand name. Record the OCR library/model and preprocessing.
-2. Save per-image OCR features keyed by image_id. Avoid publishing unnecessary transcribed text or personal content.
-3. Implement the merge/aggregation code independently while C processes CLIP/YOLO, then join the completed per-image files when C uploads them by **28 Nov**. Join using **image_id** (equal to file path), then aggregate into **one row per slug × month**. Preserve **n_images** and missingness and check that no images or months are accidentally duplicated.
-4. Keep an explicit feature dictionary covering original CLIP dimensions and eight `clip_sem_*` features. Aggregate both, without performing PCA or other training-dependent fitted transforms. If PCA/scaling is used for prediction, **fit only on each training fold** inside E's modelling pipeline.
-5. Validate every input image was published on or before its forecast origin (see Section 4). Missing brand-months, including known early-account gaps, must remain explicit missing observations, not zero-valued image features. Any rolling features must use past data only.
-
-**Required outputs:**
-- outputs/images/ocr_features.parquet (or CSV), keyed by image_id.
-- outputs/images/monthly_image_features.parquet (or CSV) — slug, month, n_images plus numeric feature columns.
-- outputs/images/feature_dictionary.md and outputs/images/integration_checks.md — schema and verification results.
-
-**Due:** Complete OCR features and integrated monthly image features by **29 Nov**. Do not wait for C's final documentation to start OCR. C independently reviews D by **1 Dec**.
-
-#### D supplement — 27 Nov 2026: optional Instagram post-activity / engagement data (NEW ONLY)
-
-**Why:** The partner brief mentions social velocity and engagement depth as possible brand-momentum signals. A has extracted **numeric post metadata** from the original full Apify exports (not from the images or C's 10-post-per-brand-month sample). The 30-brand numeric CSV is **already verified and uploaded** at `data/instagram/post_engagement.csv` (four optional candidates have their own separate file). This is a separate optional data stream; everything in D's existing OCR + image aggregation contract above remains unchanged, and **E must receive the original `monthly_image_features` on time even if this extension is unfinished.**
-
-**D can start now (without waiting for A):** Keep the mandatory image/OCR pipeline independent. If time permits, build a separate monthly aggregator using the existing `data/instagram/post_engagement.csv`. Its exact fields and limitations are documented above. Do not mix the four candidate brands into the fixed 30-brand scope.
-
-**For the already uploaded CSV:**
-
-1. **Post-level provenance and keys.** Use `brands.csv` to map official account/handle to **`slug`**. Derive **UTC `month`** from the original post publication timestamp, not the scrape date. Deduplicate by **`slug × shortCode`** (one post may have many image slides); flag conflicting timestamps or metadata, duplicate exports, wrong handles, error items and out-of-scope accounts. Use only the **30 selected brands** for the core analysis; the four optional candidate brands must remain separate. Never merge post counts onto the per-image sample by `image_id`.
-2. **Create a separate monthly social table** at **one row per `slug × month`**: `n_posts_full` (unique posts in the retained full-post export), `n_posts_like_observed`, `n_posts_comment_observed`, and, when fields exist, `mean_likes_observed`, `mean_comments_observed`, `share_video_posts`. Optional reporting columns can include medians or `log1p`-transformed summaries, but document the exact order of aggregation/transformation. For missing/hidden likes/comments, preserve **NA (not zero)**; a recorded count of 0 is different from an unavailable count. Use denominator/coverage columns for each interaction metric. Do not infer follower growth, saves, shares or third-party brand mentions from official-account posts or from a `@mention` count in captions.
-3. **Coverage/quality checks.** Compare monthly unique-post counts to what the complete original Apify exports support, **not** to C's capped `sample_manifest.csv` or its `n_images`. Document which months/accounts may be incomplete (account history limits, skips, missing months, videos, errors); `n_posts_full` is **observed export activity**, not guaranteed total Instagram activity. Distinguish a verified zero-post month from one with missing or unreliable coverage; do not silently fill absent months with zeros. State the actual extraction/snapshot date provided by A.
-4. **Critical point-in-time constraint.** The `likesCount`/`commentsCount` observed in a Nov 2026 scrape are **cumulative as of collection**, not counts observable at historical forecasting origins (e.g. 2025). Lagging posts by one month **does not cure this look-ahead problem**. Keep engagement summaries **descriptive only**, and **do not attach them as historical predictor columns for E's locked backtest** unless A/E can document genuine archived point-in-time interaction snapshots or an explicitly justified time-valid alternative. Posting *dates/counts* can be considered separately as past activity features, subject to documented completeness and E's approval; do not change E's primary features or test rows without agreement.
-5. **Separate outputs and handoff.** If undertaking this optional stream, save **`outputs/instagram/monthly_post_activity.csv`** (or Parquet) with a data dictionary and **`outputs/instagram/post_activity_checks.md`**. Keep **`outputs/images/monthly_image_features.parquet` unchanged** in schema and semantics; E can join the separate activity table later by **`slug × month`**, and decide whether a *separately labelled* activity-only sensitivity test is valid. No PCA, retraining, new CLIP scores, or historical engagement ablation is part of D's work.
-
-**Priority:** Complete mandatory OCR and image-feature integration **by 29 Nov** first. This CSV is available now, but any optional activity aggregation must not block E or require re-running the image pipeline.
-
-#### 28 Nov additions — D
-
-- As required for C's pipeline, make the **OCR and monthly aggregation scripts accept input/output paths as arguments**, so A can rerun them on the new-brand sample. Document the **exact command**.
-
-### E — Multimodal prediction, evaluation, and results
-
-**Inputs:** B's targets/splits and baseline predictions; D's monthly_image_features; brands.csv.
-
-**Tasks:**
-1. **Coordinate with B by 25 Nov** to confirm the fixed time split in Section 4 and exact evaluation rows. Forecast input at t may use only Trends and images available by t. The matched-history baseline and every multimodal model must share the same training/test origins.
-2. Train a simple, regularised **Trends + image features** model (start with Ridge/Elastic Net or comparable model suitable for the sample size). Use the **same test origins** as B. Tune regularisation and any PCA dimensions using **purged, month-grouped expanding-window CV (Section 4)**; fit imputation/scaling/PCA/feature selection independently inside each fold's training data, never on validation or locked test data.
-3. Preserve the **main ablation ladder**: matched-history Trends-only vs Trends + full CLIP (train-fold PCA) vs + YOLO vs + OCR, under the identical Jan 2025–Feb 2026 train / May–Jul 2026 holdout protocol. Add **one predeclared, compact and interpretable secondary comparison**: Trends + eight CLIP semantic scores + one within-brand visual-change feature (Section 4), rather than an unlimited model search. Show B's **extended-history Trends-only baseline separately** as an additional benchmark; do not claim it uses the same training information. If a model is infeasible, record why rather than inventing results.
-4. Report held-out MAE, rank correlation by forecast month, and error analysis; include plots of predictions vs actuals and a rising/declining watchlist. A complex LSTM or dashboard is **not required** for the first reproducible result.
-5. After evaluation is frozen, refit the chosen specification on all available **eligible historical observations** and generate future forecasts. Keep actual observed values separate from predictions.
-6. Hand off validated figures, comparison results and interpretation notes to A for commercial analysis.
-
-**Required outputs:**
-- outputs/models/model_comparison.csv — tested model names, data coverage, MAE and rank metrics.
-- outputs/models/test_predictions.csv — slug, origin_month, y_true, y_pred, model.
-- outputs/models/future_forecasts.csv — slug, forecast_origin, predicted_growth, model.
-- outputs/models/figures/ and outputs/models/README.md — plots, **internal validation month folds and selected hyperparameters**, evaluation protocol, compact semantic comparison, error analysis, reproducible commands.
-
-**Due:** Complete model comparison and figures by **3 Dec**. D independently reviews E by **5 Dec**.
-
-#### 28 Nov additions — E
-
-- If D delivers `outputs/instagram/monthly_post_activity.csv`, add **one separate** `Trends + post activity` comparison, lagged according to D's point-in-time rules; report it **alongside**, not merged into, the existing image-feature ablation ladder.
-- Include B's **growth-continuation** baseline and the **pretrained time-series** model (if delivered) in `model_comparison.csv`.
-- **Uncertainty:** Bootstrap brands (resample the **30 brands**, **1000 draws**, fixed seed) to estimate the **test MAE difference versus matched-history Ridge**, with a **95% interval**. Do not claim a model is better if the interval contains zero.
-- Save predicted growth for every eligible brand-month origin—**training via out-of-fold predictions, test and future**—in `outputs/models/all_predictions.csv`; A will use it for the Brand Momentum Index.
-- Provide `src/models/predict_new_brands.py` to load the **final fitted model** and score new brands from their monthly-feature and Trends files for **test origins 2026-05..07** and the **latest origin 2026-10**. **Do not use new brands for training or tuning.**
+**Remaining:** respond to C's independent review of E and support the report/presentation. The previous E→B review assignment is transferred to C. Do not change the chosen production model based on the exploratory supplements or candidate test outcomes.
 
 ## 4. Shared interfaces and dependencies
 
@@ -339,35 +246,34 @@ The condition addresses **forecast-time data availability**, not simply autocorr
 
 ## 5. Timeline
 
-| Date (2026) | Checkpoint |
-| --- | --- |
-| **25 Nov** | B and E confirm the target and data split; C shares the frozen post-level sample manifest with D |
-| **28 Nov** | C delivers both CLIP/YOLO feature files to D for integration |
-| **29 Nov** | B, C and D complete and upload their outputs |
-| **1 Dec** | Independent reviews due: E→B, B→C and C→D |
-| **2 Dec** | A decides whether the optional new-brand data collection is feasible/required and confirms any paid access |
-| **3 Dec** | E completes model comparison, evaluation and forecasts; A receives results |
-| **5 Dec** | A completes brand analysis; D→E independent review due |
-| **6 Dec** | Figures, slides and video ready for final review |
-| **7 Dec** | Presentation video submission |
-| **11 Dec** | Final presentation (10-minute presentation + 5-minute Q&A) |
-| **18 Dec** | Final IEEE report (maximum 4 A4 pages) |
+| Date (2026) | Checkpoint | Status |
+| --- | --- | --- |
+| 25–29 Nov | Data, fixed split, image sample, feature handoffs and B/C/D deliverables | Completed |
+| 29 Nov | E model comparison and candidate forecasts merged | Completed |
+| 30 Nov | C→D review, caption analysis, index, dashboard and supplementary checks merged | Completed |
+| **1 Dec** | B→C independent review | Pending |
+| **3 Dec** | C→B and C→E independent reviews; flag any blockers promptly | Pending |
+| **5 Dec** | C→A independent review; final business synthesis and review resolutions | Pending |
+| **6 Dec** | Figures, slides and video ready for group review | Pending |
+| **7 Dec** | Presentation video submission | Pending |
+| **11 Dec** | Selected-group live presentation (10-minute presentation + 5-minute Q&A) | As applicable |
+| **18 Dec** | Final IEEE report (maximum 4 A4 pages) | Pending |
 
-Please commit incremental intermediate outputs **before** the due dates so downstream members are not blocked. Reviews are required in a fresh AI session, preferably with a different model, and recorded in the repository.
+The revised review checkpoints are internal coordination deadlines, not new lecturer requirements. The live presentation duration is not a confirmed video-duration requirement. As a practical target, prepare a roughly 9–10 minute recording using the same presentation materials, unless the lecturer supplies a different video limit. All members retain responsibility for their own evidence, review resolutions and group deliverables.
 
-## 6. How each member should start with their coding agent
+## 6. Coding-agent workflow for final verification
 
-Clone this repository and give your agent the instruction below, replacing [ROLE] with **B, C, D, or E**:
+Read README.md, AGENTS.md and the relevant workstream report. All analysis is frozen unless a material issue is found. Use a fresh AI session (preferably a different model from the original implementation session) to review the assigned workstream, not to implement it again.
+
+Suggested instruction:
 
 ~~~text
-Read README.md and AGENTS.md in this repository thoroughly. I am responsible for workstream [ROLE] in Section 3.
+Read README.md and AGENTS.md. I am Member [A/B/C/D/E]. My current task is the assigned independent review or final presentation/report contribution, not a new modelling experiment.
 
-First inspect the actual available inputs and identify any dependencies that are missing. Extract Google Trends.zip before using the paths in brands.csv. Implement only my assigned workstream, using the specified output paths and join keys. Test your code internally, then run and verify the full eligible data; intermediate test results do not need to be submitted separately.
-
-Do not fabricate outputs, data-quality claims, evaluation metrics or results. Keep model versions, data coverage, exact run commands, and any limitations in the workstream notes. Commit code and small derived outputs to my own branch; do not commit raw images, large files or credentials. Independently review my assigned peer's work using a fresh session or a different LLM per Section 7 and submit a review file within two days of their final output. Return filenames, actual metrics and blockers.
+Inspect the actual committed inputs, scripts and outputs; identify the exact commit reviewed. Independently reproduce relevant numerical checks, inspect time availability, joins, model/feature definitions, missingness, claims and limitations. Use small independent inference checks where feasible. Do not alter the frozen dataset, target, split, feature extraction, model results or index protocol unless a material issue is identified and agreed with its owner. Record actual findings, commands, evidence, limitations and any requested fixes. Save the assigned review under reviews/ using Section 7's filenames, and submit via a pull request. Do not fabricate results or sign off unseen work.
 ~~~
 
-Team members can implement in Colab, locally, or another suitable environment. Each owns the code, evidence and results for their workstream; an AI agent may help implement it but **must not substitute imaginary results for execution**.
+Each member remains responsible for their own code and claims. Preserve relevant AI transcripts and reproducibility evidence for submission.
 
 ## 7. Common quality requirements
 
@@ -384,17 +290,26 @@ Team members can implement in Colab, locally, or another suitable environment. E
 
 ### Mandatory independent cross-checks
 
-The lecturer requires verification of coding-agent output. **Do not use the original implementation chat as the review.** Start a fresh AI session, ideally with a **different LLM**, and independently check the other member's submitted code, methods, generated files and selected numerical outputs. The reviewer should rerun a small independent check where feasible, inspect source-vs-output consistency, identify data leakage or schema mismatches, and write a short evidence-based review. The author fixes issues and records resolutions before the work is considered verified.
+The lecturer requires verification of coding-agent output. **Do not use the original implementation chat as the review.** Use a fresh session, ideally a different LLM, independently inspect committed code, methods, actual outputs and selected numerical results, and document evidence and limits. Reviewers flag issues; the original owner resolves them. Prior PR checks do not automatically replace a formal independent review.
 
-| Reviewer | Workstream reviewed | Main outputs due | Review deadline |
+**Revised internal allocation:** C coordinates and reviews all other workstreams (A, B, D and E). B independently reviews C to avoid self-review. C→D has already passed and does not need to be repeated.
+
+| Reviewer | Workstream | Evidence file | Deadline / status |
 | --- | --- | --- | --- |
-| **B** | **C** — sample, CLIP/YOLO and coverage | 29 Nov | **1 Dec** |
-| **C** | **D** — OCR and merged monthly features | 29 Nov | **1 Dec** |
-| **D** | **E** — model split, metrics, comparisons and forecasts | 3 Dec | **5 Dec** |
-| **E** | **B** — Trends/targets, baselines, scaling caveats | 29 Nov | **1 Dec** |
+| B | C — frozen sample, CLIP/YOLO, coverage and spot checks | `reviews/B_reviews_C.md` | 1 Dec, pending |
+| C | D — OCR, monthly integration and activity | [`reviews/C_reviews_D.md`](reviews/C_reviews_D.md) | Completed (PR #9) |
+| C | B — Trends provenance, target/split, baselines, Chronos, HK and descriptive shifts | `reviews/C_reviews_B.md` | 3 Dec, pending |
+| C | E — preprocessing/CV, test metrics, bootstrap, forecasts and candidate multimodal evaluation | `reviews/C_reviews_E.md` | 3 Dec, pending |
+| C | A — data/candidate handoffs, caption audit, seasonal and Chronos interval supplements, index, dashboard, topic/query check and interpretation | `reviews/C_reviews_A.md` | 5 Dec, pending |
 
-Reviews must be completed within **two days of the relevant final handoff**. Save as `reviews/B_reviews_C.md`, `reviews/C_reviews_D.md`, `reviews/D_reviews_E.md`, `reviews/E_reviews_B.md`. Each review records: independent reviewer and tool/session, files checked, test commands or recalculations performed, factual findings, open issues and author fixes. Report actual observations; never sign off unseen results.
+For C→A, review the additional analyses and dashboard from their frozen inputs, not the entire original image pipeline a second time. For C→B and C→E, independently recompute selected results and check the point-in-time protocol rather than requiring full pretrained-model inference reruns. Reuse already documented evidence as context, but identify which checks are independently executed and which are inspected only. A finding about C's own original CLIP/YOLO work must be assessed by B, not signed off by C.
+
+Each review records reviewer/tool/session, commit and files checked, commands/recalculations, findings, limitations, outstanding issues and author resolutions. If source images or private data are unavailable, state that boundary. Submit reviews via PR. Do not claim human annotation or full model reruns without evidence.
 
 ## 8. Final deliverables
 
-A concise, evidence-backed final package: dataset and method summary; matched-history and extended-history Trends baselines; multimodal forecasts on a shared test set; MAE/rank evaluation; visual-feature findings; rising/declining brand watchlist; business recommendations (plus optional new-brand cases where feasible/required); source code and independent-review evidence; presentation video and final report.
+**Completed analytical package:** dataset/provenance; matched and extended Trends baselines; pretrained Chronos benchmark; shared-test multimodal ablation; MAE/rank and uncertainty evaluation; visual/caption findings; forecast watchlist; candidate-brand evaluation; descriptive index; static dashboard and source code.
+
+**Remaining group submission:** formal independent reviews and resolutions, evidence-linked business recommendations, figures/slides, presentation video and final IEEE report (maximum 4 A4 pages). Use the existing figures and tables. Prioritise the frozen core evaluation; report the additional experiments as supplementary or post-hoc where appropriate. Do not claim that the PCA index predicts demand, that a sampling interval is calibrated, or that topic/query discrepancies establish real sales changes.
+
+The video is due 7 Dec; the recorded video's exact duration and format are not established in this README. The live presentation on 11 Dec is 10 minutes plus 5 minutes of Q&A for selected groups. The final report is due 18 Dec.
