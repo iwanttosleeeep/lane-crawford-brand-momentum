@@ -1,0 +1,19 @@
+<section id="models">
+<p class="eye">03 · Method</p>
+<h2>Six pretrained models across images, time series and text</h2>
+<div class="rise" style="--i:0; margin-top:40px">
+<table class="t">
+<tr><th style="width:18%">Modality</th><th style="width:32%">Model</th><th style="width:50%">What it adds per brand-month</th></tr>
+<tr><td>Image</td><td>CLIP ViT-B/32</td><td>Image embedding and 8 visual-theme scores</td></tr>
+<tr><td>Image</td><td>YOLO11n</td><td>Counts of 80 everyday object classes</td></tr>
+<tr><td>Image</td><td>EasyOCR</td><td>Text-on-image features (no text stored)</td></tr>
+<tr><td>Time series</td><td>Chronos-T5-small</td><td>Search forecasts with no training</td></tr>
+<tr><td>Text</td><td>DeBERTa-v3 zero-shot</td><td>Caption topics (8 classes)</td></tr>
+<tr><td>Text</td><td>Qwen2.5-3B-Instruct</td><td>“Does this post announce something new?”</td></tr>
+</table>
+</div>
+<div class="spacer"></div>
+<p class="small" style="max-width:1400px">Image features enter a Ridge model beside Trends history, with PCA fitted inside each training fold. Model names, versions and settings are logged in the repository.</p>
+<p class="pg"></p>
+<aside>We used six pretrained models across three kinds of data. On images, CLIP gives an embedding and eight visual-theme scores such as product close-up or gift packaging; YOLO counts objects; OCR measures text on images. For time series, Chronos is a pretrained forecasting model that we used with no training at all. For captions, we tried a zero-shot classifier and an instruction-tuned language model. Image features go into a Ridge model beside the Trends history, with every preprocessing step fitted on training data only.</aside>
+</section>
