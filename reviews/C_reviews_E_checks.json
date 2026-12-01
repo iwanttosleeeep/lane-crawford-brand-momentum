@@ -1,0 +1,346 @@
+{
+  "commit": "26f1b22e6bfcf40f7b51778c1c784bae76d40d41",
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "pandas": "3.0.1",
+  "method": "Independent formulas; no src/models imports or full-model inference; selected low-dimensional NumPy activity refits.",
+  "panel": {
+    "rows": 570,
+    "shape": [
+      570,
+      621
+    ],
+    "split_counts": {
+      "train": 420,
+      "test": 90,
+      "purge": 60
+    },
+    "image_months_available": {
+      "3": 548,
+      "2": 14,
+      "0": 5,
+      "1": 3
+    },
+    "visual_change_missing": 11,
+    "max_image_mean_error": 2.842170943040401e-14,
+    "max_visual_change_error": 8.881784197001252e-16,
+    "all_targets_trends_and_image_windows_checked": true
+  },
+  "core_metrics": {
+    "image_only": {
+      "mae": 0.2469564966751651,
+      "pred_sd": 0.021421929543167392,
+      "monthly_spearman": {
+        "2026-05": -0.3014460511679644,
+        "2026-06": -0.1292547274749722,
+        "2026-07": -0.11590656284760845
+      },
+      "n": 90
+    },
+    "mean_only": {
+      "mae": 0.24387195106603177,
+      "pred_sd": 6.938893903907228e-18,
+      "monthly_spearman": {},
+      "n": 90
+    },
+    "trends_clip": {
+      "mae": 0.2048044538946903,
+      "pred_sd": 0.16031600659883802,
+      "monthly_spearman": {
+        "2026-05": 0.14260289210233593,
+        "2026-06": 0.5506117908787541,
+        "2026-07": 0.5261401557285873
+      },
+      "n": 90
+    },
+    "trends_clip_yolo": {
+      "mae": 0.23994622140967972,
+      "pred_sd": 0.02495826485073571,
+      "monthly_spearman": {
+        "2026-05": -0.1439377085650723,
+        "2026-06": 0.2507230255839822,
+        "2026-07": 0.17775305895439378
+      },
+      "n": 90
+    },
+    "trends_clip_yolo_ocr": {
+      "mae": 0.24012064565217692,
+      "pred_sd": 0.024758110543693205,
+      "monthly_spearman": {
+        "2026-05": -0.1604004449388209,
+        "2026-06": 0.2418242491657397,
+        "2026-07": 0.18531701890989988
+      },
+      "n": 90
+    },
+    "trends_only": {
+      "mae": 0.20391439482698787,
+      "pred_sd": 0.16551793408967952,
+      "monthly_spearman": {
+        "2026-05": 0.2182424916573971,
+        "2026-06": 0.5274749721913237,
+        "2026-07": 0.5737486095661846
+      },
+      "n": 90
+    },
+    "trends_semantic": {
+      "mae": 0.22199229035722684,
+      "pred_sd": 0.1951678209055617,
+      "monthly_spearman": {
+        "2026-05": 0.27208008898776415,
+        "2026-06": 0.4909899888765294,
+        "2026-07": 0.4513904338153503
+      },
+      "n": 90
+    }
+  },
+  "baseline_max_prediction_error": 4.9402398838438444e-11,
+  "bootstrap": {
+    "image_only": {
+      "observed": 0.04304210185294289,
+      "ci_low": 0.0017701620590295562,
+      "ci_high": 0.08711592191267283
+    },
+    "trends_clip": {
+      "observed": 0.0008900590724680897,
+      "ci_low": -0.004335873719151005,
+      "ci_high": 0.006222341558348938
+    },
+    "trends_clip_yolo": {
+      "observed": 0.036031826587457544,
+      "ci_low": 3.6267916605651355e-05,
+      "ci_high": 0.07619003753317419
+    },
+    "trends_clip_yolo_ocr": {
+      "observed": 0.03620625082995467,
+      "ci_low": 0.00030165419843607264,
+      "ci_high": 0.0761475583592955
+    },
+    "trends_only": {
+      "observed": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    "trends_semantic": {
+      "observed": 0.018077895535004655,
+      "ci_low": -0.004101682180486598,
+      "ci_high": 0.04304117183066053
+    }
+  },
+  "cv_saved_grid_winners": {
+    "trends_only": {
+      "alpha": 100.0,
+      "pca": 0,
+      "cv_mae": 0.2496191967884592
+    },
+    "trends_clip": {
+      "alpha": 100.0,
+      "pca": 1,
+      "cv_mae": 0.2489190162648932
+    },
+    "trends_clip_yolo": {
+      "alpha": 10000.0,
+      "pca": 1,
+      "cv_mae": 0.272184618814894
+    },
+    "trends_clip_yolo_ocr": {
+      "alpha": 10000.0,
+      "pca": 1,
+      "cv_mae": 0.2721891365251798
+    },
+    "trends_semantic": {
+      "alpha": 1.0,
+      "pca": 0,
+      "cv_mae": 0.2458463913879316
+    },
+    "image_only": {
+      "alpha": 10000.0,
+      "pca": 1,
+      "cv_mae": 0.2767960036145773
+    }
+  },
+  "cv_folds": [
+    {
+      "validation": "2025-10",
+      "n_train": 210,
+      "latest_training_origin": "2025-07",
+      "n_validation": 30
+    },
+    {
+      "validation": "2025-12",
+      "n_train": 270,
+      "latest_training_origin": "2025-09",
+      "n_validation": 30
+    },
+    {
+      "validation": "2026-02",
+      "n_train": 330,
+      "latest_training_origin": "2025-11",
+      "n_validation": 30
+    }
+  ],
+  "prediction_coverage": {
+    "rolling_retrospective": 240,
+    "out_of_fold": 90,
+    "test": 90,
+    "future": 90
+  },
+  "figure2_hidden_observations": {
+    "image_only": 3,
+    "mean_only": 3,
+    "trends_clip": 3,
+    "trends_clip_yolo": 3,
+    "trends_clip_yolo_ocr": 3,
+    "trends_only": 3,
+    "trends_semantic": 3
+  },
+  "figure2_target_range": [
+    -1.696044223,
+    0.8637525454
+  ],
+  "candidate_mae": {
+    "image_only": 0.15847916192619035,
+    "trends_clip": 0.1958213117770905,
+    "trends_clip_yolo": 0.1636004909978136,
+    "trends_clip_yolo_ocr": 0.16384084126555887,
+    "trends_only": 0.18912096907128273,
+    "trends_semantic": 0.22659784037557426,
+    "zero_growth_baseline": 0.15591172422561872
+  },
+  "candidate_trends_only_rolling_backtest_mae": 0.18558733315796547,
+  "seasonal_metrics": {
+    "seasonal_naive": {
+      "mae": 0.38265809834787945,
+      "pred_sd": 0.287614207887991,
+      "monthly_spearman": {
+        "2026-05": -0.18309232480533927,
+        "2026-06": -0.5559510567296997,
+        "2026-07": -0.3228031145717464
+      },
+      "n": 90
+    },
+    "trends_seasonal": {
+      "mae": 0.24653094719373042,
+      "pred_sd": 0.18686590218345256,
+      "monthly_spearman": {
+        "2026-05": 0.17063403781979977,
+        "2026-06": 0.31123470522803115,
+        "2026-07": 0.49988876529477194
+      },
+      "n": 90
+    }
+  },
+  "seasonal_bootstrap": {
+    "seasonal_naive": {
+      "observed": 0.1787437035208917,
+      "ci_low": 0.09165014029028067,
+      "ci_high": 0.26663363427090375
+    },
+    "trends_seasonal": {
+      "observed": 0.042616552366742604,
+      "ci_low": 0.015757011236327965,
+      "ci_high": 0.07459706734569536
+    }
+  },
+  "seasonal_saved_grid_winner": {
+    "model": "trends_seasonal",
+    "n_pca": 0,
+    "alpha": 10.0,
+    "cv_mae": 0.2319290066217528,
+    "analysis_status": "post-hoc"
+  },
+  "activity_independent_numpy_refit": {
+    "alpha": 100.0,
+    "mae": 0.20416841158502536,
+    "cv_grid": [
+      [
+        0.259360937925402,
+        0.1
+      ],
+      [
+        0.25758119867133417,
+        1.0
+      ],
+      [
+        0.25674954555076307,
+        10.0
+      ],
+      [
+        0.2518268753164185,
+        100.0
+      ],
+      [
+        0.2535834728289808,
+        1000.0
+      ],
+      [
+        0.26995638521895743,
+        10000.0
+      ]
+    ],
+    "features": [
+      "n_posts_full",
+      "n_video_posts",
+      "share_video_posts",
+      "n_collab_posts",
+      "mean_hashtags"
+    ],
+    "observed_coverage_only": true
+  },
+  "protected_files_unchanged": true,
+  "input_sha256": {
+    "src\\models\\build_panel.py": "6c5dc07df2d3f77d3b66294455f564ce3fe5fbdcbb5c5a6db021b5c56e377886",
+    "src\\models\\e_common.py": "ecd94987eab2b6cd45a29636f5266c54b1a3747a9da5d6651ac3e0d0d98d5245",
+    "src\\models\\fit_models.py": "9a643560e2b6d67020538e1f299a262707d8f82779ad1b65341d52a1ea50b3a9",
+    "src\\models\\forecast.py": "b77ef483261ae0a463aa29afa1e1900a724dd10bf612d720d9efb8b698f0bb67",
+    "src\\models\\make_figures.py": "bf503e67ee0e1769fcac8792c7e1ca2fc15be5977e49f12b67f23487ef225ab6",
+    "src\\models\\new_brand_multimodal.py": "17d8495e062cc65ac0c8a18b40aab47f348c2f32c9f67710a05a7335d4fa85b7",
+    "src\\models\\post_activity_sensitivity.py": "02beedd8863b2eb7a626aef16eeb2c1dd8bbae7a9cae5697bb72a0529db3d4b5",
+    "src\\models\\predict_new_brands.py": "7c55898870aa415bd7e70e98d490a952cc20a20168f1e438e370ba3d00ea26c5",
+    "src\\models\\seasonal_sensitivity.py": "2c5e40babbd600f14c45ea9dd840832bacc15b6d2def7228225f5ba08e0616d7",
+    "src\\models\\uncertainty.py": "4522ad96e591201c22484184b49f5b242114e52e584e44e71a95c4d47ddda94e",
+    "outputs\\models\\all_predictions.csv": "c16bc1849a91062c150e0bdd3f3c6f16e2488b310943b84838bb23f7032d6307",
+    "outputs\\models\\all_predictions_coverage.csv": "da053ebb1f533bc659f7f9ac6e3edfbd78f97ca0ee95c8b016dcdfd3aea8c58c",
+    "outputs\\models\\baseline_reference.csv": "c75782a698662f6156a0b5e36fee193520cf8d35efaf97fe73e20929553ec6c1",
+    "outputs\\models\\bootstrap_meta.json": "d8875ec07e0023eedd98ba64155ec7bd619c456b27f33e862557987458d2445d",
+    "outputs\\models\\cv_grid.csv": "0bfe4414c5217257dcf7158d18538d7b618288076e2cd880407c6875c1ffad4d",
+    "outputs\\models\\forecast_meta.json": "02b4a2651b297eb2911380fcaea81cf0644ec6a5dc48bcc1ab5699eafa2cf7c8",
+    "outputs\\models\\future_forecasts.csv": "8ab8751034009823c3425b54e548899a7ca0bcf60cfb48b1b1ed3d1339602755",
+    "outputs\\models\\mae_difference_bootstrap.csv": "f03288162da6c0395320abced929cadaac64d6cd7f535096290c5225096118f5",
+    "outputs\\models\\model_comparison.csv": "73000113a7e074618b6c3a4ab1626bdef6526f61afcb33c6b8e66ce2f300535d",
+    "outputs\\models\\model_comparison_with_benchmarks.csv": "6390e18575fc7dc0ca26f203d089eb6a3dcde933a1df5115789c1f404dbe5985",
+    "outputs\\models\\new_brand_backtest.csv": "5f0b881c1565185d15f141f126ff72a75ef76740ee0853b73b04f7d1209713f9",
+    "outputs\\models\\new_brand_backtest_metrics.csv": "1d2aab04c520f0d41571db28eeb08864fd569baf7f84ef73ed128681f209134e",
+    "outputs\\models\\new_brand_multimodal_coverage.csv": "a52a1ef01648eee1fd2e26545dacc335eaa3a6b4539a62a7b44aa6fa1bb6d7a1",
+    "outputs\\models\\new_brand_multimodal_metrics.csv": "ffb533ff8b1f3ded16138f2a4f47efd15f85622910024a18d6b914e138d445dc",
+    "outputs\\models\\new_brand_multimodal_metrics_by_brand.csv": "ab4f1f383d3113b13c9183e930445b2a93b5278eb40734baae3aa5e65ce752d7",
+    "outputs\\models\\new_brand_multimodal_predictions.csv": "f2c4ab6b76b145bdbded1cf65541234c7cfceafa194a2ca6712147571be43e49",
+    "outputs\\models\\new_brand_predictions.csv": "845b818eeb577d26c1bfc0aead5ebec971e64281f6af572fe94f11d137a5ed48",
+    "outputs\\models\\panel.parquet": "4d062a20172faa2063df0080a2c25fe5a0cb488e69235da318ead247ad580e32",
+    "outputs\\models\\panel_meta.json": "78e09b25e08e5e0426a1fd51d26f76527093b70212eaac4306525e79eeeb92ca",
+    "outputs\\models\\post_activity_cv_grid.csv": "7dbaa1853b913054c3bfc3139250b4791a8840cb0a264bc52d3d781eeb8b536a",
+    "outputs\\models\\post_activity_meta.json": "83f6f210d1a705a97f24054fb5cedc6939c7d80e9a40a1c6763e5941c6c96334",
+    "outputs\\models\\post_activity_sensitivity.csv": "d4b7d0618f5150bfced9c6e063567ca5b380ddb04212947323abcc1f60c4c469",
+    "outputs\\models\\protocol.json": "ae72b46ca4ae9012e457ff5f3697c7ce7838a340be61a575b5211d718016a7f9",
+    "outputs\\models\\README.md": "4a73bdd14ea5741f2c7929f126be4f7db757871f59971d6f0d85e1b70c6b2916",
+    "outputs\\models\\test_predictions.csv": "9da3371ea5d827bbd88048d47d4094de370fddc864a7b3c6b2ebee0a93a62569",
+    "outputs\\models\\univariate_screen.csv": "e9bcac29a833ffe337379bf75a5ad2e0ea02664ebe497dafd5bfdb14db6fc3d6",
+    "outputs\\models\\watchlist.csv": "18f1b7474e361880bd31909cc50ed8be66b193c8967742d74130cf3d4315ace8",
+    "outputs\\models\\figures\\fig1_model_comparison.png": "d71fa9c4fe6e54c45318daa8c33ffbbae8baa1a2f5d28af5a2159e3b71726bda",
+    "outputs\\models\\figures\\fig2_predictions_vs_actual.png": "33ea3a8c4602d2e14b74c5b81778281576f8fc344a1f2d5e93cdac662c3a0186",
+    "outputs\\models\\figures\\fig3_watchlist.png": "37811e3aabba06c52a4424fc4c1804ddf5aecb7ac2453c068e8080a4614ed94c",
+    "outputs\\models\\seasonal\\analysis_meta.json": "da7380ba7dbfa7c6bf213e5f5b9b08d03e77fe39bbeb001d9885abf665af63ed",
+    "outputs\\models\\seasonal\\cv_folds.csv": "d76a5baf4bc1c1a8caa8caf6dd418f57f754a2487acf45eef97b6c5182c8af23",
+    "outputs\\models\\seasonal\\cv_grid.csv": "fd83fb9b01c5a54678537f0257f1d8793c6c7f982d85ec6114df695d949653ce",
+    "outputs\\models\\seasonal\\forecast_fits.csv": "d191fa0b3e7d7f911019f79d96b21595155372b65d5e0b7440c606d757820d85",
+    "outputs\\models\\seasonal\\future_forecasts_seasonal.csv": "38a62570fe7e39a1c7c0f9c76a764962f923aead380893cbf0a4ce38a2f246ac",
+    "outputs\\models\\seasonal\\mae_difference_bootstrap.csv": "11f8a849c3b8d39156caf60cb714a8d0c9c7a08bb7065b4266179374b6c67a85",
+    "outputs\\models\\seasonal\\model_comparison.csv": "d2b6e2e50f31d4ef033cd820b39033f5edc3ac79978275a92eec43eb48755b2e",
+    "outputs\\models\\seasonal\\README.md": "1fce7c2812e88e0116011882fdb4bf22d0b0f24c8849bcb14b69bb0f3fb88993",
+    "outputs\\models\\seasonal\\seasonal_features.csv": "10dc9f0a101b9dfbb33cee07cc87f81ee3921e588c62134385808d10073b2d4e",
+    "outputs\\models\\seasonal\\seasonal_missing.csv": "4dfec38695de432695c9bc2dea7e918626fd9338bb267748ef6387988e9a9ff6",
+    "outputs\\models\\seasonal\\sign_disagreements_2026-10.csv": "3acd2483a17d2642447dbfd57d721143681ba17f6816c9450b5616fefd3daf1a",
+    "outputs\\models\\seasonal\\test_predictions_seasonal.csv": "552976be03823ddd6a9e51629e23c97e2235ec5bd053dce71a11ad8532c78883",
+    "outputs\\models\\seasonal\\watchlist_comparison_2026-10.csv": "1842d659d2906f7e66eecc7d450b1caf5cf13ef33a2a027a629c2b926711013e"
+  }
+}

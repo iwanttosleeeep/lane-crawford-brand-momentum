@@ -1,0 +1,81 @@
+{
+  "trends_only": {
+    "alpha": 100.0,
+    "heldout_rows": 90,
+    "max_prediction_error": 3.3306690738754696e-16,
+    "folds": [
+      {
+        "validation": "2025-10",
+        "latest_train": "2025-07",
+        "train_rows": 210,
+        "validation_rows": 30,
+        "mae": 0.29488992215038073
+      },
+      {
+        "validation": "2025-12",
+        "latest_train": "2025-09",
+        "train_rows": 270,
+        "validation_rows": 30,
+        "mae": 0.2176115122374913
+      },
+      {
+        "validation": "2026-02",
+        "latest_train": "2025-11",
+        "train_rows": 330,
+        "validation_rows": 30,
+        "mae": 0.23635615597750573
+      }
+    ],
+    "cv_mae_error": 2.7755575615628914e-17
+  },
+  "trends_semantic": {
+    "alpha": 1.0,
+    "heldout_rows": 90,
+    "max_prediction_error": 3.2751579226442118e-15,
+    "folds": [
+      {
+        "validation": "2025-10",
+        "latest_train": "2025-07",
+        "train_rows": 210,
+        "validation_rows": 30,
+        "mae": 0.31693955462770934
+      },
+      {
+        "validation": "2025-12",
+        "latest_train": "2025-09",
+        "train_rows": 270,
+        "validation_rows": 30,
+        "mae": 0.18841827200321462
+      },
+      {
+        "validation": "2026-02",
+        "latest_train": "2025-11",
+        "train_rows": 330,
+        "validation_rows": 30,
+        "mae": 0.23218134753287087
+      }
+    ],
+    "cv_mae_error": 2.7755575615628914e-17
+  },
+  "future": [
+    {
+      "origin": "2026-08",
+      "latest_train": "2026-05",
+      "train_rows": 510,
+      "max_prediction_error": 2.7755575615628914e-16
+    },
+    {
+      "origin": "2026-09",
+      "latest_train": "2026-06",
+      "train_rows": 540,
+      "max_prediction_error": 3.0531133177191805e-16
+    },
+    {
+      "origin": "2026-10",
+      "latest_train": "2026-07",
+      "train_rows": 570,
+      "max_prediction_error": 1.6653345369377348e-16
+    }
+  ],
+  "method": "Independent NumPy median imputation, population scaling, closed-form Ridge with intercept; selected arms only"
+}
