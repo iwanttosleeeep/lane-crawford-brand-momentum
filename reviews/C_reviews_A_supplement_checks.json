@@ -1,0 +1,67 @@
+{
+  "chronos": {
+    "paths": 180,
+    "samples_per_path": 100,
+    "months_per_path": 3,
+    "max_growth_reconstruction_error": 1.1645762221235145e-07,
+    "max_quantile_reconstruction_error": 4.9994564044197887e-11,
+    "test_rows": 90,
+    "covered": 44,
+    "coverage": 0.4888888888888889,
+    "q50_mae": 0.18279320016666667
+  },
+  "topic_query_checks": [
+    {
+      "slug": "aesop",
+      "eligible_queries": 1,
+      "confirmed": false
+    },
+    {
+      "slug": "artemide",
+      "eligible_queries": 1,
+      "confirmed": false
+    },
+    {
+      "slug": "jo-malone-london",
+      "eligible_queries": 2,
+      "confirmed": false
+    }
+  ],
+  "watchlist_counts": {
+    "Peak risk": 11,
+    "Rebound candidate": 8,
+    "Cooling": 7,
+    "Sustained": 4
+  },
+  "seasonal_feature_rows": 660,
+  "seasonal_metrics": {
+    "seasonal_naive": {
+      "mae": 0.38265809834787945,
+      "ci_low": 0.09165014029028067,
+      "ci_high": 0.26663363427090375
+    },
+    "trends_seasonal": {
+      "mae": 0.24653094719373042,
+      "ci_low": 0.015757011236327965,
+      "ci_high": 0.07459706734569536
+    }
+  },
+  "attribution": {
+    "index_pca": {
+      "spearman": -0.383495904844,
+      "ci_low": -0.631552019197,
+      "ci_high": -0.0926698562343
+    },
+    "search_yoy": {
+      "spearman": -0.225632794172,
+      "ci_low": -0.526405087383,
+      "ci_high": 0.0953876231829
+    },
+    "model_forecast": {
+      "spearman": 0.468724533893,
+      "ci_low": 0.188688875457,
+      "ci_high": 0.669168093983
+    }
+  },
+  "dashboard_has_topic_quality_field": false
+}
