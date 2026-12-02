@@ -88,9 +88,10 @@ the 90 rows are 30 brands x 3 months and are not independent.
 | Trends + CLIP + YOLO + OCR | +0.0362 | +0.0003 to +0.0761 | no (barely) |
 | Images only | +0.0430 | +0.0018 to +0.0871 | no |
 
-Read this carefully: **CLIP and the semantic scores are statistically indistinguishable
-from Part B's baseline.** Only YOLO/OCR and images-only are worse, and their lower bounds
-sit close to zero.
+Read this carefully: **CLIP and the semantic scores show no clear evidence of a difference
+from Part B's baseline under this bootstrap.** The intervals include zero, so a small
+improvement or deterioration cannot be ruled out; this is not an equivalence test. Only
+YOLO/OCR and images-only are worse, and their lower bounds sit close to zero.
 
 ---
 
@@ -113,15 +114,17 @@ evidence and are not used to revisit or justify the decision.
 
 ## 5. What the results say
 
-**CLIP neither helps nor hurts materially.** +0.0009 MAE, interval spanning zero.
-**YOLO and OCR make it worse.** Both arms select the largest alpha (10,000) and a single
-principal component — the model's way of ignoring the block. That both hyperparameters sit
-on the grid boundary is itself evidence that no usable direction exists.
+**CLIP shows no clear improvement.** +0.0009 MAE, interval spanning zero; a small
+improvement or deterioration cannot be ruled out.
 
-**Why the rank correlations look negative.** Those arms shrink nearly to a constant
-(prediction SD 0.021-0.025 against target SD 0.362). Spearman on a near-constant vector is
-unstable, so the values mean "no usable ordering", not "inverse relationship". MAE and its
-bootstrap interval are the metrics to quote.
+**YOLO and OCR perform worse in this setup.** Both arms select the largest alpha (10,000)
+and a single principal component. These boundary choices show what this limited grid and
+feature set selected; they do not prove that no predictive visual direction exists.
+
+**Rank correlations.** These arms shrink nearly to a constant (prediction SD 0.021-0.025
+against target SD 0.362). We report the observed Spearman values as measured; small
+prediction SD alone does not establish rank instability. MAE and its bootstrap interval
+are the metrics to quote.
 
 **Interpretation.** For these 30 curated brands, Instagram imagery is a weak predictor of
 next-quarter search interest. The dominant signal is the brand's own recent Trends history.
@@ -259,7 +262,8 @@ and sizes differ. October candidate predictions have no observed future outcomes
 3. **Target noise.** Trends are scaled 0-100 per brand and pulled once; the three-month
    growth target has SD 0.36.
 4. **Boundary optima.** The YOLO/OCR arms select the largest alpha and the fewest
-   components available. The grid was widened once to confirm this.
+   components available. This reflects the limited grid and feature set tested here,
+   not evidence that no visual signal exists.
 5. **Validation-fold coverage is limited** to three designated months. Other historical predictions are retrospective rolling fits with a globally fixed alpha, not nested real-time model selection.
 6. **Future watchlist and October candidate forecasts are unvalidated.** Origins after 2026-07 have no
    observed target.
