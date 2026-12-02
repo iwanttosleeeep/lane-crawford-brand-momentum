@@ -1,0 +1,426 @@
+{
+  "assertions": {
+    "zip_has_30_brand_csvs_matching_brands_csv": {
+      "passed": true,
+      "detail": {
+        "csv_members": 30,
+        "non_csv_or_junk_members": [
+          "Google Trends/",
+          "Google Trends/.DS_Store",
+          "__MACOSX/Google Trends/._.DS_Store"
+        ]
+      }
+    },
+    "every_series_2021-11_to_2026-11_61_months": {
+      "passed": true,
+      "detail": null
+    },
+    "valid_from_matches_brands_csv": {
+      "passed": true,
+      "detail": null
+    },
+    "weekly_to_monthly_means_consistent_(4_or_5_weeks_except_edges)": {
+      "passed": true,
+      "detail": {
+        "distribution_months": {
+          "2": 1,
+          "3": 1,
+          "4": 39,
+          "5": 20
+        },
+        "months_with_fewer_than_4_weeks": {
+          "2021-11": [
+            2
+          ],
+          "2026-11": [
+            2,
+            3
+          ]
+        },
+        "unresolved_cells": 0
+      }
+    },
+    "trends_monthly_equals_zip_minus_prevalidity": {
+      "passed": true,
+      "detail": {
+        "rows": 1827,
+        "prevalidity_rows_dropped": 3,
+        "unmatched": 0
+      }
+    },
+    "2026-11_flagged_incomplete_for_all_30": {
+      "passed": true,
+      "detail": null
+    },
+    "targets_recomputed_from_zip": {
+      "passed": true,
+      "detail": {
+        "max_abs_diff": 4.974004541580257e-11,
+        "rows": 570
+      }
+    },
+    "split_assignment_and_counts": {
+      "passed": true,
+      "detail": {
+        "train": 420,
+        "test": 90,
+        "purge": 60
+      }
+    },
+    "train_labels_observed_by_end_May_2026": {
+      "passed": true,
+      "detail": {
+        "purge": "2026-07",
+        "test": "2026-10",
+        "train": "2026-05"
+      }
+    },
+    "no_label_uses_incomplete_2026-11": {
+      "passed": true,
+      "detail": null
+    },
+    "targets_exclusions_empty": {
+      "passed": true,
+      "detail": null
+    },
+    "panel_counts_match_B_readme": {
+      "passed": true,
+      "detail": {
+        "matched_train_rows": 420,
+        "extended_train_rows": 1407,
+        "extended_prefix_rows": 987,
+        "extended_first_origin": "2022-04",
+        "test_rows": 90,
+        "nothing_first_origin": "2022-07"
+      }
+    },
+    "ridge_matched_history_reproduced": {
+      "passed": true,
+      "detail": {
+        "alpha": 100.0,
+        "mae": 0.20391439482595064
+      }
+    },
+    "ridge_extended_history_reproduced": {
+      "passed": true,
+      "detail": {
+        "alpha": 1.0,
+        "mae": 0.18929691585705272
+      }
+    },
+    "expanded_alpha_grid_still_selects_100": {
+      "passed": true,
+      "detail": null
+    },
+    "persistence_mae": {
+      "passed": true,
+      "detail": 0.229589537091802
+    },
+    "growth_continuation_reproduced": {
+      "passed": true,
+      "detail": null
+    },
+    "chronos_rows_targets_and_metrics": {
+      "passed": true,
+      "detail": null
+    },
+    "E_trends_only_identical_to_B_matched_ridge": {
+      "passed": true,
+      "detail": null
+    },
+    "cusum_detections_reproduced": {
+      "passed": true,
+      "detail": null
+    },
+    "hk_supplement_reproduced": {
+      "passed": true,
+      "detail": null
+    }
+  },
+  "weeks_per_month": {
+    "distribution_months": {
+      "2": 1,
+      "3": 1,
+      "4": 39,
+      "5": 20
+    },
+    "months_with_fewer_than_4_weeks": {
+      "2021-11": [
+        2
+      ],
+      "2026-11": [
+        2,
+        3
+      ]
+    },
+    "unresolved_cells": 0
+  },
+  "panel": {
+    "matched_train_rows": 420,
+    "extended_train_rows": 1407,
+    "extended_prefix_rows": 987,
+    "extended_first_origin": "2022-04",
+    "test_rows": 90,
+    "nothing_first_origin": "2022-07"
+  },
+  "ridge_matched_history": {
+    "chosen_alpha": 100.0,
+    "cv_table": {
+      "0.01": [
+        0.3272327072663886,
+        0.19710434493779966,
+        0.2363574251355328,
+        0.253564825779907
+      ],
+      "0.1": [
+        0.3262589331040939,
+        0.19750213092888652,
+        0.23636944116155875,
+        0.2533768350648464
+      ],
+      "1.0": [
+        0.3194345240198891,
+        0.2010012625599881,
+        0.23646091540255698,
+        0.2522989006608114
+      ],
+      "10.0": [
+        0.3026529629959829,
+        0.2163015623549258,
+        0.23647893970194325,
+        0.2518111550176173
+      ],
+      "100.0": [
+        0.29488992214474335,
+        0.21761151223566613,
+        0.23635615598085813,
+        0.24961919678708921
+      ]
+    },
+    "test_mae": 0.20391439482595064,
+    "spearman": {
+      "2026-05": 0.2182424916573971,
+      "2026-06": 0.5274749721913237,
+      "2026-07": 0.5737486095661846
+    },
+    "max_abs_pred_diff_vs_B": 4.7842174666357096e-11,
+    "max_abs_cv_diff_vs_B_readme": 1.9678708920722876e-07
+  },
+  "ridge_extended_history": {
+    "chosen_alpha": 1.0,
+    "cv_table": {
+      "0.01": [
+        0.295407045762381,
+        0.18051316162314374,
+        0.23979378097624682,
+        0.23857132945392387
+      ],
+      "0.1": [
+        0.29535675210958096,
+        0.18055760880218413,
+        0.23979202504012534,
+        0.2385687953172968
+      ],
+      "1.0": [
+        0.29487375521223363,
+        0.18099303541989215,
+        0.23977441996910923,
+        0.23854707020041166
+      ],
+      "10.0": [
+        0.29144963667008533,
+        0.18458093045340523,
+        0.23976658920160038,
+        0.23859905210836363
+      ],
+      "100.0": [
+        0.2849864949250819,
+        0.19486053021181832,
+        0.24026269262198136,
+        0.24003657258629385
+      ]
+    },
+    "test_mae": 0.18929691585705272,
+    "spearman": {
+      "2026-05": 0.29343715239154616,
+      "2026-06": 0.5443826473859844,
+      "2026-07": 0.6164627363737486
+    },
+    "max_abs_pred_diff_vs_B": 4.943213893771059e-11,
+    "max_abs_cv_diff_vs_B_readme": 4.2741370614995944e-07
+  },
+  "expanded_alpha": {
+    "chosen_alpha": 100.0,
+    "cv_mean": {
+      "0.01": 0.253564825779907,
+      "0.1": 0.2533768350648464,
+      "1.0": 0.2522989006608114,
+      "10.0": 0.2518111550176173,
+      "100.0": 0.24961919678708921,
+      "1000.0": 0.25317902461841896,
+      "10000.0": 0.26991693401268774
+    }
+  },
+  "growth_continuation": {
+    "mae": 0.40426491910236045,
+    "spearman": {
+      "2026-05": -0.5279199110122358,
+      "2026-06": -0.6622914349276974,
+      "2026-07": -0.14705228031145717
+    },
+    "max_abs_pred_diff_vs_B": 4.892236615816614e-11
+  },
+  "chronos_point": {
+    "rows": 90,
+    "mae": 0.19198714724733762,
+    "spearman": {
+      "2026-05": 0.17463848720800887,
+      "2026-06": 0.4189098998887653,
+      "2026-07": 0.6155728587319244
+    },
+    "max_abs_y_true_diff": 4.954700538739587e-11,
+    "implied_future_mean_range": [
+      5.9986376759408,
+      99.99999999736733
+    ]
+  },
+  "E_trends_only_vs_B_matched": {
+    "rows": 90,
+    "max_abs_pred_diff": 1.0153100582499519e-11,
+    "max_abs_y_true_diff": 4.954700538739587e-11
+  },
+  "brand_cluster_bootstrap_mae_difference": {
+    "resamples": 10000,
+    "seed": 6207,
+    "unit": "brand (all 3 test origins)",
+    "extended_minus_matched": {
+      "point": -0.014617478968897875,
+      "ci95": [
+        -0.028490830870562745,
+        -0.0012967255128393809
+      ],
+      "share_boot_below_0": 0.9828,
+      "brands_better_than_matched": 19
+    },
+    "chronos_minus_matched": {
+      "point": -0.011927247578612934,
+      "ci95": [
+        -0.06646370461671548,
+        0.04725323941952706
+      ],
+      "share_boot_below_0": 0.6763,
+      "brands_better_than_matched": 18
+    },
+    "persistence_minus_matched": {
+      "point": 0.02567514226585139,
+      "ci95": [
+        -0.015805806137812777,
+        0.06749333527578676
+      ],
+      "share_boot_below_0": 0.1153,
+      "brands_better_than_matched": 16
+    }
+  },
+  "partial_2021-11_sensitivity": {
+    "rows_touching_2021-11": 29,
+    "alpha_without": 10.0,
+    "extended_mae_without": 0.1909292726923012,
+    "extended_mae_with": 0.18929691585705272
+  },
+  "cusum": {
+    "detections": 24,
+    "brands_with_detection": 11,
+    "mismatches": {}
+  },
+  "lighting_peers": {
+    "artemide": [
+      9.8,
+      10.25,
+      15.0,
+      70.2,
+      44.75
+    ],
+    "flos": [
+      46.2,
+      48.5,
+      51.75,
+      54.6,
+      40.75
+    ],
+    "louis-poulsen": [
+      7.4,
+      27.75,
+      49.0,
+      52.0,
+      44.0
+    ],
+    "tom-dixon": [
+      40.6,
+      62.25,
+      62.0,
+      39.6,
+      31.25
+    ]
+  },
+  "hk": {
+    "rows": 1800,
+    "unique_keys": 1,
+    "months": [
+      "2021-11",
+      "2026-10"
+    ],
+    "geo": [
+      "HK"
+    ],
+    "zeros": 1084,
+    "zero_share": 0.6022,
+    "brands_with_ge54_zero_months": 15,
+    "zeros_excluding_nothing_prevalidity": 1081,
+    "metadata_sha_and_geo_ok": 30,
+    "max_abs_diff_monthly_rebuilt_from_weekly": 0.0,
+    "max_abs_diff_combined_vs_monthly": 0.0,
+    "terms_differing_from_brands_csv_excl_baccarat": [],
+    "baccarat": [
+      "topic",
+      "/g/1ymztwqsw"
+    ],
+    "sha256": "7fd119ee15f6e003f473dd921422eb7e7b4b9cbf1625d01da01db3a3e43606b3",
+    "sha256_matches_hk_collection_readme": true
+  },
+  "pretrained_report_input_hashes": {
+    "trends_monthly.csv": {
+      "recorded": "5a12dfb011d39a4acde546d8ef817b565bb4e65bc6da76adc294d593356d6324",
+      "matches_committed_lf": false,
+      "matches_crlf_working_copy": true
+    },
+    "targets_and_split.csv": {
+      "recorded": "f123e2f644f21f9752033d0ca847187af4a9b3e09072846e362bbe47238747e5",
+      "matches_committed_lf": false,
+      "matches_crlf_working_copy": true
+    },
+    "trends_monthly_flags.csv": {
+      "recorded": "52874ccd70e564c2ebac28f1c1073810f9a1986a5d50f4e9fc7bc89c73e6ddcf",
+      "matches_committed_lf": false,
+      "matches_crlf_working_copy": true
+    }
+  },
+  "environment": {
+    "python": "3.10.11",
+    "pandas": "2.2.3",
+    "numpy": "2.1.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.6.1"
+  },
+  "input_sha256": {
+    "Google Trends.zip": "c2dba5b6cdcdab8d33f6abd79ebf14ce018858e8c756288a6ea83ff72a403a6b",
+    "brands.csv": "89cb00e794ef8e00f99b304fff728b5c7a21aceb13914c9126c303171b5855fe",
+    "outputs/trends/trends_monthly.csv": "6f5ec79e9f29df880508e3339d2b3c5af96e81f3243090cacc349f1d365bd080",
+    "outputs/trends/targets_and_split.csv": "3afd26285f7abe52c6547582724b733678adfe495341f6357b1a282a8bf83854",
+    "outputs/trends/baseline_predictions.csv": "15a01ad4cb6bef132b823edc83d01e4a7714747d0291294273c81270274d4d35",
+    "outputs/trends/baseline_metrics.csv": "94640bbaf1d5ad16b3027cbdbb0ddd1feec1fb12306a87d244713ce1f62c8fe9",
+    "outputs/trends/pretrained_ts_predictions.csv": "fdf740c8a65e6dfee4c988cd57fff695a5065cda54bbca0b393217104a3f23e0",
+    "outputs/trends/baseline_predictions_extension.csv": "514fdef8900d6dd0170fea626d2a45d9aad0968e2d67bb3afd17bebd86d1656e",
+    "outputs/models/test_predictions.csv": "b4c1b81f4cc3924c8b270270a41c659a7ccc899651be2c90c3e50c912cc8ad3b"
+  },
+  "failed_assertions": []
+}
