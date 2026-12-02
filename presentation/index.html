@@ -127,7 +127,7 @@ table.t td { padding: 14px 16px; border-bottom: 1px solid var(--rule); }
 <p class="small" style="color:var(--night-body)">December 2026 · [Member names]</p>
 </section>
 </div></div>
-<div class="notes"><b>01 · cover</b> — Hello, we are Group 14. Our project asks whether public social and search signals can tell Lane Crawford which Home and Lifestyle brands are about to rise or fall. Our short answer is in the title: the brands that are hottest right now tend to cool next, so buzz has to be read together with a forecast of direction.</div>
+<div class="notes"><b>01 · cover</b> — Hello, we are Group 14. Our project asks whether public social and search signals can tell Lane Crawford which Home and Lifestyle brands are about to rise or fall. Our short answer is in the title: current buzz on its own points the wrong way, so it has to be read together with a forecast of direction.</div>
 <div class="frame"><div class="stage"><section id="problem">
 <p class="eye">01 · The problem</p>
 <h2>Buyers decide which brands to back using signals that arrive late</h2>
@@ -259,20 +259,20 @@ table.t td { padding: 14px 16px; border-bottom: 1px solid var(--rule); }
 <div class="notes"><b>08 · results</b> — This is the main result. Every model was scored on the same 90 test rows. The best forecasts use Trends history alone: Ridge with the full history, and Chronos with no training at all. Adding CLIP embeddings to the Trends model changed nothing, with an interval that includes zero. Adding YOLO object counts made it significantly worse, and images alone were worse than predicting the average. Official brand images reflect each brand’s marketing calendar, not consumer demand, and with 420 training rows the hundreds of image dimensions mostly add noise.</div>
 <div class="frame"><div class="stage"><section id="reversion">
 <p class="eye">04 · Results</p>
-<h2 class="rise" style="color:var(--ink)">Brands that are hot now tend to cool next</h2>
-<p class="small rise" style="--i:1; margin-top:20px; max-width:1500px">Rank correlation with the growth that actually followed, on the 90 test rows, with 95% brand-bootstrap intervals.</p>
-<div class="col" style="margin-top:64px; gap:56px">
+<h2 class="rise" style="color:var(--ink)">Today’s momentum points the wrong way</h2>
+<p class="small rise" style="--i:1; margin-top:20px; max-width:1500px">Rank correlation with the growth that actually followed, on the 90 test rows, with 95% brand-bootstrap intervals. Extending recent growth scored −0.45, worst of all models.</p>
+<div class="col" style="margin-top:44px; gap:44px">
 <div class="vrow rise" style="--i:2"><p class="vl">Trends forecast</p><div class="vt"><div style="position:absolute; left:465px; top:-8px; width:2px; height:56px; background:#C9C3B8"></div><div style="position:absolute; left:553px; top:18px; width:224px; height:4px; background:var(--reb)"></div><div style="position:absolute; left:671px; top:8px; width:24px; height:24px; border-radius:12px; background:var(--reb)"></div></div><p class="vv">+0.47</p></div>
 <div class="vrow rise" style="--i:3"><p class="vl">Search vs same months last year</p><div class="vt"><div style="position:absolute; left:465px; top:-8px; width:2px; height:56px; background:#C9C3B8"></div><div style="position:absolute; left:219px; top:18px; width:293px; height:4px; background:var(--cool)"></div><div style="position:absolute; left:346px; top:8px; width:24px; height:24px; border-radius:12px; background:var(--cool)"></div></div><p class="vv">−0.23</p></div>
-<div class="vrow rise" style="--i:4"><p class="vl">Momentum index (PCA)</p><div class="vt"><div style="position:absolute; left:465px; top:-8px; width:2px; height:56px; background:#C9C3B8"></div><div style="position:absolute; left:172px; top:18px; width:251px; height:4px; background:var(--peak)"></div><div style="position:absolute; left:276px; top:8px; width:24px; height:24px; border-radius:12px; background:var(--peak)"></div></div><p class="vv">−0.38</p></div>
+<div class="vrow rise" style="--i:4"><p class="vl">Momentum index (exploratory)</p><div class="vt"><div style="position:absolute; left:465px; top:-8px; width:2px; height:56px; background:#C9C3B8"></div><div style="position:absolute; left:172px; top:18px; width:251px; height:4px; background:var(--peak)"></div><div style="position:absolute; left:276px; top:8px; width:24px; height:24px; border-radius:12px; background:var(--peak)"></div></div><p class="vv">−0.38</p></div>
 <div class="vrow"><p class="vl"></p><div class="vt" style="height:32px"><p style="position:absolute; left:0px; top:0px; width:80px; font-size:24px; color:var(--body)">−1</p><p style="position:absolute; left:445px; top:0px; width:60px; font-size:24px; color:var(--body)">0</p><p style="position:absolute; left:880px; top:0px; width:60px; font-size:24px; color:var(--body)">+1</p></div><p class="vv"></p></div>
 </div>
 <div class="spacer"></div>
-<p style="font-size:40px; line-height:1.3; color:var(--ink); max-width:1600px">So a momentum score on its own would steer buyers into brands at their peak. Read current heat <b>together with</b> the forecast.</p>
+<p style="font-size:40px; line-height:1.3; color:var(--ink); max-width:1600px">Ranking brands by current momentum alone would steer buyers into brands at their peak. Read current buzz <b>together with</b> the forecast.</p>
 <p class="pg"></p>
 </section>
 </div></div>
-<div class="notes"><b>09 · reversion</b> — This is the finding we think matters most for buyers. The Trends forecast lines up with what happened next, at a rank correlation of plus 0.47. But current heat points the other way: the momentum index we built, following the partner’s PCA framework, correlates minus 0.38 with the next three months. Search interest mean-reverts. So a single momentum score would steer buyers toward brands at their peak. That is why our watchlist reads two things together.</div>
+<div class="notes"><b>09 · reversion</b> — This is the finding we think matters most for buyers. The Trends forecast lines up with what happened next, at a rank correlation of plus 0.47. Signals built from current activity point the other way. Simply extending each brand’s recent growth was the worst model we tested, at minus 0.45. The exploratory momentum index we built from current signals, following the partner’s PCA framework, scores minus 0.38. Search versus last year on its own leans the same way, but weakly, and its interval includes zero. So ranking brands by current momentum alone would steer buyers toward brands at their peak. That is why our watchlist reads two things together.</div>
 <div class="frame"><div class="stage"><section id="watchlist">
 <p class="eye">05 · Watchlist · Nov 2026 – Jan 2027</p>
 <h2>Read heat and direction together</h2>
@@ -346,13 +346,13 @@ table.t td { padding: 14px 16px; border-bottom: 1px solid var(--rule); }
 <p class="quote rise" style="color:var(--night-ink)">Read buzz with direction.</p>
 <div class="col rise" style="--i:1; margin-top:48px; gap:20px; max-width:1300px">
 <p style="color:var(--night-body)">Public search history forecasts the next three months; official Instagram content does not add to it.</p>
-<p style="color:var(--night-body)">Current heat predicts a cool-down, so buyers should avoid deep reorders at the peak.</p>
+<p style="color:var(--night-body)">Current momentum alone ranked brands the wrong way, so buyers should avoid deep reorders at the peak.</p>
 <p style="color:var(--night-body)">The watchlist and dashboard turn this into a monthly routine for about US$2 of data.</p>
 </div>
 <div class="spacer"></div>
 <p class="small" style="color:var(--night-body)">Code, data and dashboard: github.com/iwanttosleeeep/lane-crawford-brand-momentum · Thank you</p>
 </section>
 </div></div>
-<div class="notes"><b>14 · close</b> — To conclude: public search history does forecast where a brand is heading over the next three months, but official Instagram content did not add to that forecast. Current heat predicts a cool-down, so buyers should read buzz together with direction and avoid deep reorders at the peak. Our watchlist and dashboard make that a monthly routine that costs a couple of dollars in data. Thank you, and we are happy to take questions.</div>
+<div class="notes"><b>14 · close</b> — To conclude: public search history does forecast where a brand is heading over the next three months, but official Instagram content did not add to that forecast. Current momentum on its own ranked brands the wrong way, so buyers should read buzz together with direction and avoid deep reorders at the peak. Our watchlist and dashboard make that a monthly routine that costs a couple of dollars in data. Thank you, and we are happy to take questions.</div>
 <script>function fit(){document.querySelectorAll('.frame').forEach(f=>{f.querySelector('.stage').style.transform='scale('+f.clientWidth/1920+')'})}addEventListener('resize',fit);fit();</script>
 </body></html>

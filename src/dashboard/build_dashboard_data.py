@@ -64,6 +64,10 @@ w = pd.read_csv("outputs/index/watchlist_2026-10.csv")
 # The index's own flag also counts the seasonal-naive benchmark, which was far less accurate.
 sea = pd.read_csv("outputs/models/seasonal/watchlist_comparison_2026-10.csv")
 sea_flag = dict(zip(sea.slug, sea.trends_seasonal_sign_differs_from_e.astype(str).str.lower() == "true"))
+# Topic/query check (outputs/trends/level_shift_check): brands whose sudden Trends topic shift is not
+# confirmed by plain-name searches. Their readings should not drive action (C->A review, P2).
+lsc = pd.read_csv("outputs/trends/level_shift_check/verdicts.csv")
+unconfirmed = set(lsc.loc[lsc.verdict.str.contains("not confirmed"), "slug"])
 rows = []
 for r in w.itertuples():
     hot = r.search_yoy > 0
@@ -75,10 +79,12 @@ for r in w.itertuples():
                  "quadrant": quadrant, "index_pca": num(r.index_pca),
                  "protocol_label": r.label if isinstance(r.label, str) else None,
                  "uncertain": bool(r.uncertain), "seasonal_caution": bool(sea_flag[r.slug]), "index_seasonal_flag": bool(r.seasonal_caution),
+                 "topic_shift_unconfirmed": r.slug in unconfirmed,
                  "interval_width": num(r.interval_width), "posting_change": num(r.posting_change),
                  "announcement_share": num(r.announcement_share)})
 rows.sort(key=lambda d: -d["model_forecast"])
-write("watchlist", rows, ["outputs/index/watchlist_2026-10.csv", "outputs/models/seasonal/watchlist_comparison_2026-10.csv", "brands.csv"])
+write("watchlist", rows, ["outputs/index/watchlist_2026-10.csv", "outputs/models/seasonal/watchlist_comparison_2026-10.csv",
+                          "outputs/trends/level_shift_check/verdicts.csv", "brands.csv"])
 
 # 2. Monthly Google Trends, 30 brands plus the four new brands (complete months only).
 t = pd.read_csv("outputs/trends/trends_monthly.csv")
