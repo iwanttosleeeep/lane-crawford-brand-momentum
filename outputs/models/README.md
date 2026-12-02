@@ -57,7 +57,7 @@ exactly: all 90 test predictions agree to about 5e-11.
 
 | Model | Test MAE | Spearman May | Jun | Jul | Pred. SD |
 | --- | --- | --- | --- | --- | --- |
-| B: Chronos-T5-small *(separate benchmark)* | 0.1920 | 0.176 | 0.419 | 0.616 | — |
+| B: Chronos-T5-small *(separate benchmark)* | 0.1920 | 0.175 | 0.419 | 0.616 | — |
 | **Trends only** | **0.2039** | 0.218 | 0.527 | 0.574 | 0.166 |
 | Trends + CLIP | 0.2048 | 0.143 | 0.551 | 0.526 | 0.160 |
 | Trends + 8 semantic scores + visual change | 0.2220 | 0.272 | 0.491 | 0.451 | 0.195 |
