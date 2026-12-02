@@ -29,7 +29,7 @@ predicted_growth = log1p(mean(GT[t-2..t])) - log1p(mean(GT[t-5..t-3]))
 ## Run command
 
 ```bash
-cd D:\lane-crawford-brand-momentum
+# run from the repository root
 python src/trends/growth_continuation_baseline.py
 ```
 

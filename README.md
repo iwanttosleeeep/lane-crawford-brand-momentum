@@ -302,7 +302,7 @@ The lecturer requires verification of coding-agent output. **Do not use the orig
 | --- | --- | --- | --- |
 | B | C — frozen sample, CLIP/YOLO, coverage and spot checks | `reviews/B_reviews_C.md` | 1 Dec, pending |
 | C | D — OCR, monthly integration and activity | [`reviews/C_reviews_D.md`](reviews/C_reviews_D.md) | Completed (PR #9) |
-| C | B — Trends provenance, target/split, baselines, Chronos, HK and descriptive shifts | `reviews/C_reviews_B.md` | 3 Dec, pending |
+| D | B — Trends provenance, target/split, baselines, Chronos, HK and descriptive shifts | [`reviews/D_reviews_B.md`](reviews/D_reviews_B.md) | Completed by D (PASS, 2 Dec 2026) |
 | C | E — preprocessing/CV, test metrics, bootstrap, forecasts and candidate multimodal evaluation | `reviews/C_reviews_E.md` | 3 Dec, pending |
 | C | A — data/candidate handoffs, caption audit, seasonal and Chronos interval supplements, index, dashboard, topic/query check and business interpretation (PR #16) | `reviews/C_reviews_A.md` | 5 Dec, pending |
 

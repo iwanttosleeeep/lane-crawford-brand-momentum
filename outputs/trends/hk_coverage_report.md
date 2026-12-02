@@ -1,3 +1,5 @@
+Superseded on 28 Nov 2026: the frozen series are now documented as Worldwide and the HK collection is complete; see src/trends/README.md and hk_collection/README.md. Historical content below is unchanged.
+
 # B extension — Priority 2: Hong Kong Google Trends coverage audit
 
 **No HK series was retrieved.** This report documents the exact blocker, the verified provenance of the existing exports, and an audit of the existing source series. The existing series is **not** established to be Worldwide and is **not** an HK series; it is used only to show what six-month coverage would be required if HK retrieval became available.
@@ -74,7 +76,7 @@ No existing target, split, baseline output or brand definition was changed.
 ## Run command
 
 ```bash
-cd D:\lane-crawford-brand-momentum
+# run from the repository root
 python -m pip install pytrends
 python src/trends/audit_hk_trends.py
 ```

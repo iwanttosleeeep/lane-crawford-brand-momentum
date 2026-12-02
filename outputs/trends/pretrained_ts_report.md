@@ -60,12 +60,14 @@ Existing reference figures (from frozen `baseline_metrics.csv`, not expected out
 ## Run command
 
 ```bash
-cd D:\lane-crawford-brand-momentum
+# run from the repository root
 python -m pip install chronos-forecasting
 python src/trends/pretrained_ts_baseline.py
 ```
 
 ## Input provenance (SHA-256 of frozen files read by this script)
+
+These SHA-256 values were computed on a Windows CRLF working copy with `core.autocrlf=true`. They record the checked-out bytes; a Linux/macOS checkout with committed LF content will produce different hashes. No input file was changed.
 
 - `trends_monthly.csv`: `5a12dfb011d39a4acde546d8ef817b565bb4e65bc6da76adc294d593356d6324`
 - `targets_and_split.csv`: `f123e2f644f21f9752033d0ca847187af4a9b3e09072846e362bbe47238747e5`
