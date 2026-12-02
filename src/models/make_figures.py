@@ -76,10 +76,15 @@ plt.close(fig)
 # ------------------------------------------- figure 2: predictions vs actual --
 pairs = [("trends_only", "Trends only", BLUE), ("trends_clip", "Trends + CLIP", ORANGE)]
 fig, axes = plt.subplots(1, 2, figsize=(10, 4.4), sharex=True, sharey=True)
+# Full observed range across both panels; do not clip the extreme outcomes.
+panel = pred[pred.model.isin([m for m, _, _ in pairs])]
+lo = min(panel.y_true.min(), panel.y_pred.min())
+hi = max(panel.y_true.max(), panel.y_pred.max())
+pad = 0.05 * (hi - lo)
+lim = (lo - pad, hi + pad)
 for ax, (m, label, c) in zip(axes, pairs):
     d = pred[pred.model == m]
     ax.scatter(d.y_true, d.y_pred, s=16, color=c, alpha=0.75, edgecolor="none")
-    lim = (-0.9, 0.9)
     ax.plot(lim, lim, color=MUTED, lw=0.9, ls="--")
     ax.set_xlim(*lim)
     ax.set_ylim(*lim)
