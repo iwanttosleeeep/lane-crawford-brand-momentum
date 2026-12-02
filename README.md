@@ -156,7 +156,7 @@ C also completed the independent D review in [PR #9](https://github.com/iwanttos
 
 Handoffs: [OCR notes](outputs/images/ocr_notes.md), [feature dictionary](outputs/images/feature_dictionary.md), [integration checks](outputs/images/integration_checks.md), [post-activity README](outputs/instagram/README.md). C's formal review is complete.
 
-**Completed review:** D→B (PR #20), including independent Ridge refits and a fresh Chronos point-forecast inference rerun. **Remaining:** the disclosed CRLF hash convention in D's own records and support report/presentation. B's documentation corrections have been verified in PR #22. No duplicate review is required.
+**Completed review:** D→B (PR #20), including independent Ridge refits and a fresh Chronos point-forecast inference rerun. **Documentation follow-up:** the disclosed CRLF hash convention in D's original records has been independently checked and documented in [the hash convention note](outputs/images/hash_conventions.md). **Remaining:** support report/presentation. B's documentation corrections have been verified in PR #22. No duplicate review is required.
 
 ### E — Multimodal prediction, evaluation and forecasts
 
@@ -301,7 +301,7 @@ The lecturer requires verification of coding-agent output. **Do not use the orig
 | Reviewer | Workstream | Evidence file | Status |
 | --- | --- | --- | --- |
 | B | C — frozen sample, CLIP/YOLO and coverage | [B_reviews_C.md](reviews/B_reviews_C.md) | Completed 27 Nov; committed-file checks pass, raw-image/inference limitations |
-| C | D — OCR, monthly integration and activity | [C_reviews_D.md](reviews/C_reviews_D.md) | Completed (PR #9) |
+| C | D — OCR, monthly integration and activity | [C_reviews_D.md](reviews/C_reviews_D.md) | Completed (PR #9); hash convention follow-up resolved ([note](outputs/images/hash_conventions.md)) |
 | D | B — Trends, target/split, baselines, Chronos, HK and descriptive shifts | [D_reviews_B.md](reviews/D_reviews_B.md) | Completed (PR #20); B's B-01–B-05 documentation actions resolved (PR #22); presentation wording follow-up remains |
 | C | E — preprocessing/CV, test metrics, bootstrap, forecasts and candidate evaluation | [C_reviews_E.md](reviews/C_reviews_E.md) | Completed (PR #18); E-01–03 resolved in PR #23 |
 | C | A — candidate handoffs, caption audit, index, supplements, dashboard and interpretation | [C_reviews_A.md](reviews/C_reviews_A.md) | Completed (PR #19); P2/P3 owner response merged (PR #21), final verification pending |

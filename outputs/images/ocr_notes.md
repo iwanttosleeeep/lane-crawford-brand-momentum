@@ -5,6 +5,8 @@ Workstream D, 28 Nov 2026. Pretrained **EasyOCR English**, inference only (no fi
 [`ocr_run.json`](ocr_run.json); verification: [`ocr_checks.json`](ocr_checks.json), [`ocr_qc.csv`](ocr_qc.csv);
 schema: [`feature_dictionary.md`](feature_dictionary.md) §1; monthly join: [`integration_checks.md`](integration_checks.md).
 
+**Reproducibility clarification (after D→B review):** see [hash conventions](hash_conventions.md) for the verified Windows CRLF working-copy hashes in the original OCR and integration records, corresponding committed LF hashes, and the unchanged LF-pinned sample manifest. The generated records and run fingerprint are preserved.
+
 ## 1. Model, weights and software
 
 | Item | Value |
