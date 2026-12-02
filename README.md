@@ -22,7 +22,7 @@ The core analyses and supplementary experiments are merged through PR #13; the p
 
 | Deliverable | Status | Evidence |
 | --- | --- | --- |
-| B: Trends baselines, Chronos, HK and momentum shifts | Complete; independently reviewed, documentation corrections pending | [Trends results](outputs/trends/README.md), [D's review](reviews/D_reviews_B.md) |
+| B: Trends baselines, Chronos, HK and momentum shifts | Complete; independently reviewed, B's documentation corrections resolved (PR #22) | [Trends results](outputs/trends/README.md), [D's review](reviews/D_reviews_B.md) |
 | C: frozen sample, CLIP and YOLO | Complete; independent committed-file review passed | [Image feature notes](outputs/images/clip_yolo_notes.md), [B's review](reviews/B_reviews_C.md) |
 | D: OCR, monthly integration and post activity | Complete; independently reviewed | [Integration checks](outputs/images/integration_checks.md), [C's review](reviews/C_reviews_D.md) |
 | E: model comparison, evaluation, forecasts and candidate backtest | Complete; numerical review passed, figure/wording corrections pending | [Model results](outputs/models/README.md), [C's review](reviews/C_reviews_E.md) |
@@ -140,7 +140,7 @@ PCA and equal-weight scaling use only 89 complete training rows from three desig
 
 Handoffs: [Trends README](outputs/trends/README.md), `trends_monthly.csv`, `targets_and_split.csv`, `baseline_predictions.csv`, `baseline_metrics.csv` and the separate supplementary files under `outputs/trends/`. The HK supplement does not replace the primary Worldwide series. The matched-history baseline must remain identical to E's Trends-only reference.
 
-**Remaining:** address D→B's documentation findings (B-01–B-04, B-05 optional) and support the report/presentation. B→C was already completed on 27 Nov; see [the review](reviews/B_reviews_C.md). No new model or collection required.
+**Review response:** B-01–B-05 documentation findings addressed in PR #22; [resolution record](reviews/B_response_to_D.md). **Remaining:** support the report/presentation. The presentation owner retains the separate Chronos comparison wording follow-up (B-02). B→C was already completed on 27 Nov; see [the review](reviews/B_reviews_C.md). No new model or collection required.
 
 ### C — CLIP/YOLO and independent review coordination
 
@@ -156,7 +156,7 @@ C also completed the independent D review in [PR #9](https://github.com/iwanttos
 
 Handoffs: [OCR notes](outputs/images/ocr_notes.md), [feature dictionary](outputs/images/feature_dictionary.md), [integration checks](outputs/images/integration_checks.md), [post-activity README](outputs/instagram/README.md). C's formal review is complete.
 
-**Completed review:** D→B (PR #20), including independent Ridge refits and a fresh Chronos point-forecast inference rerun. **Remaining:** follow up on B's documentation corrections, the disclosed CRLF hash convention in D's own records, and support report/presentation. No duplicate review is required.
+**Completed review:** D→B (PR #20), including independent Ridge refits and a fresh Chronos point-forecast inference rerun. **Remaining:** the disclosed CRLF hash convention in D's own records and support report/presentation. B's documentation corrections have been verified in PR #22. No duplicate review is required.
 
 ### E — Multimodal prediction, evaluation and forecasts
 
@@ -302,7 +302,7 @@ The lecturer requires verification of coding-agent output. **Do not use the orig
 | --- | --- | --- | --- |
 | B | C — frozen sample, CLIP/YOLO and coverage | [B_reviews_C.md](reviews/B_reviews_C.md) | Completed 27 Nov; committed-file checks pass, raw-image/inference limitations |
 | C | D — OCR, monthly integration and activity | [C_reviews_D.md](reviews/C_reviews_D.md) | Completed (PR #9) |
-| D | B — Trends, target/split, baselines, Chronos, HK and descriptive shifts | [D_reviews_B.md](reviews/D_reviews_B.md) | Completed (PR #20); documentation actions open |
+| D | B — Trends, target/split, baselines, Chronos, HK and descriptive shifts | [D_reviews_B.md](reviews/D_reviews_B.md) | Completed (PR #20); B's B-01–B-05 documentation actions resolved (PR #22); presentation wording follow-up remains |
 | C | E — preprocessing/CV, test metrics, bootstrap, forecasts and candidate evaluation | [C_reviews_E.md](reviews/C_reviews_E.md) | Completed (PR #18); E-01–03 open |
 | C | A — candidate handoffs, caption audit, index, supplements, dashboard and interpretation | [C_reviews_A.md](reviews/C_reviews_A.md) | Completed (PR #19); P2/P3 disclosure and wording actions open |
 

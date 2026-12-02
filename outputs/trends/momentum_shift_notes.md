@@ -1,3 +1,5 @@
+Superseded on 28 Nov 2026: the frozen series are now documented as Worldwide and the HK collection is complete; see src/trends/README.md and hk_collection/README.md. Historical content below is unchanged.
+
 # B extension — Priority 3: descriptive momentum change-point notes
 
 **Optional supplementary analysis.** This is retrospective detection on the already-cleaned Google Trends series. It is **not an ex-ante forecast**, does not change the frozen 90-row holdout, and is not evidence of the cause of any observed spike.
@@ -80,7 +82,7 @@ Detections: 2023-10: down, value 2.4000, accumulator 7.14; 2024-11: up, value 27
 ## Run command
 
 ```bash
-cd D:\lane-crawford-brand-momentum
+# run from the repository root
 python src/trends/momentum_shift_notes.py
 ```
 

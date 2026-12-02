@@ -85,6 +85,21 @@ Persistence predicts y=0 and has no fitted training window; the schema label `ma
 | ridge | matched_history | 0.203914 | 0.218242 | 0.527475 | 0.573749 |
 | ridge | extended_history | 0.189297 | 0.293437 | 0.544383 | 0.616463 |
 | persistence | matched_history | 0.229590 | undefined | undefined | undefined |
+
+### Uncertainty on baseline comparisons (D review B-02)
+
+D added a paired brand-cluster bootstrap: **10,000** resamples of brands, with each brand carrying all **3** test origins, seed **6207**. Differences are against matched Ridge MAE **0.2039** on the same locked 90-row test set. The point estimates above are retained unchanged.
+
+| Comparison | MAE difference vs matched Ridge | 95% interval | Brands better than matched Ridge |
+|---|---:|---:|---:|
+| Extended-history Ridge | -0.0146 | [-0.0285, -0.0013] | 19/30 |
+| Chronos-t5-small (zero-shot) | -0.0119 | [-0.0665, +0.0473] | 18/30 |
+| Persistence | +0.0257 | [-0.0158, +0.0675] | 16/30 |
+
+Only the extended-history Ridge improvement has an interval excluding zero. There is **no clear evidence of a difference** between Chronos-t5-small (zero-shot) and matched Ridge, and **no clear evidence of a difference** between matched Ridge and persistence on MAE. This is an uncertainty summary for one locked split with 30 brands; it is not a new model comparison, and no model was selected using it.
+
+Presentation note for the presentation owner: the results speaker note that best forecasts come from "Ridge with the full history, and Chronos with no training at all" is a point-estimate statement. Only the extended-history improvement over matched Ridge has an interval excluding zero, so the Chronos wording should be qualified accordingly. Presentation files are not edited here.
+
 ## Limitations
 
 - Each Google Trends series is rescaled to 0–100 over its own five-year window; raw values and derived cross-brand ranks are not absolute search volumes.

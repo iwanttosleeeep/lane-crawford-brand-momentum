@@ -35,7 +35,7 @@ Only the candidate alpha grid changed. The purged, origin-month-grouped expandin
 ## Run command
 
 ```bash
-cd D:\lane-crawford-brand-momentum
+# run from the repository root
 python src/trends/ridge_expanded_alpha.py
 ```
 
