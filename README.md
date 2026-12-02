@@ -16,24 +16,24 @@ y(b,t) = log(1 + mean Google Trends during t+1 to t+3) − log(1 + mean Google T
 
 This is next-three-month versus past-three-month search-interest growth, not sales or absolute search volume. The frozen chronological split is **420 train / 60 purge / 90 test** brand-months (Section 4). Candidate brands never enter training or tuning.
 
-### Status — 30 November 2026
+### Status — 2 December 2026
 
-The core analyses and supplementary experiments are merged through PR #13; the presentation package (PR #15) and buyer-facing business interpretation (PR #16) are also merged into main. **Freeze the analysis**: do not collect more data, add models, alter the frozen protocol or tune against the test set merely to improve results. Remaining work is independent verification and review resolutions, final presentation preparation, video recording/submission and the IEEE report.
+The core analyses and supplementary experiments are merged through PR #13; the presentation package (PR #15) and buyer-facing business interpretation (PR #16) are also merged into main. **Freeze the analysis**: do not collect more data, add models, alter the frozen protocol or tune against the test set merely to improve results. All five independent workstream reviews have been delivered and are now collected under `reviews/`. Remaining work is owner resolution of review findings, final presentation preparation, video recording/submission and the IEEE report.
 
 | Deliverable | Status | Evidence |
 | --- | --- | --- |
-| B: Trends baselines, Chronos, HK and momentum shifts | Complete | [Trends results](outputs/trends/README.md) |
-| C: frozen sample, CLIP and YOLO | Complete | [Image feature notes](outputs/images/clip_yolo_notes.md) |
+| B: Trends baselines, Chronos, HK and momentum shifts | Complete; independently reviewed, documentation corrections pending | [Trends results](outputs/trends/README.md), [D's review](reviews/D_reviews_B.md) |
+| C: frozen sample, CLIP and YOLO | Complete; independent committed-file review passed | [Image feature notes](outputs/images/clip_yolo_notes.md), [B's review](reviews/B_reviews_C.md) |
 | D: OCR, monthly integration and post activity | Complete; independently reviewed | [Integration checks](outputs/images/integration_checks.md), [C's review](reviews/C_reviews_D.md) |
-| E: model comparison, evaluation, forecasts and candidate backtest | Complete | [Model results](outputs/models/README.md) |
+| E: model comparison, evaluation, forecasts and candidate backtest | Complete; numerical review passed, figure/wording corrections pending | [Model results](outputs/models/README.md), [C's review](reviews/C_reviews_E.md) |
 | A: four candidate brands and image handoff | Complete | [Candidate features](outputs/new_brands/images/README.md), [candidate results](outputs/models/new_brand_multimodal_metrics.csv) |
 | Seasonal sensitivity and Chronos intervals | Complete, supplementary | [Seasonal results](outputs/models/seasonal/README.md), [Chronos calibration](outputs/trends/chronos_quantiles/README.md) |
 | Caption analysis | Complete, exploratory | [Caption audit](data/instagram/caption_audit_metrics.md), [announcement signal](data/instagram/caption_news/README.md) |
 | Brand Momentum Index | Complete, exploratory | [Frozen protocol](outputs/index/PROTOCOL.md), [results](outputs/index/README.md) |
-| Static dashboard | Complete; final review pending | [Dashboard](docs/dashboard/index.html), [rebuild/deploy instructions](docs/dashboard/README.md) |
+| Static dashboard | Delivered; independently reviewed, disclosure/wording corrections pending | [Dashboard](docs/dashboard/index.html), [rebuild/deploy instructions](docs/dashboard/README.md) |
 | Topic/query level-shift check | Complete, supplementary | [Level-shift results](outputs/trends/level_shift_check/README.md) |
-| Remaining independent reviews | Pending | Section 7 |
-| Business interpretation and buyer recommendations | Complete; independent review pending | [Business interpretation](outputs/interpretation/business_interpretation.md) |
+| Independent workstream reviews | All five delivered; owner resolutions pending | [Review index](reviews/README.md), Section 7 |
+| Business interpretation and buyer recommendations | Delivered; independently reviewed, wording corrections pending | [Business interpretation](outputs/interpretation/business_interpretation.md) |
 | Presentation slides and speaker notes | 14-slide package delivered; final checks pending | [Presentation README](presentation/README.md), [PDF](presentation/Brand_Momentum_Presentation.pdf), [slides with notes](presentation/index.html) |
 | Presentation video | Pending | Section 5 |
 | Final IEEE report | Pending | Sections 5 and 8 |
@@ -132,7 +132,7 @@ Workstream ownership stays A–E. Completed means the outputs are committed and 
 
 PCA and equal-weight scaling use only 89 complete training rows from three designated validation-origin forecast months. The full 660-row grid preserves unavailable origins. Test comparison uses all 90 common rows; the index underperforms E's forecast. The four candidates use frozen portfolio transforms without portfolio ranks or colours. Green/amber/red are relative index ranks, not buying signals or absolute growth predictions.
 
-**Remaining by 5 Dec:** coordinate C→A review of the delivered business interpretation, dashboard and supplementary analyses; resolve any material findings. Keep forecast direction separate from descriptive index scores, and retain source-quality cautions for Aesop, Artemide and Jo Malone London. The analytical work and buyer recommendations are delivered; no further modelling is required. Coordinate the final slide checks, member names on the cover, rehearsal, video recording/submission, and report preparation with the group. Verify GitHub Pages deployment if using the live dashboard demo. See [presentation preparation instructions](presentation/README.md).
+**Remaining by 5 Dec:** address C→A's completed review: carry the three topic/query reliability exceptions into dashboard advice and brand details; distinguish the PCA index correlation from search YoY and qualify post-hoc/mean-reversion claims in the dashboard, business interpretation and relevant presentation materials. Keep forecast direction separate from descriptive index scores, and retain source-quality cautions for Aesop, Artemide and Jo Malone London. The analytical work and buyer recommendations are delivered; no further modelling is required. Coordinate the final slide checks, member names on the cover, rehearsal, video recording/submission, and report preparation with the group. Verify GitHub Pages deployment if using the live dashboard demo. See [presentation preparation instructions](presentation/README.md).
 
 ### B — Google Trends, targets and baseline forecasting
 
@@ -140,7 +140,7 @@ PCA and equal-weight scaling use only 89 complete training rows from three desig
 
 Handoffs: [Trends README](outputs/trends/README.md), `trends_monthly.csv`, `targets_and_split.csv`, `baseline_predictions.csv`, `baseline_metrics.csv` and the separate supplementary files under `outputs/trends/`. The HK supplement does not replace the primary Worldwide series. The matched-history baseline must remain identical to E's Trends-only reference.
 
-**Remaining:** independent review of C's own work (Section 7), respond to C's review of B, and support the report/presentation. No new model or collection required.
+**Remaining:** address D→B's documentation findings (B-01–B-04, B-05 optional) and support the report/presentation. B→C was already completed on 27 Nov; see [the review](reviews/B_reviews_C.md). No new model or collection required.
 
 ### C — CLIP/YOLO and independent review coordination
 
@@ -148,7 +148,7 @@ Handoffs: [Trends README](outputs/trends/README.md), `trends_monthly.csv`, `targ
 
 C also completed the independent D review in [PR #9](https://github.com/iwanttosleeeep/lane-crawford-brand-momentum/pull/9): full aggregation verification, source-image hash checks, eight-image independent OCR rerun and post-activity reconstruction.
 
-**Remaining:** coordinate independent reviews of A, B and E as specified in Section 7. C does not review C's own work; B retains that independent assignment. Use separate fresh review sessions, record actual evidence and limitations, and do not rerun the entire project unnecessarily.
+**Completed reviews:** C→D, C→E and C→A; B independently reviewed C on 27 Nov. D completed the review of B, so C need not repeat it. **Remaining:** verify any owner resolutions as appropriate and support the report/presentation. Preserve the evidence and scope limitations of the completed reviews.
 
 ### D — OCR, monthly integration and post activity
 
@@ -156,7 +156,7 @@ C also completed the independent D review in [PR #9](https://github.com/iwanttos
 
 Handoffs: [OCR notes](outputs/images/ocr_notes.md), [feature dictionary](outputs/images/feature_dictionary.md), [integration checks](outputs/images/integration_checks.md), [post-activity README](outputs/instagram/README.md). C's formal review is complete.
 
-**Remaining:** respond to any integration issues and support report/presentation. The previous D→E review assignment is transferred to C; no duplicate review is required.
+**Completed review:** D→B (PR #20), including independent Ridge refits and a fresh Chronos point-forecast inference rerun. **Remaining:** follow up on B's documentation corrections, the disclosed CRLF hash convention in D's own records, and support report/presentation. No duplicate review is required.
 
 ### E — Multimodal prediction, evaluation and forecasts
 
@@ -164,7 +164,7 @@ Handoffs: [OCR notes](outputs/images/ocr_notes.md), [feature dictionary](outputs
 
 Handoffs: [Model README](outputs/models/README.md), `model_comparison.csv`, `test_predictions.csv`, `future_forecasts.csv`, `all_predictions.csv`, `new_brand_multimodal_predictions.csv`, `new_brand_multimodal_metrics.csv` and figures under `outputs/models/`. Historical predictions include retrospective rolling fits with a globally fixed alpha; do not label all historical rows as leakage-free OOF.
 
-**Remaining:** respond to C's independent review of E and support the report/presentation. The previous E→B review assignment is transferred to C. Do not change the chosen production model based on the exploratory supplements or candidate test outcomes.
+**Remaining:** address E-01 (full-range prediction scatter plot) and E-02/E-03 (uncertainty and regularisation/rank wording), correct the Chronos May Spearman transcription noted in D→B, and support the report/presentation. Do not change the chosen production model based on the exploratory supplements or candidate test outcomes.
 
 ## 4. Shared interfaces and dependencies
 
@@ -255,9 +255,9 @@ The condition addresses **forecast-time data availability**, not simply autocorr
 | 29 Nov | E model comparison and candidate forecasts merged | Completed |
 | 30 Nov | C→D review, caption analysis, index, dashboard and supplementary checks merged | Completed |
 | 30 Nov | Buyer-facing business interpretation and 14-slide presentation with speaker notes/PDF merged (PRs #15–16) | Delivered; final checks pending |
-| **1 Dec** | B→C independent review | Pending |
-| **3 Dec** | C→B and C→E independent reviews; flag any blockers promptly | Pending |
-| **5 Dec** | C→A independent review of delivered business synthesis and other A outputs; review resolutions | Pending |
+| 27 Nov | B→C independent review | Completed (original report, commit fb186f2) |
+| 2 Dec | C→E, C→A and D→B review reports merged (PRs #18–20) | Completed; owner actions open |
+| **5 Dec** | Resolve owner actions and check corresponding presentation/dashboard updates | Pending |
 | **6 Dec** | Final slide/figure checks, cover names, rehearsal, dashboard-demo check and video ready for group review | Slides and figures delivered; final checks/recording pending |
 | **7 Dec** | Presentation video submission | Pending |
 | **11 Dec** | Selected-group live presentation (10-minute presentation + 5-minute Q&A) | As applicable |
@@ -296,24 +296,22 @@ Each member remains responsible for their own code and claims. Preserve relevant
 
 The lecturer requires verification of coding-agent output. **Do not use the original implementation chat as the review.** Use a fresh session, ideally a different LLM, independently inspect committed code, methods, actual outputs and selected numerical results, and document evidence and limits. Reviewers flag issues; the original owner resolves them. Prior PR checks do not automatically replace a formal independent review.
 
-**Revised internal allocation:** C coordinates and reviews all other workstreams (A, B, D and E). B independently reviews C to avoid self-review. C→D has already passed and does not need to be repeated.
+**Actual allocation and status (2 Dec):** B reviewed C; C reviewed D, E and A; D reviewed B instead of the previously scheduled C→B. All five independent review records are committed. Numerical/structural checks passed within their stated scope; this does not close the open owner actions or establish full inference/visual sign-off.
 
-| Reviewer | Workstream | Evidence file | Deadline / status |
+| Reviewer | Workstream | Evidence file | Status |
 | --- | --- | --- | --- |
-| B | C — frozen sample, CLIP/YOLO, coverage and spot checks | `reviews/B_reviews_C.md` | 1 Dec, pending |
-| C | D — OCR, monthly integration and activity | [`reviews/C_reviews_D.md`](reviews/C_reviews_D.md) | Completed (PR #9) |
-| C | B — Trends provenance, target/split, baselines, Chronos, HK and descriptive shifts | `reviews/C_reviews_B.md` | 3 Dec, pending |
-| C | E — preprocessing/CV, test metrics, bootstrap, forecasts and candidate multimodal evaluation | `reviews/C_reviews_E.md` | 3 Dec, pending |
-| C | A — data/candidate handoffs, caption audit, seasonal and Chronos interval supplements, index, dashboard, topic/query check and business interpretation (PR #16) | `reviews/C_reviews_A.md` | 5 Dec, pending |
+| B | C — frozen sample, CLIP/YOLO and coverage | [B_reviews_C.md](reviews/B_reviews_C.md) | Completed 27 Nov; committed-file checks pass, raw-image/inference limitations |
+| C | D — OCR, monthly integration and activity | [C_reviews_D.md](reviews/C_reviews_D.md) | Completed (PR #9) |
+| D | B — Trends, target/split, baselines, Chronos, HK and descriptive shifts | [D_reviews_B.md](reviews/D_reviews_B.md) | Completed (PR #20); documentation actions open |
+| C | E — preprocessing/CV, test metrics, bootstrap, forecasts and candidate evaluation | [C_reviews_E.md](reviews/C_reviews_E.md) | Completed (PR #18); E-01–03 open |
+| C | A — candidate handoffs, caption audit, index, supplements, dashboard and interpretation | [C_reviews_A.md](reviews/C_reviews_A.md) | Completed (PR #19); P2/P3 disclosure and wording actions open |
 
-For C→A, review the additional analyses and dashboard from their frozen inputs, not the entire original image pipeline a second time. For C→B and C→E, independently recompute selected results and check the point-in-time protocol rather than requiring full pretrained-model inference reruns. Reuse already documented evidence as context, but identify which checks are independently executed and which are inspected only. A finding about C's own original CLIP/YOLO work must be assessed by B, not signed off by C.
-
-Each review records reviewer/tool/session, commit and files checked, commands/recalculations, findings, limitations, outstanding issues and author resolutions. If source images or private data are unavailable, state that boundary. Submit reviews via PR. Do not claim human annotation or full model reruns without evidence.
+See [reviews/README.md](reviews/README.md) for the consolidated evidence index. The B→C report and independent script were originally committed under outputs/ on 27 Nov and are now stored under reviews/ with the historical review date and findings retained. No duplicate C→B review is required. Authors should address the listed findings and document resolutions; verify changes without rerunning frozen analyses unnecessarily. Report unavailable raw inputs, inference limitations and any remaining issues explicitly.
 
 ## 8. Final deliverables
 
 **Completed analytical and presentation package:** dataset/provenance; matched and extended Trends baselines; pretrained Chronos benchmark; shared-test multimodal ablation; MAE/rank and uncertainty evaluation; visual/caption findings; forecast watchlist; candidate-brand evaluation; descriptive index; static dashboard and source code; [business recommendations](outputs/interpretation/business_interpretation.md); and the [14-slide deck, PDF and speaker notes](presentation/README.md).
 
-**Remaining group submission:** formal independent reviews and resolutions, final slide and speaker-note checks, member names, rehearsal, presentation video recording/submission and final IEEE report (maximum 4 A4 pages). The master presentation sources are under `presentation/`; rebuild the combined HTML and PDF together after edits. Verify the dashboard link/demo before recording. Use the existing figures and tables. Prioritise the frozen core evaluation; report the additional experiments as supplementary or post-hoc where appropriate. Do not claim that the PCA index predicts demand, that a sampling interval is calibrated, or that topic/query discrepancies establish real sales changes.
+**Remaining group submission:** owner resolutions to the completed independent reviews, final slide and speaker-note checks, member names, rehearsal, presentation video recording/submission and final IEEE report (maximum 4 A4 pages). The master presentation sources are under `presentation/`; rebuild the combined HTML and PDF together after edits. Verify the dashboard link/demo before recording. Use the existing figures and tables. Prioritise the frozen core evaluation; report the additional experiments as supplementary or post-hoc where appropriate. Do not claim that the PCA index predicts demand, that a sampling interval is calibrated, or that topic/query discrepancies establish real sales changes.
 
 The video is due 7 Dec; the recorded video's exact duration and format are not established in this README. The live presentation on 11 Dec is 10 minutes plus 5 minutes of Q&A for selected groups. The final report is due 18 Dec.
