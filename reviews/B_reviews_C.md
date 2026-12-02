@@ -15,7 +15,7 @@
 - Did **not** modify any committed repository file. Final `git status --short --branch` remained `## workstream-B...origin/workstream-B` plus the pre-existing untracked `Google Trends/`.
 - Did **not** rerun CLIP/YOLO inference. `images.zip`, the original `manifest_trudon.csv`, model weights and local QC contact sheets are not available locally.
 
-A copy of the verifier is saved beside this report as `D:\lane-crawford-review\verify_c_independent.py`.
+A copy of the verifier was originally saved beside this report as `D:\lane-crawford-review\verify_c_independent.py`. The committed copy is now [check_C.py](check_C.py), moved from `outputs/verify_c_independent.py` without changing its contents. Its original Windows paths and reviewed-snapshot assumptions are retained as historical evidence; adapt those paths to reproduce the check in another environment.
 
 ---
 

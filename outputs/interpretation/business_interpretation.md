@@ -6,7 +6,7 @@ Buyer-facing reading of the frozen results. All numbers come from committed outp
 
 ## Summary for buyers
 
-The brands that are hottest in search right now tend to cool over the next three months, so Lane Crawford should read current buzz together with a forecast of direction, not on its own. On the May–July 2026 test, current momentum ranked brands against what followed at a Spearman correlation of −0.38, while a Trends-based forecast ranked them in the right direction at +0.47.
+Current buzz on its own is not a reliable guide to the next three months, so Lane Crawford should read it together with a forecast of direction. On the May–July 2026 test, a Trends-based forecast ranked brands in the right direction (Spearman +0.47). Signals built from current activity did not: simply extending each brand's recent growth ranked brands the wrong way round (−0.45), an exploratory composite index of current signals did the same (−0.38), and search versus last year on its own leaned the same way, but weakly (−0.23, with an interval that includes zero).
 
 For November 2026 to January 2027, the watchlist puts 4 brands in Sustained, 11 in Peak risk, 8 in Rebound candidate and 7 in Cooling. The practical ask: avoid deep reorders on Peak-risk brands at the height of their buzz, and watch Rebound candidates for an early move.
 
@@ -18,13 +18,13 @@ Only the Trends forecast has shown predictive value; everything else is context.
 
 | Claim | Evidence | Use it for |
 | --- | --- | --- |
-| Search interest tends to revert after a surge | Growth continuation scored test MAE 0.404 with negative rank correlations; the momentum index correlated −0.38 (95% interval −0.63 to −0.09) with what followed | Treat high current buzz as a caution, not a buy signal |
+| Extending current momentum points the wrong way | Growth continuation scored test MAE 0.404 (worst of all models) with mean rank correlation −0.45; the exploratory momentum index correlated −0.38 (95% interval −0.63 to −0.09) with what followed; search vs last year alone −0.23 (−0.53 to +0.10, includes zero) | Treat high current buzz as a caution, not a buy signal |
 | A Trends-only forecast points the right way | Ridge on Trends history: MAE 0.204, rank correlation +0.47 (0.19 to 0.67); Chronos, used without training: MAE 0.192 | Direction for the next three months |
 | Instagram images add nothing to the forecast | Adding CLIP changed MAE by +0.001 (interval includes zero); adding YOLO raised it to 0.240 (interval excludes zero) | Content profiles, not forecasting |
 | Seasonality is uncertain for gifting brands | A seasonal model was worse on the summer test (MAE 0.247) and reverses direction for 6 brands in the holiday window | A caution flag on those 6 brands |
 | Forecast intervals are too narrow | 44 of 90 outcomes fell inside nominal 80% Chronos intervals | Rank brands by uncertainty, not as probabilities |
 
-What the analysis does not show: sales, causal effects of content, or results for Hong Kong specifically. Every statement here is an association in public search data.
+What the analysis does not show: sales, causal effects of content, or results for Hong Kong specifically. Every statement here is an association in public search data. The momentum index is a descriptive composite (search vs last year, forecast, posting change and announcement share); its protocol was written after the forecasting test results were known, so its validation is post-hoc and it is not a validated measure of current heat.
 
 ## The watchlist, November 2026 to January 2027
 
