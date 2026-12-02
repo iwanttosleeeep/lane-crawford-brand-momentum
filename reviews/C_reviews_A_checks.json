@@ -1,0 +1,1140 @@
+{
+  "fit_rows_by_origin": {
+    "2025-10": 29,
+    "2025-12": 30,
+    "2026-02": 30
+  },
+  "index_pca_means": {
+    "n": 4,
+    "max_abs_error": 4.490852134608758e-13
+  },
+  "index_pca_scales": {
+    "n": 4,
+    "max_abs_error": 5.940803404769213e-13
+  },
+  "index_pca_loadings": {
+    "n": 4,
+    "max_abs_error": 5.204170427930421e-13
+  },
+  "index_pca_variance": {
+    "n": 1,
+    "max_abs_error": 4.773959005888173e-14
+  },
+  "index_pca_existing": {
+    "n": 660,
+    "max_abs_error": 1.2680967387268538e-11
+  },
+  "index_pca_candidates": {
+    "n": 4,
+    "max_abs_error": 4.460209979129104e-12
+  },
+  "equal_weight": {
+    "n": 660,
+    "max_abs_error": 4.980682533073377e-12
+  },
+  "index_pca_without_announcement_means": {
+    "n": 3,
+    "max_abs_error": 4.490852134608758e-13
+  },
+  "index_pca_without_announcement_scales": {
+    "n": 3,
+    "max_abs_error": 5.940803404769213e-13
+  },
+  "index_pca_without_announcement_loadings": {
+    "n": 3,
+    "max_abs_error": 1.01108010852613e-12
+  },
+  "index_pca_without_announcement_variance": {
+    "n": 1,
+    "max_abs_error": 3.3029134982598407e-13
+  },
+  "index_pca_without_announcement_existing": {
+    "n": 660,
+    "max_abs_error": 1.2718270880895943e-11
+  },
+  "index_pca_without_announcement_candidates": {
+    "n": 4,
+    "max_abs_error": 1.4781509349859334e-12
+  },
+  "forecast_source": {
+    "n": 270,
+    "max_abs_error": 4.98212582300539e-13
+  },
+  "search_yoy_source_reconstruction": {
+    "n": 664,
+    "max_abs_error": 4.971578704271451e-12
+  },
+  "posting_change_source_reconstruction": {
+    "n": 664,
+    "max_abs_error": 4.319433699606634e-12
+  },
+  "announcement_share_source_reconstruction": {
+    "n": 664,
+    "max_abs_error": 4.878042414446782e-13
+  },
+  "ranks_2025-12": {
+    "n": 30,
+    "max_abs_error": 0.0
+  },
+  "ranks_2026-02": {
+    "n": 30,
+    "max_abs_error": 0.0
+  },
+  "ranks_2026-05": {
+    "n": 30,
+    "max_abs_error": 0.0
+  },
+  "ranks_2026-06": {
+    "n": 30,
+    "max_abs_error": 0.0
+  },
+  "ranks_2026-07": {
+    "n": 30,
+    "max_abs_error": 0.0
+  },
+  "ranks_2026-08": {
+    "n": 30,
+    "max_abs_error": 0.0
+  },
+  "ranks_2026-09": {
+    "n": 30,
+    "max_abs_error": 0.0
+  },
+  "ranks_2026-10": {
+    "n": 30,
+    "max_abs_error": 0.0
+  },
+  "test_targets": {
+    "n": 90,
+    "max_abs_error": 0.0
+  },
+  "rho_2026-05_index_pca": {
+    "n": 1,
+    "max_abs_error": 1.1790568521519162e-13
+  },
+  "CI_2026-05_index_pca": {
+    "n": 2,
+    "max_abs_error": 3.82804898890754e-13
+  },
+  "paired_CI_2026-05_index_pca": {
+    "n": 2,
+    "max_abs_error": 2.355005079834882e-12
+  },
+  "rho_2026-05_model_forecast": {
+    "n": 1,
+    "max_abs_error": 3.9709902033280287e-13
+  },
+  "CI_2026-05_model_forecast": {
+    "n": 2,
+    "max_abs_error": 3.3112401709445294e-13
+  },
+  "paired_CI_2026-05_model_forecast": {
+    "n": 2,
+    "max_abs_error": 0.0
+  },
+  "rho_2026-05_search_yoy": {
+    "n": 1,
+    "max_abs_error": 4.549693954913892e-13
+  },
+  "CI_2026-05_search_yoy": {
+    "n": 2,
+    "max_abs_error": 3.1297187064183163e-13
+  },
+  "paired_CI_2026-05_search_yoy": {
+    "n": 2,
+    "max_abs_error": 2.5208723997138804e-12
+  },
+  "rho_2026-05_index_equal_weight": {
+    "n": 1,
+    "max_abs_error": 4.660855035254485e-14
+  },
+  "CI_2026-05_index_equal_weight": {
+    "n": 2,
+    "max_abs_error": 4.694578059627474e-13
+  },
+  "paired_CI_2026-05_index_equal_weight": {
+    "n": 2,
+    "max_abs_error": 4.204414594255468e-13
+  },
+  "rho_2026-05_index_pca_without_announcement": {
+    "n": 1,
+    "max_abs_error": 2.4807933485249123e-13
+  },
+  "CI_2026-05_index_pca_without_announcement": {
+    "n": 2,
+    "max_abs_error": 3.4783287361506154e-13
+  },
+  "paired_CI_2026-05_index_pca_without_announcement": {
+    "n": 2,
+    "max_abs_error": 2.2646329256303943e-12
+  },
+  "rho_2026-06_index_pca": {
+    "n": 1,
+    "max_abs_error": 1.5687451337953462e-13
+  },
+  "CI_2026-06_index_pca": {
+    "n": 2,
+    "max_abs_error": 4.4700354528970365e-13
+  },
+  "paired_CI_2026-06_index_pca": {
+    "n": 2,
+    "max_abs_error": 6.576961197879427e-13
+  },
+  "rho_2026-06_model_forecast": {
+    "n": 1,
+    "max_abs_error": 3.2363001167823313e-13
+  },
+  "CI_2026-06_model_forecast": {
+    "n": 2,
+    "max_abs_error": 2.9359847886212265e-13
+  },
+  "paired_CI_2026-06_model_forecast": {
+    "n": 2,
+    "max_abs_error": 0.0
+  },
+  "rho_2026-06_search_yoy": {
+    "n": 1,
+    "max_abs_error": 3.748668042646841e-13
+  },
+  "CI_2026-06_search_yoy": {
+    "n": 2,
+    "max_abs_error": 2.9765079290200447e-13
+  },
+  "paired_CI_2026-06_search_yoy": {
+    "n": 2,
+    "max_abs_error": 1.305622276959184e-12
+  },
+  "rho_2026-06_index_equal_weight": {
+    "n": 1,
+    "max_abs_error": 3.885780586188048e-15
+  },
+  "CI_2026-06_index_equal_weight": {
+    "n": 2,
+    "max_abs_error": 3.353983757392598e-13
+  },
+  "paired_CI_2026-06_index_equal_weight": {
+    "n": 2,
+    "max_abs_error": 3.702593787124897e-13
+  },
+  "rho_2026-06_index_pca_without_announcement": {
+    "n": 1,
+    "max_abs_error": 6.117328865684613e-14
+  },
+  "CI_2026-06_index_pca_without_announcement": {
+    "n": 2,
+    "max_abs_error": 4.2943426592501055e-13
+  },
+  "paired_CI_2026-06_index_pca_without_announcement": {
+    "n": 2,
+    "max_abs_error": 4.105826789668754e-12
+  },
+  "rho_2026-07_index_pca": {
+    "n": 1,
+    "max_abs_error": 1.13464793116691e-13
+  },
+  "CI_2026-07_index_pca": {
+    "n": 2,
+    "max_abs_error": 2.707833957060757e-13
+  },
+  "paired_CI_2026-07_index_pca": {
+    "n": 2,
+    "max_abs_error": 2.3421264927492302e-12
+  },
+  "rho_2026-07_model_forecast": {
+    "n": 1,
+    "max_abs_error": 1.8451906669270102e-13
+  },
+  "CI_2026-07_model_forecast": {
+    "n": 2,
+    "max_abs_error": 2.51909604287448e-13
+  },
+  "paired_CI_2026-07_model_forecast": {
+    "n": 2,
+    "max_abs_error": 0.0
+  },
+  "rho_2026-07_search_yoy": {
+    "n": 1,
+    "max_abs_error": 2.024491685403973e-13
+  },
+  "CI_2026-07_search_yoy": {
+    "n": 2,
+    "max_abs_error": 4.357070260141427e-13
+  },
+  "paired_CI_2026-07_search_yoy": {
+    "n": 2,
+    "max_abs_error": 4.2872372318925045e-12
+  },
+  "rho_2026-07_index_equal_weight": {
+    "n": 1,
+    "max_abs_error": 4.983166657090976e-14
+  },
+  "CI_2026-07_index_equal_weight": {
+    "n": 2,
+    "max_abs_error": 3.892441924335799e-13
+  },
+  "paired_CI_2026-07_index_equal_weight": {
+    "n": 2,
+    "max_abs_error": 3.234079670733081e-13
+  },
+  "rho_2026-07_index_pca_without_announcement": {
+    "n": 1,
+    "max_abs_error": 1.4432899320127035e-14
+  },
+  "CI_2026-07_index_pca_without_announcement": {
+    "n": 2,
+    "max_abs_error": 4.4142467459096224e-13
+  },
+  "paired_CI_2026-07_index_pca_without_announcement": {
+    "n": 2,
+    "max_abs_error": 2.0183854587685346e-12
+  },
+  "rho_pooled_index_pca": {
+    "n": 1,
+    "max_abs_error": 2.194355808171622e-13
+  },
+  "CI_pooled_index_pca": {
+    "n": 2,
+    "max_abs_error": 1.34781075189494e-13
+  },
+  "paired_CI_pooled_index_pca": {
+    "n": 2,
+    "max_abs_error": 3.2240876635114546e-12
+  },
+  "rho_pooled_model_forecast": {
+    "n": 1,
+    "max_abs_error": 7.316369732279782e-14
+  },
+  "CI_pooled_model_forecast": {
+    "n": 2,
+    "max_abs_error": 3.391731340229853e-13
+  },
+  "paired_CI_pooled_model_forecast": {
+    "n": 2,
+    "max_abs_error": 0.0
+  },
+  "rho_pooled_search_yoy": {
+    "n": 1,
+    "max_abs_error": 1.2001510896197942e-13
+  },
+  "CI_pooled_search_yoy": {
+    "n": 2,
+    "max_abs_error": 1.8196555373606316e-13
+  },
+  "paired_CI_pooled_search_yoy": {
+    "n": 2,
+    "max_abs_error": 4.898748073856041e-12
+  },
+  "rho_pooled_index_equal_weight": {
+    "n": 1,
+    "max_abs_error": 9.8879238130678e-17
+  },
+  "CI_pooled_index_equal_weight": {
+    "n": 2,
+    "max_abs_error": 3.0692115515762453e-13
+  },
+  "paired_CI_pooled_index_equal_weight": {
+    "n": 2,
+    "max_abs_error": 1.0624834345662748e-13
+  },
+  "rho_pooled_index_pca_without_announcement": {
+    "n": 1,
+    "max_abs_error": 2.942091015256665e-13
+  },
+  "CI_pooled_index_pca_without_announcement": {
+    "n": 2,
+    "max_abs_error": 3.7339575875705577e-13
+  },
+  "paired_CI_pooled_index_pca_without_announcement": {
+    "n": 2,
+    "max_abs_error": 8.308909116294672e-13
+  },
+  "caption_binary": {
+    "llm_new": {
+      "TP": 7,
+      "FP": 3,
+      "FN": 6,
+      "TN": 39,
+      "precision": 0.7,
+      "accuracy": 0.8363636363636363,
+      "precision_wilson95": [
+        0.39677814746114537,
+        0.8922087325936989
+      ]
+    },
+    "kw_new": {
+      "TP": 10,
+      "FP": 3,
+      "FN": 3,
+      "TN": 39,
+      "precision": 0.7692307692307693,
+      "accuracy": 0.8909090909090909,
+      "precision_wilson95": [
+        0.49743624053272495,
+        0.9182047128150143
+      ]
+    }
+  },
+  "caption_topic": {
+    "n": 50,
+    "fine_correct": 25,
+    "coarse_correct": 29
+  },
+  "source_digest_basis": "Committed Git blobs; Windows working-tree CRLF differs for text files",
+  "index_input_digests_verified": 18,
+  "candidate_monthly_clip_features": {
+    "n": 20800,
+    "max_abs_error": 4.76837158203125e-07
+  },
+  "candidate_monthly_yolo_features": {
+    "n": 3240,
+    "max_abs_error": 0.0
+  },
+  "candidate_monthly_ocr_features": {
+    "n": 240,
+    "max_abs_error": 6.918396272537208e-09
+  },
+  "candidate_handoff": {
+    "sample_images": 280,
+    "monthly_rows": 100,
+    "sample_by_brand": {
+      "baggu": 100,
+      "dusen-dusen": 43,
+      "our-place": 61,
+      "owala": 76
+    }
+  },
+  "dashboard_fortnum-mason_index_pca": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_fortnum-mason_model_forecast": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_fortnum-mason_search_yoy": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_fortnum-mason_posting_change": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_fortnum-mason_announcement_share": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_fortnum-mason_interval_width": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_teenage-engineering_index_pca": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_teenage-engineering_model_forecast": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_teenage-engineering_search_yoy": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_teenage-engineering_posting_change": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_teenage-engineering_announcement_share": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_teenage-engineering_interval_width": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_polaroid_index_pca": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_polaroid_model_forecast": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_polaroid_search_yoy": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_polaroid_posting_change": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_polaroid_announcement_share": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_polaroid_interval_width": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_aesop_index_pca": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_aesop_model_forecast": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_aesop_search_yoy": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_aesop_posting_change": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_aesop_announcement_share": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_aesop_interval_width": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_tom-dixon_index_pca": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_tom-dixon_model_forecast": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_tom-dixon_search_yoy": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_tom-dixon_posting_change": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_tom-dixon_announcement_share": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_tom-dixon_interval_width": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_herman-miller_index_pca": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_herman-miller_model_forecast": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_herman-miller_search_yoy": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_herman-miller_posting_change": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_herman-miller_announcement_share": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_herman-miller_interval_width": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_bang-olufsen_index_pca": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_bang-olufsen_model_forecast": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_bang-olufsen_search_yoy": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_bang-olufsen_posting_change": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_bang-olufsen_announcement_share": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_bang-olufsen_interval_width": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_artemide_index_pca": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_artemide_model_forecast": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_artemide_search_yoy": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_artemide_posting_change": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_artemide_announcement_share": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_artemide_interval_width": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_flos_index_pca": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_flos_model_forecast": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_flos_search_yoy": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_flos_posting_change": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_flos_announcement_share": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_flos_interval_width": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_sennheiser_index_pca": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_sennheiser_model_forecast": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_sennheiser_search_yoy": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_sennheiser_posting_change": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_sennheiser_announcement_share": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_sennheiser_interval_width": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_louis-poulsen_index_pca": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_louis-poulsen_model_forecast": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_louis-poulsen_search_yoy": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_louis-poulsen_posting_change": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_louis-poulsen_announcement_share": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_louis-poulsen_interval_width": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_lego_index_pca": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_lego_model_forecast": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_lego_search_yoy": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_lego_posting_change": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_lego_announcement_share": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_lego_interval_width": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_anya-hindmarch_index_pca": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_anya-hindmarch_model_forecast": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_anya-hindmarch_search_yoy": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_anya-hindmarch_posting_change": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_anya-hindmarch_announcement_share": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_anya-hindmarch_interval_width": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_nothing_index_pca": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_nothing_model_forecast": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_nothing_search_yoy": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_nothing_posting_change": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_nothing_announcement_share": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_nothing_interval_width": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_jellycat_index_pca": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_jellycat_model_forecast": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_jellycat_search_yoy": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_jellycat_posting_change": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_jellycat_announcement_share": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_jellycat_interval_width": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_stanley_index_pca": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_stanley_model_forecast": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_stanley_search_yoy": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_stanley_posting_change": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_stanley_announcement_share": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_stanley_interval_width": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_kodak_index_pca": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_kodak_model_forecast": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_kodak_search_yoy": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_kodak_posting_change": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_kodak_announcement_share": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_kodak_interval_width": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_baccarat_index_pca": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_baccarat_model_forecast": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_baccarat_search_yoy": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_baccarat_posting_change": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_baccarat_announcement_share": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_baccarat_interval_width": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_astier-de-villatte_index_pca": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_astier-de-villatte_model_forecast": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_astier-de-villatte_search_yoy": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_astier-de-villatte_posting_change": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_astier-de-villatte_announcement_share": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_astier-de-villatte_interval_width": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_noritake_index_pca": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_noritake_model_forecast": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_noritake_search_yoy": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_noritake_posting_change": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_noritake_announcement_share": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_noritake_interval_width": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_marshall_index_pca": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_marshall_model_forecast": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_marshall_search_yoy": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_marshall_posting_change": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_marshall_announcement_share": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_marshall_interval_width": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_buccellati_index_pca": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_buccellati_model_forecast": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_buccellati_search_yoy": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_buccellati_posting_change": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_buccellati_announcement_share": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_buccellati_interval_width": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_jo-malone-london_index_pca": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_jo-malone-london_model_forecast": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_jo-malone-london_search_yoy": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_jo-malone-london_posting_change": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_jo-malone-london_announcement_share": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_jo-malone-london_interval_width": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_oura_index_pca": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_oura_model_forecast": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_oura_search_yoy": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_oura_posting_change": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_oura_announcement_share": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_oura_interval_width": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_christofle_index_pca": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_christofle_model_forecast": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_christofle_search_yoy": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_christofle_posting_change": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_christofle_announcement_share": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_christofle_interval_width": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_frette_index_pca": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_frette_model_forecast": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_frette_search_yoy": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_frette_posting_change": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_frette_announcement_share": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_frette_interval_width": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_knoll_index_pca": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_knoll_model_forecast": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_knoll_search_yoy": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_knoll_posting_change": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_knoll_announcement_share": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_knoll_interval_width": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_vitra_index_pca": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_vitra_model_forecast": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_vitra_search_yoy": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_vitra_posting_change": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_vitra_announcement_share": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_vitra_interval_width": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_assouline_index_pca": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_assouline_model_forecast": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_assouline_search_yoy": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_assouline_posting_change": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_assouline_announcement_share": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_assouline_interval_width": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_trudon_index_pca": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_trudon_model_forecast": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_trudon_search_yoy": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_trudon_posting_change": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_trudon_announcement_share": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_trudon_interval_width": {
+    "n": 1,
+    "max_abs_error": 0.0
+  },
+  "dashboard_bundle_counts": {
+    "watchlist": 30,
+    "trends": 2037,
+    "models": 11,
+    "validation": 5,
+    "new_brands": 4,
+    "themes": 30
+  },
+  "runtime": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pandas": "3.0.1"
+  },
+  "reviewed_commit": "26f1b22e6bfcf40f7b51778c1c784bae76d40d41"
+}
