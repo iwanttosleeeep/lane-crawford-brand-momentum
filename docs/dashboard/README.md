@@ -21,6 +21,10 @@ Notes on what the page shows:
   (`outputs/models/seasonal/`) reverses the forecast direction (6 brands). The index's
   own flag (`outputs/index/`, 18 brands) also counts the seasonal-naive benchmark,
   whose test error was much higher; both flags are kept in `outputs/dashboard/watchlist.json`.
+- "‡" (`topic_shift_unconfirmed`) marks brands whose reading rests on a Google Trends
+  topic shift that plain-name searches do not confirm
+  (`outputs/trends/level_shift_check/verdicts.csv`: Aesop, Artemide, Jo Malone London).
+  The page tells buyers not to act on their group. The underlying forecasts are unchanged.
 - Faded dots: Chronos interval width in the widest third (`outputs/trends/chronos_quantiles/`).
   These intervals under-cover (49% of test outcomes inside nominal 80%), so they are
   used only as a relative ranking.

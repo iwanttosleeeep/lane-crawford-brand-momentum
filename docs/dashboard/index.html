@@ -99,6 +99,7 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font:15px/1.5 var
 .bm-fact span{display:block;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
 .bm-fact b{font-family:var(--font-anthropic-serif);font-weight:400;font-size:26px;font-variant-numeric:tabular-nums}
 .bm-flags{grid-column:1/-1;font-size:13px;color:var(--color-fg-muted)}
+.bm-warn{color:var(--color-fg);border-left:3px solid var(--color-warn);padding:6px 10px;background:var(--color-bg)}
 .bm-themes{grid-column:1/-1}
 .bm-themes h3,.bm-sub-h{font-size:13px;font-weight:var(--cds-font-weight-medium);margin:0 0 6px}
 .bm-trow{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:13px;padding:2px 0}
@@ -130,8 +131,8 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font:15px/1.5 var
 
 <div class="bm">
   <header class="bm-head" id="finding">
-    <h1>Don't chase the hottest brands</h1>
-    <p class="bm-lede">Brands whose search interest is hottest right now tend to cool over the next three months. On the May–July 2026 test, the momentum index ranked brands against what happened next (Spearman <b data-draw="v-index" data-source="validation" data-where="method=index_pca" data-field="spearman">—</b>), while the Trends forecast ranked them in the right direction (<b data-draw="v-forecast" data-source="validation" data-where="method=model_forecast" data-field="spearman">—</b>). So the watchlist reads two things together: how hot a brand is now, and where the forecast says it goes next.</p>
+    <h1>Read current buzz with a forecast of direction</h1>
+    <p class="bm-lede">On the May–July 2026 test, the Trends forecast ranked brands in the right direction for the next three months (Spearman <b data-draw="v-forecast" data-source="validation" data-where="method=model_forecast" data-field="spearman">—</b>). Current signals did not: an exploratory momentum index built from them ranked brands the wrong way round (<b data-draw="v-index" data-source="validation" data-where="method=index_pca" data-field="spearman">—</b>), and search vs last year on its own leaned the same way, weakly (<b data-draw="v-search" data-source="validation" data-where="method=search_yoy" data-field="spearman">—</b>, interval includes zero). So the watchlist reads two things together: how hot a brand is now, and where the forecast says it goes next.</p>
     <p class="bm-sub">30 Lane Crawford Home &amp; Lifestyle brands, forecast made at the end of October 2026 for November 2026 to January 2027. Search data: worldwide Google Trends.</p>
   </header>
 
@@ -147,16 +148,17 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font:15px/1.5 var
         <span><i style="background:var(--cds-chart-muted)"></i>Cooling</span>
         <span>Faded dot: wide forecast interval</span>
         <span>◆ seasonal model disagrees</span>
+        <span>‡ search shift not confirmed: do not act on this reading</span>
       </div>
     </div>
 
     <div class="bm-card" id="quadrants">
       <h2>The watchlist</h2>
-      <p class="bm-note">What a buyer might do with each group. Forecasts are three-month directions, not sales figures.</p>
+      <p class="bm-note">What a buyer might do with each group. Forecasts are three-month directions, not sales figures. Brands marked ‡ (Aesop, Artemide, Jo Malone London) rest on a Google Trends topic shift that plain-name searches do not confirm: treat their group as unknown and do not act on it.</p>
       <div class="bm-quads">
         <div class="bm-quad" style="--bm-q:var(--color-ok)" id="q-sustained">
           <h3>Sustained <b data-draw="qn-sustained" data-source="quadrant_counts" data-where="quadrant=Sustained" data-field="n">—</b></h3>
-          <p>Hot and still rising: keep stock and visibility up.</p>
+          <p>Hot and still rising: keep stock and visibility up, except ‡ brands.</p>
           <div class="bm-chips" data-draw="qc-sustained" data-source="watchlist"></div>
         </div>
         <div class="bm-quad" style="--bm-q:var(--color-warn)" id="q-peak">
@@ -199,8 +201,8 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font:15px/1.5 var
       <div data-draw="model-bars" data-source="models"></div>
     </div>
     <div class="bm-card" id="validation">
-      <h2>Hot now tends to mean cooler next</h2>
-      <p class="bm-note">Rank correlation with the growth that actually followed, across the same 90 test rows, with 95% brand-bootstrap intervals. Only the forecast lines up with what happened; the momentum index points the other way.</p>
+      <h2>Current signals pointed the wrong way</h2>
+      <p class="bm-note">Rank correlation with the growth that actually followed, across the same 90 test rows, with 95% brand-bootstrap intervals. Only the forecast lines up with what happened. The exploratory momentum index points the other way, and search vs last year alone is weakly negative with an interval that includes zero.</p>
       <div class="bm-vaxis"><div></div><div><span>−1</span><span>0</span><span>+1</span></div><div></div></div>
       <div data-draw="validation-dots" data-source="validation"></div>
     </div>
@@ -227,7 +229,7 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font:15px/1.5 var
   <details>
     <summary>How to read these numbers</summary>
     <p>All growth figures are log changes: +0.10 is roughly 10% higher, −0.22 roughly 20% lower. "Search vs last year" compares the mean of the last three months with the same three months a year earlier. "Forecast" is the Trends-only Ridge model's predicted change from the last three months to the next three. Quadrants split at zero on both axes, so brands near a line could fall either way.</p>
-    <p>The momentum index combines search vs last year, the forecast, posting change and the share of announcement posts with a PCA fitted on training months only. Its rule was fixed before results were seen; validation then showed it measures current heat, so this page reads it beside the forecast instead of as a buy signal. A faded dot means the Chronos forecast interval for that brand is among the widest third. A diamond marks brands where adding a seasonal feature reverses the forecast direction.</p>
+    <p>The momentum index is an exploratory, descriptive composite of search vs last year, the forecast, posting change and the share of announcement posts, combined with a PCA fitted on training months only. Its protocol was written after the forecasting test results had been examined, though before the index's own results were computed, so it is labelled post-hoc. Validation found it negatively associated with the next three months' search growth and ranked brands worse than the forecast; it is not a validated measure of current heat or anything else, and this page does not use it as a buy signal. A faded dot means the Chronos forecast interval for that brand is among the widest third. A diamond marks brands where adding a seasonal feature reverses the forecast direction. A double dagger (‡) marks brands whose reading rests on a sudden, lasting shift in the Google Trends topic series that plain searches for the brand name do not show (fresh pull on 30 November 2026; see outputs/trends/level_shift_check); their group should not drive action.</p>
     <p>Visual themes are CLIP image–text similarities averaged over the brand's last 12 months of official Instagram images, shown relative to the 30-brand average.</p>
   </details>
 </div>
@@ -259,6 +261,7 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font:15px/1.5 var
   });
   setText('v-index', 'validation', 'spearman', ['method', 'index_pca']);
   setText('v-forecast', 'validation', 'spearman', ['method', 'model_forecast']);
+  setText('v-search', 'validation', 'spearman', ['method', 'search_yoy']);
 
   [['qn-sustained', 'Sustained'], ['qn-peak', 'Peak risk'], ['qn-rebound', 'Rebound candidate'], ['qn-cooling', 'Cooling']].forEach(([name, q]) => dash.draw(name, (el) => {
     const r = rows('quadrant_counts');
@@ -272,7 +275,8 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font:15px/1.5 var
     if (!r) { if (failed('watchlist')) { const p = document.createElement('span'); p.className = 'bm-err'; p.textContent = 'Watchlist failed to load.'; el.append(p); } return; }
     r.filter((x) => x.quadrant === q).sort((a, b) => b.model_forecast - a.model_forecast).forEach((x) => {
       const b = document.createElement('button');
-      b.type = 'button'; b.className = 'bm-chip'; b.textContent = x.brand;
+      b.type = 'button'; b.className = 'bm-chip'; b.textContent = x.brand + (x.topic_shift_unconfirmed ? ' ‡' : '');
+      if (x.topic_shift_unconfirmed) b.title = 'Search shift not confirmed by plain-name searches: do not act on this group';
       b.setAttribute('aria-pressed', String(x.slug === window.BM.sel));
       b.onclick = () => select(x.slug);
       el.append(b);
@@ -311,6 +315,7 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font:15px/1.5 var
         .style('fill', qcol[d.quadrant]).style('fill-opacity', d.uncertain ? 0.4 : 1)
         .style('stroke', sel ? 'var(--color-fg)' : 'var(--color-panel)').style('stroke-width', sel ? 2 : 1.5);
       if (d.seasonal_caution) node.append('text').attr('x', cx + 7).attr('y', cy - 6).style('font-size', '10px').style('fill', 'var(--color-warn)').text('◆');
+      if (d.topic_shift_unconfirmed) node.append('text').attr('x', cx - 7).attr('y', cy - 6).attr('text-anchor', 'end').style('font-size', '13px').style('font-weight', '600').style('fill', 'var(--color-fg)').text('‡');
       node.on('mouseenter', () => {
         tip.replaceChildren();
         const b = document.createElement('b'); b.textContent = d.brand; tip.append(b);
@@ -319,6 +324,7 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font:15px/1.5 var
         });
         if (d.uncertain) { const l = document.createElement('div'); l.textContent = 'Wide forecast interval'; tip.append(l); }
         if (d.seasonal_caution) { const l = document.createElement('div'); l.textContent = 'Seasonal model disagrees'; tip.append(l); }
+        if (d.topic_shift_unconfirmed) { const l = document.createElement('div'); l.textContent = '‡ Search shift not confirmed: do not act on this reading'; tip.append(l); }
         tip.hidden = false;
         const tw = tip.offsetWidth;
         tip.style.left = Math.max(4, Math.min(W - tw - 4, cx + 12)) + 'px';
@@ -389,7 +395,7 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font:15px/1.5 var
     };
     const grp = document.createElement('div'); grp.className = 'bm-fact';
     const gs = document.createElement('span'); gs.textContent = 'Watchlist group';
-    const gb = document.createElement('b'); gb.textContent = d.quadrant; gb.style.color = qcol[d.quadrant];
+    const gb = document.createElement('b'); gb.textContent = d.quadrant + (d.topic_shift_unconfirmed ? ' ‡' : ''); gb.style.color = qcol[d.quadrant];
     gb.dataset.source = 'watchlist'; gb.dataset.where = 'slug=' + encodeURIComponent(d.slug); gb.dataset.field = 'quadrant';
     grp.append(gs, gb); el.append(grp);
     fact('Forecast, next 3 months', 'model_forecast', fmt(d.model_forecast));
@@ -399,6 +405,12 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font:15px/1.5 var
     const notes = [d.category ? 'Category: ' + d.category : null, d.uncertain ? 'Wide forecast interval (less certain).' : 'Forecast interval not among the widest.', d.seasonal_caution ? 'Seasonal model disagrees with the direction.' : null].filter(Boolean);
     flags.textContent = notes.join(' · ');
     el.append(flags);
+    if (d.topic_shift_unconfirmed) {
+      const warn = document.createElement('p'); warn.className = 'bm-flags bm-warn';
+      warn.dataset.source = 'watchlist'; warn.dataset.where = 'slug=' + encodeURIComponent(d.slug); warn.dataset.field = 'topic_shift_unconfirmed';
+      warn.textContent = '‡ Data check: this reading rests on a sudden, lasting shift in the Google Trends topic series that plain searches for the brand name do not show. Treat its group as unknown and do not act on it; rely on sell-through instead.';
+      el.append(warn);
+    }
     const t = th && th.find((x) => x.slug === d.slug);
     if (t) {
       const box = document.createElement('div'); box.className = 'bm-themes';
