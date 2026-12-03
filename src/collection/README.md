@@ -21,6 +21,10 @@ The files above document **Apify inputs, the probe analyser and the image downlo
 
 The earlier Lane Crawford catalogue/brand-selection scripts are still not restored. The collection files do not reproduce every historical selection step. Do not invent replacement scripts and describe them as original collection code.
 
+## Scope and data-protection evidence
+
+The accepted project scope is Worldwide with purposive brand selection, as clarified by the project owner on 3 December. The selected portfolio supports data availability and category breadth, not catalogue-wide random-sample inference. See [scope, practices and reproduction limits](../../PROJECT_SCOPE_AND_REPRODUCIBILITY.md) for the actual evidence and its limits. Official-account/TA-scope statements do not establish platform permission. Raw exports can contain captions and personal information; no blanket deletion or compliance certification is asserted.
+
 ## Security and reproducibility
 
 - Four original **actor configuration JSON files** can be committed because they list only official brand-account URLs and scraper settings. Do not commit exported Apify datasets: they may include captions, personal data and ephemeral image URLs.

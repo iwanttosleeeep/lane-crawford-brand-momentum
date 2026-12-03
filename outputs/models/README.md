@@ -126,8 +126,7 @@ against target SD 0.362). We report the observed Spearman values as measured; sm
 prediction SD alone does not establish rank instability. MAE and its bootstrap interval
 are the metrics to quote.
 
-**Interpretation.** For these 30 curated brands, Instagram imagery is a weak predictor of
-next-quarter search interest. The dominant signal is the brand's own recent Trends history.
+**Interpretation.** On this fixed Worldwide test, the selected official-account image representations showed no demonstrated incremental gain over matched Trends Ridge. This does not establish that all Instagram content is uninformative, or that marketing calendars caused the result. Captions were not tested as forecast predictors. Matched Ridge versus zero growth and Chronos versus matched Ridge have MAE-difference intervals including zero; see Part B's uncertainty table. The PCA index's negative association does not validate a peak-avoidance purchasing policy.
 
 ---
 
@@ -143,7 +142,7 @@ excluded: they are cumulative and change after posting, so they are descriptive 
 | Trends only | 0.2039 | 0.218 / 0.527 / 0.574 |
 | Trends + post activity | 0.2042 | 0.157 / 0.493 / 0.498 |
 
-Posting volume adds nothing. This comparison is reported **alongside**, not merged into,
+This posting-activity specification showed no test-MAE improvement; it does not establish a zero effect for all posting information. This comparison is reported **alongside**, not merged into,
 the image-feature ladder.
 
 ---

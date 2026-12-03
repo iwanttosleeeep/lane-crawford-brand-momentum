@@ -98,7 +98,7 @@ D added a paired brand-cluster bootstrap: **10,000** resamples of brands, with e
 
 Only the extended-history Ridge improvement has an interval excluding zero. There is **no clear evidence of a difference** between Chronos-t5-small (zero-shot) and matched Ridge, and **no clear evidence of a difference** between matched Ridge and persistence on MAE. This is an uncertainty summary for one locked split with 30 brands; it is not a new model comparison, and no model was selected using it.
 
-Presentation note for the presentation owner: the results speaker note that best forecasts come from "Ridge with the full history, and Chronos with no training at all" is a point-estimate statement. Only the extended-history improvement over matched Ridge has an interval excluding zero, so the Chronos wording should be qualified accordingly. Presentation files are not edited here.
+Presentation follow-up (3 December): the local slide and script now distinguish lower point MAE from demonstrated improvement. Only the extended-history improvement over matched Ridge has an interval excluding zero; Chronos versus matched Ridge and matched Ridge versus persistence remain uncertain. See [AUDIT_RESOLUTION.md](../../AUDIT_RESOLUTION.md) for the correction and validation record. Frozen results above are unchanged.
 
 ## Limitations
 

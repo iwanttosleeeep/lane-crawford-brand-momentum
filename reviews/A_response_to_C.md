@@ -38,3 +38,7 @@ no frozen forecast, index score, validation result or diagnostic was changed.
 
 The Chronos interval qualification (44/90 coverage) and post-hoc labels were already
 present and are kept. No new inference was run.
+
+## 3 December audit follow-up
+
+The approved presentation, dashboard and business wording corrections are recorded in [AUDIT_RESOLUTION.md](../AUDIT_RESOLUTION.md). This follow-up preserves the original review and response as historical evidence; it changes no frozen numerical results and does not claim a new independent inference review. The owner approved release on 3 December; the release PR records merge and deployment verification.
