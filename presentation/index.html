@@ -121,13 +121,13 @@ table.t td { padding: 14px 16px; border-bottom: 1px solid var(--rule); }
 <div class="frame"><div class="stage"><section id="cover" class="night">
 <p class="small" style="color:var(--night-body)">STAT6207 Applied Deep Learning · Group 14 · Topic 2, Lane Crawford Brand Discovery</p>
 <div class="spacer"></div>
-<h1 class="rise" style="color:var(--night-ink); max-width:1500px">Don’t chase the hottest brands</h1>
+<h1 class="rise" style="color:var(--night-ink); max-width:1500px">Brand momentum: evidence and limits</h1>
 <p class="lede rise" style="--i:1; color:var(--night-body); max-width:1300px">Forecasting brand momentum for Lane Crawford Home &amp; Lifestyle from public Instagram and Google Trends signals</p>
 <div class="spacer"></div>
 <p class="small" style="color:var(--night-body)">December 2026 · [Member names]</p>
 </section>
 </div></div>
-<div class="notes"><b>01 · cover</b> — Hello, we are Group 14. Our project asks whether public social and search signals can tell Lane Crawford which Home and Lifestyle brands are about to rise or fall. Our short answer is in the title: current buzz on its own points the wrong way, so it has to be read together with a forecast of direction.</div>
+<div class="notes"><b>01 · cover</b> — Hello, we are Group 14. We ask whether pretrained models applied to official Instagram content improve forecasts of brand search interest. On our fixed Worldwide test, the tested image features showed no demonstrated gain over the matched Trends model. The exploratory composite index also failed as a positive predictor. We use these findings to build a cautious monitoring tool for Lane Crawford's Home and Lifestyle portfolio.</div>
 <div class="frame"><div class="stage"><section id="problem">
 <p class="eye">01 · The problem</p>
 <h2>Buyers decide which brands to back using signals that arrive late</h2>
@@ -147,24 +147,24 @@ table.t td { padding: 14px 16px; border-bottom: 1px solid var(--rule); }
 <h2>Thirty brands, two years of public signals</h2>
 <div class="row" style="margin-top:64px">
 <div class="stat rise" style="--i:0"><p class="num">30</p><p class="lab">Lane Crawford Home &amp; Lifestyle brands, plus 4 it does not carry</p></div>
-<div class="stat rise" style="--i:1"><p class="num">12,167</p><p class="lab">official Instagram posts, Nov 2024 to Nov 2026</p></div>
+<div class="stat rise" style="--i:1"><p class="num">12,164</p><p class="lab">official Instagram posts, Nov 2024 to Nov 2026</p></div>
 <div class="stat rise" style="--i:2"><p class="num">22,850</p><p class="lab">images downloaded; 5,863 sampled for models</p></div>
-<div class="stat rise" style="--i:3"><p class="num">60</p><p class="lab">months of Google Trends per brand, worldwide and Hong Kong</p></div>
+<div class="stat rise" style="--i:3"><p class="num">60</p><p class="lab">monthly slots in Trends window; Nothing has 57 valid months</p></div>
 </div>
 <div class="spacer"></div>
 <div class="row" style="gap:64px">
-<p class="small" style="flex:1"><b>Selection.</b> Ranked 407 brands by Wikipedia pageviews; kept brands on sale, with an official Instagram and usable Trends; at most 4 per category; Jellycat and Stanley required. Alcohol and Riedel dropped (age-restricted accounts).</p>
-<p class="small" style="flex:1"><b>Collection.</b> Apify, logged-out, official accounts only (approved by the TA). Every handle checked by a person; no captions or personal data stored.</p>
+<p class="small" style="flex:1"><b>Accepted scope.</b> Worldwide data and purposive selection. Ranked 407 brands by Wikipedia pageviews, screened availability and usable signals, capped categories at 4. Jellycat and Stanley required.</p>
+<p class="small" style="flex:1"><b>Collection.</b> Apify on official accounts. 12,167 items include 3 errors. Media stay private; public handoffs hold numeric summaries and labels. TA scope acceptance does not certify platform permission.</p>
 </div>
 <p class="pg"></p>
 </section>
 </div></div>
-<div class="notes"><b>03 · data</b> — We ranked the 407 Home and Lifestyle brands by Wikipedia pageviews and kept 30 that are on sale, have an official Instagram account and usable Google Trends data, with at most four per category. Jellycat and Stanley were required by the partner. We collected two years of official posts with Apify, about twelve thousand posts and twenty-three thousand images, plus five years of monthly Google Trends. The TA confirmed official accounts only was acceptable. We dropped alcohol brands and Riedel because Instagram restricts those accounts.</div>
+<div class="notes"><b>03 · data</b> — We purposively selected 30 brands from a 407-brand catalogue ranking, screening availability and usable official Instagram and Trends coverage, with at most four per category. Jellycat and Stanley were compulsory. Worldwide data and this selection are acceptable project scope, but do not establish HK or catalogue-wide performance. Apify returned 12,167 items, including 12,164 valid posts. We sampled 5,863 images for models. Trends covers 60 monthly slots, with 57 valid for Nothing and a partial first month. Private source media stay outside GitHub, while public handoffs contain numeric summaries and labels. Logged-out collection and reported TA scope acceptance do not certify platform permission.</div>
 <div class="frame"><div class="stage"><section id="pipeline">
 <p class="eye">03 · Method</p>
 <h2>One pipeline from public data to a buyer’s watchlist</h2>
 <div class="flow" style="margin-top:96px">
-<div class="step rise" style="--i:0"><h3>Collect</h3><p class="sl">Instagram posts (Apify) and Google Trends, monthly</p></div>
+<div class="step rise" style="--i:0"><h3>Collect</h3><p class="sl">Collected Instagram posts and monthly Google Trends</p></div>
 <div class="arrow"><x-shape kind="arrow-right"></x-shape></div>
 <div class="step rise" style="--i:1"><h3>Extract</h3><p class="sl">CLIP, YOLO and OCR on images; language models on captions</p></div>
 <div class="arrow"><x-shape kind="arrow-right"></x-shape></div>
@@ -172,17 +172,17 @@ table.t td { padding: 14px 16px; border-bottom: 1px solid var(--rule); }
 <div class="arrow"><x-shape kind="arrow-right"></x-shape></div>
 <div class="step rise" style="--i:3"><h3>Forecast</h3><p class="sl">Ridge and Chronos predict the next three months of search</p></div>
 <div class="arrow"><x-shape kind="arrow-right"></x-shape></div>
-<div class="step rise" style="--i:4"><h3>Decide</h3><p class="sl">Momentum index, watchlist groups and a live dashboard</p></div>
+<div class="step rise" style="--i:4"><h3>Review</h3><p class="sl">Exploratory index, watchlist and static dashboard</p></div>
 </div>
 <div class="spacer"></div>
-<p class="small" style="max-width:1400px">Five members, one shared repository: each stage has its own scripts, frozen outputs and an independent review by another member in a fresh AI session.</p>
+<p class="small" style="max-width:1400px">Five members, frozen outputs and cross-reviews. D’s review of B reused D’s OCR session without B’s implementation chat; not every review used a fresh session.</p>
 <p class="pg"></p>
 </section>
 </div></div>
-<div class="notes"><b>04 · pipeline</b> — Here is the whole pipeline. We collect posts and search data monthly, extract information with pretrained models, aggregate it to brand-month features over the last three months, forecast the next three months of search, and turn the result into a watchlist and a dashboard. Each stage was owned by one member and reviewed by another in a fresh AI session, as the course requires.</div>
+<div class="notes"><b>04 · pipeline</b> — The pipeline starts with collected official posts and search history. Pretrained models describe content, which we aggregate by brand and month. Ridge forecasts the next three months of search, and the dashboard displays those forecasts with descriptive context. Members reviewed each other's work against committed evidence. D's review of B reused D's OCR session without B's implementation conversation, so we do not claim every review used a fresh session.</div>
 <div class="frame"><div class="stage"><section id="target">
 <p class="eye">03 · Method</p>
-<h2>We predict the next three months of search, tested on months the model never saw</h2>
+<h2>Forecasting the next three months of search</h2>
 <div class="card rise" style="--i:0; margin-top:56px; flex:none">
 <p class="lab">Target for brand b at month t</p>
 <p style="font-size:38px; color:var(--ink)">growth = log(1 + mean search in t+1 … t+3) − log(1 + mean search in t−2 … t)</p>
@@ -192,7 +192,7 @@ table.t td { padding: 14px 16px; border-bottom: 1px solid var(--rule); }
 <div class="seg purge" style="width:175px"><p>Gap · 2</p></div>
 <div class="seg test" style="width:263px"><p><b>Test</b> · 90 rows</p></div>
 </div>
-<p class="small rise" style="--i:2; margin-top:16px">Split by time, about 82/18. The two-month gap keeps every training label inside months known before the first test origin (May 2026).</p>
+<p class="small rise" style="--i:2; margin-top:16px">Split by origin, about 82/18. At end-May, training outcomes through May are known. The first test outcome window is June–August. Source-vintage limits remain.</p>
 <div class="spacer"></div>
 <div class="row rise" style="--i:3; gap:32px">
 <p class="small" style="flex:1"><b>Baselines</b><br>No change · growth continuation · Ridge on Trends history</p>
@@ -201,7 +201,7 @@ table.t td { padding: 14px 16px; border-bottom: 1px solid var(--rule); }
 <p class="pg"></p>
 </section>
 </div></div>
-<div class="notes"><b>05 · target</b> — Our target is log growth in Google Trends: the next three months against the last three. We split by time. Fourteen monthly origins train the model, two are left out as a gap so no training label overlaps the test period, and three origins, May to July 2026, are the locked test: 90 brand-months, about an 82 to 18 split. Every model is scored once on that same test set, against three baselines, with mean absolute error and rank correlation, and with bootstrap intervals over brands.</div>
+<div class="notes"><b>05 · target</b> — Our target compares the log of one plus mean search in the next three months with the last three. Forecasts are made at month end. February training labels end in May, so they are available for the end-May forecast, whose outcomes are June to August. March and April origins are purged. We evaluate the core models on the same 90 May-to-July test origins, with MAE and rank correlation. Training-only preprocessing and purged validation protect downstream timing, although retrospectively normalized source data remain a limitation.</div>
 <div class="frame"><div class="stage"><section id="models">
 <p class="eye">03 · Method</p>
 <h2>Six pretrained models across images, time series and text</h2>
@@ -210,35 +210,35 @@ table.t td { padding: 14px 16px; border-bottom: 1px solid var(--rule); }
 <tr><th style="width:18%">Modality</th><th style="width:32%">Model</th><th style="width:50%">What it adds per brand-month</th></tr>
 <tr><td>Image</td><td>CLIP ViT-B/32</td><td>Image embedding and 8 visual-theme scores</td></tr>
 <tr><td>Image</td><td>YOLO11n</td><td>Counts of 80 everyday object classes</td></tr>
-<tr><td>Image</td><td>EasyOCR</td><td>Text-on-image features (no text stored)</td></tr>
+<tr><td>Image</td><td>EasyOCR</td><td>Numeric text-on-image features in public tables</td></tr>
 <tr><td>Time series</td><td>Chronos-T5-small</td><td>Search forecasts with no training</td></tr>
 <tr><td>Text</td><td>DeBERTa-v3 zero-shot</td><td>Caption topics (8 classes)</td></tr>
 <tr><td>Text</td><td>Qwen2.5-3B-Instruct</td><td>“Does this post announce something new?”</td></tr>
 </table>
 </div>
 <div class="spacer"></div>
-<p class="small" style="max-width:1400px">Image features enter a Ridge model beside Trends history, with PCA fitted inside each training fold. Model names, versions and settings are logged in the repository.</p>
+<p class="small" style="max-width:1400px">Image models feed Ridge with train-only preprocessing. Selected CLIP arms retain one PC. Caption experiments assess descriptive labels, not forecast contribution.</p>
 <p class="pg"></p>
 </section>
 </div></div>
-<div class="notes"><b>06 · models</b> — We used six pretrained models across three kinds of data. On images, CLIP gives an embedding and eight visual-theme scores such as product close-up or gift packaging; YOLO counts objects; OCR measures text on images. For time series, Chronos is a pretrained forecasting model that we used with no training at all. For captions, we tried a zero-shot classifier and an instruction-tuned language model. Image features go into a Ridge model beside the Trends history, with every preprocessing step fitted on training data only.</div>
+<div class="notes"><b>06 · models</b> — We use CLIP embeddings and eight image-theme similarities, YOLO object counts, and numeric OCR summaries. A zero-shot caption classifier and Qwen test descriptive caption labels. Chronos provides a pretrained forecast without project-specific training. For the image ladder, imputation, scaling and CLIP PCA are fitted inside each training fold. The selected raw CLIP arms retain one principal component. Pooled Ridge provides a regularized comparison for the small panel, while Chronos supplies a separate longer-context benchmark. Caption labels were not tested as forecast predictors.</div>
 <div class="frame"><div class="stage"><section id="checks">
 <p class="eye">03 · Method</p>
-<h2>Every model output was checked first</h2>
+<h2>Checks revealed limits in the signals</h2>
 <div style="display:grid; grid-template-columns:1fr 1fr; gap:32px; margin-top:40px">
-<div class="card rise" style="--i:0"><p class="lab">Caption topics, 8 classes</p><p class="big">50%</p><p class="small">agreement with an independent review of 50 posts. Not used.</p></div>
-<div class="card rise" style="--i:1"><p class="lab">“Announces something new?”, 55 posts</p><p class="big">0.70 → 0.77</p><p class="small">Precision: language model failed our preset 0.75 bar; a keyword rule passed. Two reviewers agreed (κ 0.78).</p></div>
+<div class="card rise" style="--i:0"><p class="lab">Caption topics, 8 classes</p><p class="big">50%</p><p class="small">agreement with an LLM reference on 50 posts. Topic signal dropped.</p></div>
+<div class="card rise" style="--i:1"><p class="lab">“Announces something new?”, 55 posts</p><p class="big">0.70 → 0.77</p><p class="small">Qwen / keyword precision against LLM consensus. Keyword 95% interval: 0.50–0.92. Two LLM reviewers agreed on 55/60 (κ 0.78).</p></div>
 <div class="card rise" style="--i:2"><p class="lab">Google Trends topic data</p><p class="big">3 brands</p><p class="small">Sudden shifts (Aesop, Artemide, Jo Malone) not seen in plain-name searches. Flagged, not acted on.</p></div>
-<div class="card rise" style="--i:3"><p class="lab">Chronos 80% intervals</p><p class="big">49%</p><p class="small">of test outcomes fell inside. Used only to rank brands by uncertainty.</p></div>
+<div class="card rise" style="--i:3"><p class="lab">Chronos 80% intervals</p><p class="big">49%</p><p class="small">of test outcomes fell inside. Width is an exploratory caution, not calibrated Ridge uncertainty.</p></div>
 </div>
 <p class="pg"></p>
 </section>
 </div></div>
-<div class="notes"><b>07 · checks</b> — We treated every model and data source as something to check. Topic classification of captions agreed with an independent review only half the time, so we dropped it. For a simpler yes-or-no question, the language model missed our preset precision bar while a transparent keyword rule passed it. Three Google Trends topic series showed sudden shifts that plain searches for the brand name do not show, so we flag those brands. And Chronos intervals were too narrow, so we only use them to rank uncertainty.</div>
+<div class="notes"><b>07 · checks</b> — The caption topic classifier agreed with an LLM reference on 25 of 50 posts, so we dropped it. For announcements, two LLM reviewers agreed on 55 of 60 posts. On those consensus cases, Qwen precision was 0.70 and the keyword rule 0.77. The rule passes the 0.75 gate only by point estimate: its interval is about 0.50 to 0.92. This is not human ground truth. We flag three unconfirmed topic shifts. Chronos nominal 80 percent intervals covered only 49 percent of test outcomes, so their widths provide exploratory warnings, not calibrated Ridge confidence.</div>
 <div class="frame"><div class="stage"><section id="results">
 <p class="eye">04 · Results</p>
-<h2>Images did not improve the forecast</h2>
-<p class="small" style="margin-top:16px">Mean absolute error on the locked test, 90 brand-months. Shorter is better.</p>
+<h2>No demonstrated gain from tested image features</h2>
+<p class="small" style="margin-top:16px">MAE on the same 90 test rows. Full-history Ridge and Chronos use longer histories. Shorter is better.</p>
 <div class="col" style="margin-top:40px; gap:8px">
 <div class="bar-row grow" style="--i:0"><p class="bl">Ridge, Trends only, full history</p><div class="track"><div class="bar trends" style="width:745px"></div></div><p class="bv">0.189</p></div>
 <div class="bar-row grow" style="--i:1"><p class="bl">Chronos, pretrained, no training</p><div class="track"><div class="bar trends" style="width:757px"></div></div><p class="bv">0.192</p></div>
@@ -252,15 +252,15 @@ table.t td { padding: 14px 16px; border-bottom: 1px solid var(--rule); }
 <div class="bar-row grow" style="--i:9"><p class="bl">Images only</p><div class="track"><div class="bar img" style="width:974px"></div></div><p class="bv">0.247</p></div>
 </div>
 <div class="spacer"></div>
-<p class="small" style="max-width:1664px; font-size:26px"><b style="color:var(--reb)">Blue</b> Trends only · <b style="color:var(--peak)">Orange</b> + image features · CLIP +0.001 (interval includes 0) · YOLO +0.036 (excludes 0)</p>
+<p class="small" style="max-width:1664px; font-size:26px">CLIP difference +0.001 (interval includes 0). CLIP+YOLO +0.036 (just excludes 0). Chronos vs matched Ridge and matched Ridge vs zero growth: MAE differences uncertain.</p>
 <p class="pg"></p>
 </section>
 </div></div>
-<div class="notes"><b>08 · results</b> — This is the main result. Every model was scored on the same 90 test rows. The best forecasts use Trends history alone: Ridge with the full history, and Chronos with no training at all. Adding CLIP embeddings to the Trends model changed nothing, with an interval that includes zero. Adding YOLO object counts made it significantly worse, and images alone were worse than predicting the average. Official brand images reflect each brand’s marketing calendar, not consumer demand, and with 420 training rows the hundreds of image dimensions mostly add noise.</div>
+<div class="notes"><b>08 · results</b> — Every bar uses the same 90 test rows. Longer-history Ridge and Chronos have lower point errors than matched Ridge, but only the longer-history Ridge difference excludes zero in the brand bootstrap. Chronos versus matched Ridge and matched Ridge versus zero growth remain uncertain on MAE. CLIP changed error by about plus 0.001, with an interval spanning zero: no demonstrated gain, not proof of equivalence. Adding YOLO was worse, although its lower interval bound is near zero. These findings concern the tested representations and sample. They do not show that all Instagram information is useless or establish why the image features failed.</div>
 <div class="frame"><div class="stage"><section id="reversion">
 <p class="eye">04 · Results</p>
-<h2 class="rise" style="color:var(--ink)">Today’s momentum points the wrong way</h2>
-<p class="small rise" style="--i:1; margin-top:20px; max-width:1500px">Rank correlation with the growth that actually followed, on the 90 test rows, with 95% brand-bootstrap intervals. Extending recent growth scored −0.45, worst of all models.</p>
+<h2 class="rise" style="color:var(--ink)">The exploratory index did not validate</h2>
+<p class="small rise" style="--i:1; margin-top:20px; max-width:1500px">Pooled Spearman on 90 test rows, with 95% brand-bootstrap intervals. Separately, continuation has mean monthly Spearman −0.45.</p>
 <div class="col" style="margin-top:44px; gap:44px">
 <div class="vrow rise" style="--i:2"><p class="vl">Trends forecast</p><div class="vt"><div style="position:absolute; left:465px; top:-8px; width:2px; height:56px; background:#C9C3B8"></div><div style="position:absolute; left:553px; top:18px; width:224px; height:4px; background:var(--reb)"></div><div style="position:absolute; left:671px; top:8px; width:24px; height:24px; border-radius:12px; background:var(--reb)"></div></div><p class="vv">+0.47</p></div>
 <div class="vrow rise" style="--i:3"><p class="vl">Search vs same months last year</p><div class="vt"><div style="position:absolute; left:465px; top:-8px; width:2px; height:56px; background:#C9C3B8"></div><div style="position:absolute; left:219px; top:18px; width:293px; height:4px; background:var(--cool)"></div><div style="position:absolute; left:346px; top:8px; width:24px; height:24px; border-radius:12px; background:var(--cool)"></div></div><p class="vv">−0.23</p></div>
@@ -268,43 +268,43 @@ table.t td { padding: 14px 16px; border-bottom: 1px solid var(--rule); }
 <div class="vrow"><p class="vl"></p><div class="vt" style="height:32px"><p style="position:absolute; left:0px; top:0px; width:80px; font-size:24px; color:var(--body)">−1</p><p style="position:absolute; left:445px; top:0px; width:60px; font-size:24px; color:var(--body)">0</p><p style="position:absolute; left:880px; top:0px; width:60px; font-size:24px; color:var(--body)">+1</p></div><p class="vv"></p></div>
 </div>
 <div class="spacer"></div>
-<p style="font-size:40px; line-height:1.3; color:var(--ink); max-width:1600px">Ranking brands by current momentum alone would steer buyers into brands at their peak. Read current buzz <b>together with</b> the forecast.</p>
+<p style="font-size:40px; line-height:1.3; color:var(--ink); max-width:1600px">Negative correlation does not establish a profitable peak-avoidance policy. PCA includes a negative forecast loading; continuation and its target share a level with opposite signs.</p>
 <p class="pg"></p>
 </section>
 </div></div>
-<div class="notes"><b>09 · reversion</b> — This is the finding we think matters most for buyers. The Trends forecast lines up with what happened next, at a rank correlation of plus 0.47. Signals built from current activity point the other way. Simply extending each brand’s recent growth was the worst model we tested, at minus 0.45. The exploratory momentum index we built from current signals, following the partner’s PCA framework, scores minus 0.38. Search versus last year on its own leans the same way, but weakly, and its interval includes zero. So ranking brands by current momentum alone would steer buyers toward brands at their peak. That is why our watchlist reads two things together.</div>
+<div class="notes"><b>09 · reversion</b> — The chart shows pooled Spearman on the 90 test rows: plus 0.47 for the forecast, minus 0.38 for PCA and minus 0.23 for search versus last year, whose interval includes zero. Separately, continuation has mean monthly Spearman minus 0.45. Continuation and the target share a current level with opposite signs, which can generate negative association without an exploitable market peak. PCA also gives the forecast a negative loading. We therefore report a failed predictive composite, not a rule that current momentum predicts decline. Neither result validates a purchasing policy.</div>
 <div class="frame"><div class="stage"><section id="watchlist">
 <p class="eye">05 · Watchlist · Nov 2026 – Jan 2027</p>
-<h2>Read heat and direction together</h2>
+<h2>A watchlist for buyer review</h2>
 <div style="display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:32px">
-<div class="quad reb rise" style="--i:0"><div class="qh"><h3>Rebound candidates</h3><p class="qn">8</p></div><p class="brands">Aesop‡ · Polaroid · Tom Dixon · Herman Miller · Bang &amp; Olufsen · Flos</p><p class="act">Below last year, forecast up: watch two more months before adding depth.</p></div>
-<div class="quad sus rise" style="--i:1"><div class="qh"><h3>Sustained</h3><p class="qn">4</p></div><p class="brands">Fortnum &amp; Mason (+0.80 / +0.46) · Artemide‡</p><p class="act">Hot and still rising: keep stock depth and visibility through the holidays.</p></div>
-<div class="quad cool rise" style="--i:2"><div class="qh"><h3>Cooling</h3><p class="qn">7</p></div><p class="brands">Christofle (−0.11 / −0.13)</p><p class="act">Below last year, forecast down: review range depth before the next order.</p></div>
-<div class="quad peak rise" style="--i:3"><div class="qh"><h3>Peak risk</h3><p class="qn">11</p></div><p class="brands">Trudon (+0.39 / −0.26) · Oura · Buccellati · Jo Malone London‡</p><p class="act">Hot now, forecast down: sell through, avoid deep reorders at the peak.</p></div>
+<div class="quad reb rise" style="--i:0"><div class="qh"><h3>Rebound candidates</h3><p class="qn">8</p></div><p class="brands">Aesop‡ · Polaroid · Tom Dixon · Herman Miller · Bang &amp; Olufsen · Flos</p><p class="act">Below last year, forecast up: monitor local sell-through before considering depth.</p></div>
+<div class="quad sus rise" style="--i:1"><div class="qh"><h3>Sustained</h3><p class="qn">4</p></div><p class="brands">Fortnum &amp; Mason (+0.80 / +0.46) · Artemide‡</p><p class="act">Above last year, forecast up: check whether local sales support current stock depth.</p></div>
+<div class="quad cool rise" style="--i:2"><div class="qh"><h3>Cooling</h3><p class="qn">7</p></div><p class="brands">Christofle (−0.11 / −0.13)</p><p class="act">Below last year, forecast down: review local range performance before acting.</p></div>
+<div class="quad peak rise" style="--i:3"><div class="qh"><h3>Peak risk</h3><p class="qn">11</p></div><p class="brands">Trudon (+0.39 / −0.26) · Oura · Buccellati · Jo Malone London‡</p><p class="act">Above last year, forecast down: check stock cover before considering reorder changes.</p></div>
 </div>
-<p class="small" style="margin-top:20px; font-size:24px">Clear cases shown; values are search vs last year / forecast. ‡ Topic shift not confirmed by plain-name searches: do not act on it.</p>
+<p class="small" style="margin-top:20px; font-size:24px">Illustrative cases; values are log1p changes, not sales percentages. Actions require local evidence. ‡ Unconfirmed topic shift: do not act on its group.</p>
 <p class="pg"></p>
 </section>
 </div></div>
-<div class="notes"><b>10 · watchlist</b> — Here is the watchlist for the holiday quarter. Left to right is how hot a brand is versus last year, bottom to top is the forecast. Fortnum and Mason is the clearest sustained case, up 0.80 on last year and forecast to rise further. Trudon is the clearest peak risk: hot now, forecast to fall. Rebound candidates are below last year but forecast to recover. Three brands marked with a double dagger rest on Google Trends shifts we could not confirm, so we tell buyers not to act on them.</div>
+<div class="notes"><b>10 · watchlist</b> — The October snapshot compares search versus last year with forecast growth for November to January. Fortnum and Mason has search plus 0.80 and forecast plus 0.46. Trudon has search plus 0.39 and forecast minus 0.26. Their group names describe these combinations, rather than confirmed peaks or recoveries. Buyers can use them to frame questions about local sell-through and stock before considering an order change. The holiday outcomes remain unobserved. Three double-dagger brands have unconfirmed topic shifts, so their group should not drive action.</div>
 <div class="frame"><div class="stage"><section id="dashboard">
 <p class="eye">05 · Business value</p>
 <div class="row" style="gap:72px; align-items:flex-start">
 <img src="dashboard_scatter.png" alt="Dashboard scatter of 30 brands: search versus last year against forecast growth, coloured by watchlist group" style="width:800px; height:788px; object-fit:contain; border:1px solid var(--rule); border-radius:16px">
 <div class="col" style="flex:1; gap:28px">
-<h2 style="font-size:76px">A live dashboard buyers can open each month</h2>
+<h2 style="font-size:76px">A static dashboard for buyer review</h2>
 <p class="small">Every brand on two axes, a close-up with its search history and Instagram visual themes, the model evidence and the four new brands.</p>
-<p class="small">Built only from the repository’s saved outputs; one script refreshes it.</p>
-<p class="small"><b>Public link:</b><br>iwanttosleeeep.github.io/<br>lane-crawford-brand-momentum/dashboard</p>
+<p class="small">October 2026 snapshot. One script republishes saved outputs; collection and forecasting are not automated.</p>
+<p class="small"><b>Public link after authorized release:</b><br>iwanttosleeeep.github.io/<br>lane-crawford-brand-momentum/dashboard</p>
 </div>
 </div>
 <p class="pg"></p>
 </section>
 </div></div>
-<div class="notes"><b>11 · dashboard</b> — We turned the results into a dashboard that a buyer could open every month. Each dot is a brand. Clicking it shows the brand’s search history, its forecast and flags, and how its Instagram images compare with the other brands, for example Fortnum and Mason leans heavily on gift packaging. It is built only from our saved outputs and is published on GitHub Pages. Live demo: open the link and click Fortnum and Mason, then Trudon.</div>
+<div class="notes"><b>11 · dashboard</b> — The dashboard is a static October snapshot built from saved outputs. Clicking a brand shows search history, forecasts and cautions, plus relative Instagram themes. Fortnum and Mason's gift-theme score is about two standard deviations above the portfolio average, a content description rather than a sales signal. One script republishes data; monthly collection and forecasting are not automated. For this review, use the corrected local page. The public site updates only after an authorized release.</div>
 <div class="frame"><div class="stage"><section id="newbrands">
 <p class="eye">05 · Business value</p>
-<h2>Four brands to watch, not yet to buy on our forecast</h2>
+<h2>Four candidate brands for cautious review</h2>
 <div class="rise" style="--i:0; margin-top:48px">
 <table class="t">
 <tr><th style="width:20%">Brand</th><th style="width:22%">Compare with</th><th style="width:20%; text-align:right">Search vs last year</th><th style="width:19%; text-align:right">Backtest error</th><th style="width:19%; text-align:right">If predicting 0</th></tr>
@@ -317,42 +317,42 @@ table.t td { padding: 14px 16px; border-bottom: 1px solid var(--rule); }
 <div class="spacer"></div>
 <div class="row" style="gap:64px">
 <p class="small" style="flex:1"><b>What the data says.</b> Owala and BAGGU are more searched than a year ago, while Stanley is flat (−0.03).</p>
-<p class="small" style="flex:1"><b>What the model can’t say yet.</b> Scored without training on these brands, it did no better than predicting no change.</p>
+<p class="small" style="flex:1"><b>Evaluation.</b> Rolling Trends fits, 3 cases per brand. No aggregate gain over zero growth. Separate multimodal comparison uses fixed training.</p>
 </div>
 <p class="pg"></p>
 </section>
 </div></div>
-<div class="notes"><b>12 · newbrands</b> — We also scored four brands Lane Crawford does not carry, each matched to a brand it does. The model never trained on them. On the May to July backtest it did no better than simply predicting no change, so we do not claim it can pick new brands yet. What the data does show is that Owala and BAGGU are searched more than a year ago, while Stanley is flat. That makes them candidates for a buyer’s scouting list, to be judged on range fit and terms.</div>
+<div class="notes"><b>12 · newbrands</b> — We also scored four curated candidate brands that never entered training. This table uses rolling Trends fits with 420, 450 and 480 portfolio training rows across May, June and July. The separate multimodal comparison fixes training at 420 rows. Neither comparison demonstrates an aggregate gain over zero growth on these 12 cases. Owala and BAGGU's normalized search readings are above last year, while Stanley is near flat. These observations can inform scouting discussions, but a trial decision still requires range fit, supplier terms and local evidence.</div>
 <div class="frame"><div class="stage"><section id="limits">
 <p class="eye">06 · Limits</p>
 <h2>What this cannot tell a buyer yet</h2>
 <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:24px; margin-top:36px">
 <div class="card rise" style="--i:0"><h3>Search is not sales</h3><p class="small">No Lane Crawford sell-through was available to test against.</p></div>
-<div class="card rise" style="--i:1"><h3>Worldwide, not Hong Kong</h3><p class="small">Only 7 of 30 brands have enough Hong Kong search volume.</p></div>
-<div class="card rise" style="--i:2"><h3>Three test months</h3><p class="small">May–July 2026 has little holiday seasonality.</p></div>
+<div class="card rise" style="--i:1"><h3>Accepted Worldwide scope</h3><p class="small">Purposive portfolio. HK has 1,084 zero months out of 1,800; transfer unvalidated.</p></div>
+<div class="card rise" style="--i:2"><h3>Three test months</h3><p class="small">May–July origins share June–October outcomes. Holiday performance is unvalidated.</p></div>
 <div class="card rise" style="--i:3"><h3>Official accounts only</h3><p class="small">What brands post, not what customers post about them.</p></div>
-<div class="card rise" style="--i:4"><h3>Relative search scale</h3><p class="small">Each brand is compared with its own past, not with other brands.</p></div>
+<div class="card rise" style="--i:4"><h3>Relative search scale</h3><p class="small">Full-window scaling reflects later peaks. Changes are not absolute popularity.</p></div>
 <div class="card rise" style="--i:5"><h3>Choices after results</h3><p class="small">Two-axis reading, seasonal flag and keyword rule are labelled post-hoc.</p></div>
 </div>
 <div class="spacer"></div>
-<p style="font-size:36px; line-height:1.3; color:var(--ink); max-width:1600px"><b>Next step:</b> test the forecast against Lane Crawford’s sell-through by brand, so the outcome becomes sales, not search.</p>
+<p style="font-size:36px; line-height:1.3; color:var(--ink); max-width:1600px"><b>Decision boundary:</b> use local sell-through, inventory and lead times before acting. This project does not validate purchasing outcomes.</p>
 <p class="pg"></p>
 </section>
 </div></div>
-<div class="notes"><b>13 · limits</b> — Our limits, briefly. We forecast search, not sales. Our data is worldwide, because only seven brands have enough Hong Kong search volume. The test covers three summer months. We only used official accounts. Each brand’s search is relative to its own past. And a few presentation choices were made after we saw the test results, which we label in the repository. The most valuable next step would be to test the forecast against Lane Crawford’s own sell-through data.</div>
+<div class="notes"><b>13 · limits</b> — The accepted scope is Worldwide with purposive brands. HK data are sparse, and cross-region correlation does not establish transfer. Official posts do not represent consumer conversations. The three adjacent test origins have overlapping June-to-October outcomes, so they do not validate the holiday quarter. Full-window normalization can reflect later peaks in historical data, despite correct downstream splits. The index and other post-hoc choices remain exploratory. Sales and buying-policy utility were not tested. Our contribution is an evaluated search prototype with explicit limits.</div>
 <div class="frame"><div class="stage"><section id="close" class="night">
 <p class="eye">Conclusion</p>
 <div class="spacer"></div>
-<p class="quote rise" style="color:var(--night-ink)">Read buzz with direction.</p>
+<p class="quote rise" style="color:var(--night-ink)">Use the evidence within its limits.</p>
 <div class="col rise" style="--i:1; margin-top:48px; gap:20px; max-width:1300px">
-<p style="color:var(--night-body)">Public search history forecasts the next three months; official Instagram content does not add to it.</p>
-<p style="color:var(--night-body)">Current momentum alone ranked brands the wrong way, so buyers should avoid deep reorders at the peak.</p>
-<p style="color:var(--night-body)">The watchlist and dashboard turn this into a monthly routine for about US$2 of data.</p>
+<p style="color:var(--night-body)">On this test, the image representations showed no demonstrated gain over matched Trends Ridge.</p>
+<p style="color:var(--night-body)">The composite did not validate as a future-growth ranking. Watchlist actions require local business evidence.</p>
+<p style="color:var(--night-body)">Static monitoring prototype. Estimated incremental scraping: US$1–2/month, excluding plan, compute and staff costs.</p>
 </div>
 <div class="spacer"></div>
 <p class="small" style="color:var(--night-body)">Code, data and dashboard: github.com/iwanttosleeeep/lane-crawford-brand-momentum · Thank you</p>
 </section>
 </div></div>
-<div class="notes"><b>14 · close</b> — To conclude: public search history does forecast where a brand is heading over the next three months, but official Instagram content did not add to that forecast. Current momentum on its own ranked brands the wrong way, so buyers should read buzz together with direction and avoid deep reorders at the peak. Our watchlist and dashboard make that a monthly routine that costs a couple of dollars in data. Thank you, and we are happy to take questions.</div>
+<div class="notes"><b>14 · close</b> — The tested image representations showed no demonstrated improvement over matched Trends Ridge. The exploratory composite did not validate as a positive future-growth ranking. We retain those negative findings and present the watchlist as a tool for buyer review, conditional on local sales and inventory evidence. The snapshot is not an automated buying service. Estimated incremental scraping usage is about one to two US dollars per month, excluding subscription, compute and staff costs. Thank you; we are happy to take questions.</div>
 <script>function fit(){document.querySelectorAll('.frame').forEach(f=>{f.querySelector('.stage').style.transform='scale('+f.clientWidth/1920+')'})}addEventListener('resize',fit);fit();</script>
 </body></html>

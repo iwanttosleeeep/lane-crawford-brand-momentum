@@ -12,3 +12,7 @@ This follow-up checks the submitted changes; it is not a fresh model run or a si
 | Chronos transcription (D→B observation) | Model README May Spearman corrected from 0.176 to 0.175, matching the benchmark CSV and original value 0.1746384872. | Resolved |
 
 The submitted figure and plotting code are preserved; no prediction, metric CSV, model fit, data, or original reviewer evidence is changed. The final presentation should use the corrected figure if a scatter is included. The separate B-02 presentation wording follow-up remains.
+
+## 3 December audit follow-up
+
+The approved presentation, dashboard and business wording corrections are recorded in [AUDIT_RESOLUTION.md](../AUDIT_RESOLUTION.md). This follow-up preserves the original review and response as historical evidence; it changes no frozen numerical results and does not claim a new independent inference review. The owner approved release on 3 December; the release PR records merge and deployment verification.

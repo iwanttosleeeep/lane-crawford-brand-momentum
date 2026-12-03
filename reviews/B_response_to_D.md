@@ -13,3 +13,7 @@ The original reviewer report is retained unchanged. The following are checks of 
 | B-05 | [Step 1 report](../outputs/trends/trends_step1_report.md): qualifies November peer comparison and notes earlier Louis Poulsen surge | Resolved (optional finding addressed) |
 
 The root README conflict is resolved using the newer main-branch review allocation and statuses, with B's resolution recorded. All seven Trends documentation changes are preserved as submitted. No numerical outputs, code, split, targets, data, or original independent review evidence are changed. No model was rerun. The presentation note about Chronos is a separate owner action; the reported point-estimate advantage is not established as a statistically clear difference.
+
+## 3 December audit follow-up
+
+The approved presentation, dashboard and business wording corrections are recorded in [AUDIT_RESOLUTION.md](../AUDIT_RESOLUTION.md). This follow-up preserves the original review and response as historical evidence; it changes no frozen numerical results and does not claim a new independent inference review. The owner approved release on 3 December; the release PR records merge and deployment verification.

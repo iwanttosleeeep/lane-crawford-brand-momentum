@@ -1,12 +1,12 @@
 <section id="checks">
 <p class="eye">03 · Method</p>
-<h2>Every model output was checked first</h2>
+<h2>Checks revealed limits in the signals</h2>
 <div style="display:grid; grid-template-columns:1fr 1fr; gap:32px; margin-top:40px">
-<div class="card rise" style="--i:0"><p class="lab">Caption topics, 8 classes</p><p class="big">50%</p><p class="small">agreement with an independent review of 50 posts. Not used.</p></div>
-<div class="card rise" style="--i:1"><p class="lab">“Announces something new?”, 55 posts</p><p class="big">0.70 → 0.77</p><p class="small">Precision: language model failed our preset 0.75 bar; a keyword rule passed. Two reviewers agreed (κ 0.78).</p></div>
+<div class="card rise" style="--i:0"><p class="lab">Caption topics, 8 classes</p><p class="big">50%</p><p class="small">agreement with an LLM reference on 50 posts. Topic signal dropped.</p></div>
+<div class="card rise" style="--i:1"><p class="lab">“Announces something new?”, 55 posts</p><p class="big">0.70 → 0.77</p><p class="small">Qwen / keyword precision against LLM consensus. Keyword 95% interval: 0.50–0.92. Two LLM reviewers agreed on 55/60 (κ 0.78).</p></div>
 <div class="card rise" style="--i:2"><p class="lab">Google Trends topic data</p><p class="big">3 brands</p><p class="small">Sudden shifts (Aesop, Artemide, Jo Malone) not seen in plain-name searches. Flagged, not acted on.</p></div>
-<div class="card rise" style="--i:3"><p class="lab">Chronos 80% intervals</p><p class="big">49%</p><p class="small">of test outcomes fell inside. Used only to rank brands by uncertainty.</p></div>
+<div class="card rise" style="--i:3"><p class="lab">Chronos 80% intervals</p><p class="big">49%</p><p class="small">of test outcomes fell inside. Width is an exploratory caution, not calibrated Ridge uncertainty.</p></div>
 </div>
 <p class="pg"></p>
-<aside>We treated every model and data source as something to check. Topic classification of captions agreed with an independent review only half the time, so we dropped it. For a simpler yes-or-no question, the language model missed our preset precision bar while a transparent keyword rule passed it. Three Google Trends topic series showed sudden shifts that plain searches for the brand name do not show, so we flag those brands. And Chronos intervals were too narrow, so we only use them to rank uncertainty.</aside>
+<aside>The caption topic classifier agreed with an LLM reference on 25 of 50 posts, so we dropped it. For announcements, two LLM reviewers agreed on 55 of 60 posts. On those consensus cases, Qwen precision was 0.70 and the keyword rule 0.77. The rule passes the 0.75 gate only by point estimate: its interval is about 0.50 to 0.92. This is not human ground truth. We flag three unconfirmed topic shifts. Chronos nominal 80 percent intervals covered only 49 percent of test outcomes, so their widths provide exploratory warnings, not calibrated Ridge confidence.</aside>
 </section>

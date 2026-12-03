@@ -2,7 +2,7 @@
 <p class="eye">03 · Method</p>
 <h2>One pipeline from public data to a buyer’s watchlist</h2>
 <div class="flow" style="margin-top:96px">
-<div class="step rise" style="--i:0"><h3>Collect</h3><p class="sl">Instagram posts (Apify) and Google Trends, monthly</p></div>
+<div class="step rise" style="--i:0"><h3>Collect</h3><p class="sl">Collected Instagram posts and monthly Google Trends</p></div>
 <div class="arrow"><x-shape kind="arrow-right"></x-shape></div>
 <div class="step rise" style="--i:1"><h3>Extract</h3><p class="sl">CLIP, YOLO and OCR on images; language models on captions</p></div>
 <div class="arrow"><x-shape kind="arrow-right"></x-shape></div>
@@ -10,10 +10,10 @@
 <div class="arrow"><x-shape kind="arrow-right"></x-shape></div>
 <div class="step rise" style="--i:3"><h3>Forecast</h3><p class="sl">Ridge and Chronos predict the next three months of search</p></div>
 <div class="arrow"><x-shape kind="arrow-right"></x-shape></div>
-<div class="step rise" style="--i:4"><h3>Decide</h3><p class="sl">Momentum index, watchlist groups and a live dashboard</p></div>
+<div class="step rise" style="--i:4"><h3>Review</h3><p class="sl">Exploratory index, watchlist and static dashboard</p></div>
 </div>
 <div class="spacer"></div>
-<p class="small" style="max-width:1400px">Five members, one shared repository: each stage has its own scripts, frozen outputs and an independent review by another member in a fresh AI session.</p>
+<p class="small" style="max-width:1400px">Five members, frozen outputs and cross-reviews. D’s review of B reused D’s OCR session without B’s implementation chat; not every review used a fresh session.</p>
 <p class="pg"></p>
-<aside>Here is the whole pipeline. We collect posts and search data monthly, extract information with pretrained models, aggregate it to brand-month features over the last three months, forecast the next three months of search, and turn the result into a watchlist and a dashboard. Each stage was owned by one member and reviewed by another in a fresh AI session, as the course requires.</aside>
+<aside>The pipeline starts with collected official posts and search history. Pretrained models describe content, which we aggregate by brand and month. Ridge forecasts the next three months of search, and the dashboard displays those forecasts with descriptive context. Members reviewed each other's work against committed evidence. D's review of B reused D's OCR session without B's implementation conversation, so we do not claim every review used a fresh session.</aside>
 </section>

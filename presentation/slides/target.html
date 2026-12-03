@@ -1,6 +1,6 @@
 <section id="target">
 <p class="eye">03 · Method</p>
-<h2>We predict the next three months of search, tested on months the model never saw</h2>
+<h2>Forecasting the next three months of search</h2>
 <div class="card rise" style="--i:0; margin-top:56px; flex:none">
 <p class="lab">Target for brand b at month t</p>
 <p style="font-size:38px; color:var(--ink)">growth = log(1 + mean search in t+1 … t+3) − log(1 + mean search in t−2 … t)</p>
@@ -10,12 +10,12 @@
 <div class="seg purge" style="width:175px"><p>Gap · 2</p></div>
 <div class="seg test" style="width:263px"><p><b>Test</b> · 90 rows</p></div>
 </div>
-<p class="small rise" style="--i:2; margin-top:16px">Split by time, about 82/18. The two-month gap keeps every training label inside months known before the first test origin (May 2026).</p>
+<p class="small rise" style="--i:2; margin-top:16px">Split by origin, about 82/18. At end-May, training outcomes through May are known. The first test outcome window is June–August. Source-vintage limits remain.</p>
 <div class="spacer"></div>
 <div class="row rise" style="--i:3; gap:32px">
 <p class="small" style="flex:1"><b>Baselines</b><br>No change · growth continuation · Ridge on Trends history</p>
 <p class="small" style="flex:1"><b>Metrics</b><br>Mean absolute error · Spearman rank correlation per month · brand-bootstrap 95% intervals</p>
 </div>
 <p class="pg"></p>
-<aside>Our target is log growth in Google Trends: the next three months against the last three. We split by time. Fourteen monthly origins train the model, two are left out as a gap so no training label overlaps the test period, and three origins, May to July 2026, are the locked test: 90 brand-months, about an 82 to 18 split. Every model is scored once on that same test set, against three baselines, with mean absolute error and rank correlation, and with bootstrap intervals over brands.</aside>
+<aside>Our target compares the log of one plus mean search in the next three months with the last three. Forecasts are made at month end. February training labels end in May, so they are available for the end-May forecast, whose outcomes are June to August. March and April origins are purged. We evaluate the core models on the same 90 May-to-July test origins, with MAE and rank correlation. Training-only preprocessing and purged validation protect downstream timing, although retrospectively normalized source data remain a limitation.</aside>
 </section>

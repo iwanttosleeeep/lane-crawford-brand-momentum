@@ -1,7 +1,7 @@
 <section id="results">
 <p class="eye">04 · Results</p>
-<h2>Images did not improve the forecast</h2>
-<p class="small" style="margin-top:16px">Mean absolute error on the locked test, 90 brand-months. Shorter is better.</p>
+<h2>No demonstrated gain from tested image features</h2>
+<p class="small" style="margin-top:16px">MAE on the same 90 test rows. Full-history Ridge and Chronos use longer histories. Shorter is better.</p>
 <div class="col" style="margin-top:40px; gap:8px">
 <div class="bar-row grow" style="--i:0"><p class="bl">Ridge, Trends only, full history</p><div class="track"><div class="bar trends" style="width:745px"></div></div><p class="bv">0.189</p></div>
 <div class="bar-row grow" style="--i:1"><p class="bl">Chronos, pretrained, no training</p><div class="track"><div class="bar trends" style="width:757px"></div></div><p class="bv">0.192</p></div>
@@ -15,7 +15,7 @@
 <div class="bar-row grow" style="--i:9"><p class="bl">Images only</p><div class="track"><div class="bar img" style="width:974px"></div></div><p class="bv">0.247</p></div>
 </div>
 <div class="spacer"></div>
-<p class="small" style="max-width:1664px; font-size:26px"><b style="color:var(--reb)">Blue</b> Trends only · <b style="color:var(--peak)">Orange</b> + image features · CLIP +0.001 (interval includes 0) · YOLO +0.036 (excludes 0)</p>
+<p class="small" style="max-width:1664px; font-size:26px">CLIP difference +0.001 (interval includes 0). CLIP+YOLO +0.036 (just excludes 0). Chronos vs matched Ridge and matched Ridge vs zero growth: MAE differences uncertain.</p>
 <p class="pg"></p>
-<aside>This is the main result. Every model was scored on the same 90 test rows. The best forecasts use Trends history alone: Ridge with the full history, and Chronos with no training at all. Adding CLIP embeddings to the Trends model changed nothing, with an interval that includes zero. Adding YOLO object counts made it significantly worse, and images alone were worse than predicting the average. Official brand images reflect each brand’s marketing calendar, not consumer demand, and with 420 training rows the hundreds of image dimensions mostly add noise.</aside>
+<aside>Every bar uses the same 90 test rows. Longer-history Ridge and Chronos have lower point errors than matched Ridge, but only the longer-history Ridge difference excludes zero in the brand bootstrap. Chronos versus matched Ridge and matched Ridge versus zero growth remain uncertain on MAE. CLIP changed error by about plus 0.001, with an interval spanning zero: no demonstrated gain, not proof of equivalence. Adding YOLO was worse, although its lower interval bound is near zero. These findings concern the tested representations and sample. They do not show that all Instagram information is useless or establish why the image features failed.</aside>
 </section>
