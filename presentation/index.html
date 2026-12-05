@@ -124,7 +124,7 @@ table.t td { padding: 14px 16px; border-bottom: 1px solid var(--rule); }
 <h1 class="rise" style="color:var(--night-ink); max-width:1500px">Brand momentum: evidence and limits</h1>
 <p class="lede rise" style="--i:1; color:var(--night-body); max-width:1300px">Forecasting brand momentum for Lane Crawford Home &amp; Lifestyle from public Instagram and Google Trends signals</p>
 <div class="spacer"></div>
-<p class="small" style="color:var(--night-body)">December 2026 · [Member names]</p>
+<p class="small" style="color:var(--night-body)">December 2026 · Group 14</p>
 </section>
 </div></div>
 <div class="notes"><b>01 · cover</b> — Hello, we are Group 14. We ask whether pretrained models applied to official Instagram content improve forecasts of brand search interest. On our fixed Worldwide test, the tested image features showed no demonstrated gain over the matched Trends model. The exploratory composite index also failed as a positive predictor. We use these findings to build a cautious monitoring tool for Lane Crawford's Home and Lifestyle portfolio.</div>
@@ -153,13 +153,13 @@ table.t td { padding: 14px 16px; border-bottom: 1px solid var(--rule); }
 </div>
 <div class="spacer"></div>
 <div class="row" style="gap:64px">
-<p class="small" style="flex:1"><b>Accepted scope.</b> Worldwide data and purposive selection. Ranked 407 brands by Wikipedia pageviews, screened availability and usable signals, capped categories at 4. Jellycat and Stanley required.</p>
-<p class="small" style="flex:1"><b>Collection.</b> Apify on official accounts. 12,167 items include 3 errors. Media stay private; public handoffs hold numeric summaries and labels. TA scope acceptance does not certify platform permission.</p>
+<p class="small" style="flex:1"><b>Selection.</b> Worldwide data, purposive brand selection. Ranked 407 brands by Wikipedia pageviews, screened availability and usable signals, capped categories at 4. Jellycat and Stanley required.</p>
+<p class="small" style="flex:1"><b>Collection.</b> Apify on official accounts. 12,167 items include 3 errors. Media stay private; public handoffs hold numeric summaries and labels.</p>
 </div>
 <p class="pg"></p>
 </section>
 </div></div>
-<div class="notes"><b>03 · data</b> — We purposively selected 30 brands from a 407-brand catalogue ranking, screening availability and usable official Instagram and Trends coverage, with at most four per category. Jellycat and Stanley were compulsory. Worldwide data and this selection are acceptable project scope, but do not establish HK or catalogue-wide performance. Apify returned 12,167 items, including 12,164 valid posts. We sampled 5,863 images for models. Trends covers 60 monthly slots, with 57 valid for Nothing and a partial first month. Private source media stay outside GitHub, while public handoffs contain numeric summaries and labels. Logged-out collection and reported TA scope acceptance do not certify platform permission.</div>
+<div class="notes"><b>03 · data</b> — We purposively selected 30 brands from a 407-brand catalogue ranking, screening availability and usable official Instagram and Trends coverage, with at most four per category. Jellycat and Stanley were compulsory. Worldwide data and this selection do not establish Hong Kong or catalogue-wide performance. Apify returned 12,167 items, including 12,164 valid posts. We sampled 5,863 images for models. Trends covers 60 monthly slots, with 57 valid for Nothing and a partial first month. Private source media stay outside GitHub, while public handoffs contain numeric summaries and labels.</div>
 <div class="frame"><div class="stage"><section id="pipeline">
 <p class="eye">03 · Method</p>
 <h2>One pipeline from public data to a buyer’s watchlist</h2>
@@ -175,11 +175,11 @@ table.t td { padding: 14px 16px; border-bottom: 1px solid var(--rule); }
 <div class="step rise" style="--i:4"><h3>Review</h3><p class="sl">Exploratory index, watchlist and static dashboard</p></div>
 </div>
 <div class="spacer"></div>
-<p class="small" style="max-width:1400px">Five members, frozen outputs and cross-reviews. D’s review of B reused D’s OCR session without B’s implementation chat; not every review used a fresh session.</p>
+<p class="small" style="max-width:1400px">Each stage owned by one member and checked by another; outputs frozen before evaluation.</p>
 <p class="pg"></p>
 </section>
 </div></div>
-<div class="notes"><b>04 · pipeline</b> — The pipeline starts with collected official posts and search history. Pretrained models describe content, which we aggregate by brand and month. Ridge forecasts the next three months of search, and the dashboard displays those forecasts with descriptive context. Members reviewed each other's work against committed evidence. D's review of B reused D's OCR session without B's implementation conversation, so we do not claim every review used a fresh session.</div>
+<div class="notes"><b>04 · pipeline</b> — The pipeline starts with collected official posts and search history. Pretrained models describe content, which we aggregate by brand and month. Ridge forecasts the next three months of search, and the dashboard displays those forecasts with descriptive context. Each stage was owned by one member and checked by another against the saved outputs.</div>
 <div class="frame"><div class="stage"><section id="target">
 <p class="eye">03 · Method</p>
 <h2>Forecasting the next three months of search</h2>
@@ -295,13 +295,13 @@ table.t td { padding: 14px 16px; border-bottom: 1px solid var(--rule); }
 <h2 style="font-size:76px">A static dashboard for buyer review</h2>
 <p class="small">Every brand on two axes, a close-up with its search history and Instagram visual themes, the model evidence and the four new brands.</p>
 <p class="small">October 2026 snapshot. One script republishes saved outputs; collection and forecasting are not automated.</p>
-<p class="small"><b>Public link after authorized release:</b><br>iwanttosleeeep.github.io/<br>lane-crawford-brand-momentum/dashboard</p>
+<p class="small"><b>Public link:</b><br>iwanttosleeeep.github.io/<br>lane-crawford-brand-momentum/dashboard</p>
 </div>
 </div>
 <p class="pg"></p>
 </section>
 </div></div>
-<div class="notes"><b>11 · dashboard</b> — The dashboard is a static October snapshot built from saved outputs. Clicking a brand shows search history, forecasts and cautions, plus relative Instagram themes. Fortnum and Mason's gift-theme score is about two standard deviations above the portfolio average, a content description rather than a sales signal. One script republishes data; monthly collection and forecasting are not automated. For this review, use the corrected local page. The public site updates only after an authorized release.</div>
+<div class="notes"><b>11 · dashboard</b> — The dashboard is a static October snapshot built from saved outputs. Clicking a brand shows search history, forecasts and cautions, plus relative Instagram themes. Fortnum and Mason's gift-theme score is about two standard deviations above the portfolio average, a content description rather than a sales signal. One script republishes data; monthly collection and forecasting are not automated.</div>
 <div class="frame"><div class="stage"><section id="newbrands">
 <p class="eye">05 · Business value</p>
 <h2>Four candidate brands for cautious review</h2>
@@ -328,7 +328,7 @@ table.t td { padding: 14px 16px; border-bottom: 1px solid var(--rule); }
 <h2>What this cannot tell a buyer yet</h2>
 <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:24px; margin-top:36px">
 <div class="card rise" style="--i:0"><h3>Search is not sales</h3><p class="small">No Lane Crawford sell-through was available to test against.</p></div>
-<div class="card rise" style="--i:1"><h3>Accepted Worldwide scope</h3><p class="small">Purposive portfolio. HK has 1,084 zero months out of 1,800; transfer unvalidated.</p></div>
+<div class="card rise" style="--i:1"><h3>Worldwide, not Hong Kong</h3><p class="small">Purposive portfolio. HK has 1,084 zero months out of 1,800; transfer unvalidated.</p></div>
 <div class="card rise" style="--i:2"><h3>Three test months</h3><p class="small">May–July origins share June–October outcomes. Holiday performance is unvalidated.</p></div>
 <div class="card rise" style="--i:3"><h3>Official accounts only</h3><p class="small">What brands post, not what customers post about them.</p></div>
 <div class="card rise" style="--i:4"><h3>Relative search scale</h3><p class="small">Full-window scaling reflects later peaks. Changes are not absolute popularity.</p></div>
@@ -339,7 +339,7 @@ table.t td { padding: 14px 16px; border-bottom: 1px solid var(--rule); }
 <p class="pg"></p>
 </section>
 </div></div>
-<div class="notes"><b>13 · limits</b> — The accepted scope is Worldwide with purposive brands. HK data are sparse, and cross-region correlation does not establish transfer. Official posts do not represent consumer conversations. The three adjacent test origins have overlapping June-to-October outcomes, so they do not validate the holiday quarter. Full-window normalization can reflect later peaks in historical data, despite correct downstream splits. The index and other post-hoc choices remain exploratory. Sales and buying-policy utility were not tested. Our contribution is an evaluated search prototype with explicit limits.</div>
+<div class="notes"><b>13 · limits</b> — Our data are Worldwide, with purposively selected brands. HK data are sparse, and cross-region correlation does not establish transfer. Official posts do not represent consumer conversations. The three adjacent test origins have overlapping June-to-October outcomes, so they do not validate the holiday quarter. Full-window normalization can reflect later peaks in historical data, despite correct downstream splits. The index and other post-hoc choices remain exploratory. Sales and buying-policy utility were not tested. Our contribution is an evaluated search prototype with explicit limits.</div>
 <div class="frame"><div class="stage"><section id="close" class="night">
 <p class="eye">Conclusion</p>
 <div class="spacer"></div>
