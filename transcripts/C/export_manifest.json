@@ -1,0 +1,64 @@
+{
+  "session_id": "01a1c17a-69ab-7361-8868-8d3722a6551a",
+  "export_cutoff_utc": "2026-12-13T11:48:45.429Z",
+  "source_segments": [
+    {
+      "filename": "rollout-2026-11-10T02-03-08-01a1c17a-69ab-7361-8868-8d3722a6551a.jsonl.zst",
+      "bytes": 3022121,
+      "sha256": "9ce5667554b77d4f9652c86ff7449f1a985c6accc7ac0918a92d4fcc87e60071"
+    },
+    {
+      "filename": "rollout-2026-11-11T02-14-36-01a1c17a-69ab-7361-8868-8d3722a6551a_01a1c6ab-4799-7152-a30f-9b5ca159cec3.jsonl.zst",
+      "bytes": 14673053,
+      "sha256": "9bf525f70722728e7b4717971c636c66bf2d237220d59d86cdfdc020a26b66ee"
+    },
+    {
+      "filename": "rollout-2026-12-02T02-28-47-01a1c17a-69ab-7361-8868-8d3722a6551a_01a232dd-d278-7b52-9464-91a35fa8e8c5.jsonl",
+      "bytes": 6108379,
+      "sha256": "1348744507abd559ce91b16ad6dc8668190dd4a1b88c5b75ad6079a957f2ad04"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "C_session_transcript.md",
+      "messages": 71,
+      "roles": {
+        "user": 16,
+        "assistant": 55
+      },
+      "bytes": 44844,
+      "sha256": "d4195ed01b09d7ad798df289195fa458d49b8cbcbfc42f593ee9a7c265cd07bb"
+    },
+    {
+      "path": "full_session_transcript.md",
+      "messages": 194,
+      "roles": {
+        "user": 51,
+        "assistant": 143
+      },
+      "bytes": 93345,
+      "sha256": "0b007605a87fa4e426faf350ac6ecae67a07385e8cb6a65952cc8434bf95d58d"
+    }
+  ],
+  "redaction_counts": {
+    "local_home": 41,
+    "wechat_id": 6,
+    "email": 0,
+    "github_token": 0,
+    "openai_token": 0,
+    "url_credential": 0,
+    "secret_query": 0
+  },
+  "excluded": [
+    "system/developer instructions",
+    "internal reasoning",
+    "tool calls/results",
+    "ambient environment/application context",
+    "image binaries"
+  ],
+  "limitations": [
+    "The export ends at the recorded cutoff before the upload completes.",
+    "Attachments are represented only by any existing textual references; no image binaries are published.",
+    "This transcript records historical claims, not new independent certification of those claims."
+  ]
+}
