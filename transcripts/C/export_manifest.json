@@ -1,6 +1,6 @@
 {
   "session_id": "01a1c17a-69ab-7361-8868-8d3722a6551a",
-  "export_cutoff_utc": "2026-12-13T11:48:45.429Z",
+  "export_cutoff_utc": "2026-12-13T12:12:53.008Z",
   "source_segments": [
     {
       "filename": "rollout-2026-11-10T02-03-08-01a1c17a-69ab-7361-8868-8d3722a6551a.jsonl.zst",
@@ -14,30 +14,30 @@
     },
     {
       "filename": "rollout-2026-12-02T02-28-47-01a1c17a-69ab-7361-8868-8d3722a6551a_01a232dd-d278-7b52-9464-91a35fa8e8c5.jsonl",
-      "bytes": 6108379,
-      "sha256": "1348744507abd559ce91b16ad6dc8668190dd4a1b88c5b75ad6079a957f2ad04"
+      "bytes": 6401621,
+      "sha256": "ed171043e3b6729e55f82ccdaa730bff54d2e0bd501b434799768365dfce9ca9"
     }
   ],
   "outputs": [
     {
       "path": "C_session_transcript.md",
-      "messages": 71,
+      "messages": 77,
       "roles": {
-        "user": 16,
-        "assistant": 55
+        "user": 17,
+        "assistant": 60
       },
-      "bytes": 44844,
-      "sha256": "d4195ed01b09d7ad798df289195fa458d49b8cbcbfc42f593ee9a7c265cd07bb"
+      "bytes": 46654,
+      "sha256": "5ae381359e720518d7de3935bc08a36f7dca8b2ad9c2417beca61d58ad7febe5"
     },
     {
       "path": "full_session_transcript.md",
-      "messages": 194,
+      "messages": 200,
       "roles": {
-        "user": 51,
-        "assistant": 143
+        "user": 52,
+        "assistant": 148
       },
-      "bytes": 93345,
-      "sha256": "0b007605a87fa4e426faf350ac6ecae67a07385e8cb6a65952cc8434bf95d58d"
+      "bytes": 95155,
+      "sha256": "ada228e991578789d3e5c1c24f29cfe94a5fb16c86d3a0526545969bf165146c"
     }
   ],
   "redaction_counts": {
@@ -60,5 +60,69 @@
     "The export ends at the recorded cutoff before the upload completes.",
     "Attachments are represented only by any existing textual references; no image binaries are published.",
     "This transcript records historical claims, not new independent certification of those claims."
-  ]
+  ],
+  "complete_export": {
+    "message_count": 77,
+    "execution_activity_count": 230,
+    "activity_types": {
+      "CommandExecution": 141,
+      "Extension": 10,
+      "McpToolCall": 25,
+      "FileChange": 32,
+      "ImageView": 2,
+      "SubAgentActivity": 20
+    },
+    "execution_scope_utc": [
+      "2026-11-26T10:56:53.600Z",
+      "2026-12-13T00:00:00Z"
+    ],
+    "parts": 5,
+    "redactions": {
+      "local_home": 387,
+      "wechat_id": 0,
+      "email": 7,
+      "github_token": 0,
+      "openai_token": 0,
+      "url_credential": 0,
+      "secret_query": 0
+    },
+    "outputs": [
+      {
+        "path": "C_complete_session_transcript.md",
+        "bytes": 1304942,
+        "sha256": "d3f3af4ecbf96980e4275cb6185d8d113b600c407ef003887413a769837966d0"
+      },
+      {
+        "path": "complete_parts/part_01.md",
+        "bytes": 271553,
+        "sha256": "6bc7397495df18a246cc2f5a90af4b2d2325a7b62e8969f7f2d73d8e0877aa49"
+      },
+      {
+        "path": "complete_parts/part_02.md",
+        "bytes": 274549,
+        "sha256": "94d6a5dab102ad5580e7347e12efcaa744ad9ea68e5a7a8fb0fb338137fb4f50"
+      },
+      {
+        "path": "complete_parts/part_03.md",
+        "bytes": 278832,
+        "sha256": "123caf13bbfefd085bd8eaeb8f5a80b9f56ca1bde933374187d1a30670840b21"
+      },
+      {
+        "path": "complete_parts/part_04.md",
+        "bytes": 225945,
+        "sha256": "50c997deb34dd9ce2dc73b08cfe35c3396d9aaa6e7bdff94c5208ce01e123064"
+      },
+      {
+        "path": "complete_parts/part_05.md",
+        "bytes": 252959,
+        "sha256": "7066c35fc4813a9ef7bbc33eaf03019f17a92a638f3954b008d121204c334b36"
+      }
+    ],
+    "limitations": [
+      "No system/developer prompts, internal reasoning, credentials or binary media.",
+      "Session-export administration tool logs from 13 December are excluded; their visible user/assistant messages remain.",
+      "Tool output truncation in the source remains; no missing output is invented.",
+      "Independent subagent activity/results are from this main session, not full child-session transcripts."
+    ]
+  }
 }

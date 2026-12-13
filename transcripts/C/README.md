@@ -1,11 +1,12 @@
-# Member C — conversation record
+# C 部分完整会话归档
 
-Uploaded at Member C's explicit request for teammate sharing/submission on 13 December 2026.
+## 请优先阅读
 
-- [C project transcript](C_session_transcript.md): actual user/assistant messages from the final-project brief on 26 November, including sampling, CLIP/YOLO handoff and D/E/A reviews.
-- [Full current-session transcript](full_session_transcript.md): the same conversation including earlier Jellycat/JULY/Oura collection work. The older portion predates the final-project brief and must not be treated as the final project's approved protocol.
-- [Export manifest](export_manifest.json): source segment hashes, output hashes, message counts, cutoff, exclusions and redaction counts.
+- [C 部分完整对话与执行记录](C_complete_session_transcript.md)：逐条文字对话 + 执行命令/结果 + 文件修改/工具活动，并提供分卷预览。此次补全了第一次导出遗漏的执行过程。
+- [C 部分纯文字对话](C_session_transcript.md)：便于快速阅读，但不含工具执行记录。
+- [整个当前会话的纯文字对话](full_session_transcript.md)：包含更早的 Jellycat/JULY/Oura 工作，不能当作 C 项目协议。
+- [导出清单](export_manifest.json)：各文件 SHA-256、消息/活动数量、范围、安全处理及已知边界。
 
-These are chronological message exports, not summaries. Both preserve historical statements; use the repository's current review resolution records for current findings. They do not substitute for independent reviews. No raw Instagram images, credentials, internal reasoning, system/developer instructions or raw tool logs are included. Local home paths, WeChat identifiers and email addresses are masked.
+完整记录来自实际会话，未用总结替代。保留历史判断，当前结论请以仓库修正记录为准。系统/开发者指令、内部推理、凭据、图片二进制以及本次导出管理工具日志不在公开归档范围；原工具输出若已截断，不伪造其缺失部分。独立复核子会话仅保留本主会话可见的活动与结果。个人本机路径、微信标识及邮箱已脱敏。
 
-The current project README says AI session transcripts are not mandatory final-project submissions. This optional archive is provided because Member C explicitly requested it; no submission requirement or frozen analysis has been changed.
+按 Member C 的明确要求上传分享。当前项目 README 已说明会话记录不是强制交付；本归档不改变该政策或冻结的分析。
