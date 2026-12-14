@@ -2,6 +2,19 @@
 
 Reviewed repository main `cc32b2513919988e4a15041c191b92ec7796d91e`, C PR #26 head `2ec06b05b0b615295b9ca10e7ca13867b58d52a9`, and E PR #27 head `7e7b87a70d24f7b73cc9c5bac3ef3f74b6a65af1`. This is a transcript provenance/readability/privacy check, not another independent model audit. Existing submissions are retained unchanged. Transcript submission remains voluntary under the owner's earlier clarification.
 
+## Follow-up resolution — 14 December 2026
+
+At the owner's request, the current archive now consolidates A/B/C/E under member folders with member/purpose/type filenames and per-member entry points. The original inspection below is historical; its old paths and then-open statuses describe the inspected submissions.
+
+- **B resolved in the current tree:** replaced the raw `docs/sessions/` file with a sanitized JSON derivative and readable Markdown in `transcripts/B/`. Removed 190 reasoning parts, three system records, three compaction records, two synthetic records and 13 idle records. Dropped private location/permission/attachment and accounting fields. Recursive scanning of retained values redacted 286 home-path and six email occurrences; this more complete path count includes escaped Windows paths that the first serialized-text scan missed. Retained 334 tool parts, including all four errors, without changing their statuses. Original source digest, omissions and derivative digests are recorded. No past Git history was rewritten.
+- **C navigation/scope resolved:** imported the exact reviewed PR files, renamed them by purpose, updated only navigation outside recorded bodies and added a manifest that explicitly separates text-only from execution-inclusive scopes. Further recursive scanning found escaped Windows user-path remnants in the execution export; these are now redacted and counted per file. Historical statements/states are retained; current and upstream digests remain separately available.
+- **E classification retained:** renamed its supplied work record and preserved its bytes. Added an entry point and provenance manifest; did not fabricate a raw session or missing dates. Curated provenance remains a limitation, not a model error.
+- **A naming aligned:** renamed its manifest to `A_export_manifest.json`; conversation records retain their prior bytes; one residual escaped Windows user path in an execution ledger is additionally redacted. All members now have matching README/manifest entry points. Shared archive index explains the different record types.
+
+Only transcript archive files and the old `docs/sessions/` raw-file removal/navigation notice are included. Analytical artifacts, models, presentation materials and dashboard values are unchanged. C/E source PRs remain historical submission references; the consolidated #29 layout should be used to avoid duplicate merges.
+
+## Initial inspection (before this follow-up)
+
 ## Assessment
 
 | Member / location | Evidence inspected | Assessment |

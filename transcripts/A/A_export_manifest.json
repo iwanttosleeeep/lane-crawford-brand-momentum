@@ -71,8 +71,8 @@
         },
         {
           "path": "A_audit_and_release_execution_ledger.jsonl",
-          "bytes": 275222,
-          "sha256": "31737d6517102e768e19c2076ecaa4bf4528aae20930525414f22951d3342840"
+          "bytes": 275210,
+          "sha256": "d3238436f469b08c296bec360e3073a79f7867593c3b3e67acb72ad5bb08f561"
         }
       ]
     },
@@ -170,5 +170,17 @@
     "The live session is exported only before the cutoff, excluding current upload administration.",
     "Historical results, errors and outdated wording remain historical; current repository outputs and audit resolutions are authoritative."
   ],
-  "formatting": "Markdown trailing whitespace and final blank lines normalized; message prose otherwise retained apart from stated redactions."
+  "formatting": "Markdown trailing whitespace and final blank lines normalized; message prose otherwise retained apart from stated redactions.",
+  "organization_privacy_followup": {
+    "date": "2026-12-14",
+    "note": "Recursive escaped-Windows-path screening found additional user paths in execution text. Source digests are retained; current output digests reflect these additional redactions.",
+    "changed_files": [
+      {
+        "path": "A_audit_and_release_execution_ledger.jsonl",
+        "redactions": {
+          "home_path": 1
+        }
+      }
+    ]
+  }
 }

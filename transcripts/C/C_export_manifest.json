@@ -1,0 +1,262 @@
+{
+  "member": "C",
+  "source_pr": 26,
+  "source_commit": "2ec06b05b0b615295b9ca10e7ca13867b58d52a9",
+  "organization_date": "2026-12-14",
+  "edits": "Renamed files, updated navigation links and redacted residual escaped Windows user paths. Historical statements, execution states and truncation are retained.",
+  "scope_note": "upstream_export_manifest.outputs and excluded describe the text-only exports; upstream_export_manifest.complete_export describes the execution-inclusive export.",
+  "renamed_files": [
+    {
+      "upstream_path": "C_complete_session_transcript.md",
+      "path": "C_image_features_and_reviews_transcript.md",
+      "upstream_sha256": "d3f3af4ecbf96980e4275cb6185d8d113b600c407ef003887413a769837966d0"
+    },
+    {
+      "upstream_path": "C_session_transcript.md",
+      "path": "C_image_features_and_reviews_conversation.md",
+      "upstream_sha256": "5ae381359e720518d7de3935bc08a36f7dca8b2ad9c2417beca61d58ad7febe5"
+    },
+    {
+      "upstream_path": "full_session_transcript.md",
+      "path": "C_earlier_work_and_project_conversation.md",
+      "upstream_sha256": "ada228e991578789d3e5c1c24f29cfe94a5fb16c86d3a0526545969bf165146c"
+    },
+    {
+      "upstream_path": "complete_parts/part_01.md",
+      "path": "parts/C_image_features_and_reviews_part_01.md",
+      "upstream_sha256": "6bc7397495df18a246cc2f5a90af4b2d2325a7b62e8969f7f2d73d8e0877aa49"
+    },
+    {
+      "upstream_path": "complete_parts/part_02.md",
+      "path": "parts/C_image_features_and_reviews_part_02.md",
+      "upstream_sha256": "94d6a5dab102ad5580e7347e12efcaa744ad9ea68e5a7a8fb0fb338137fb4f50"
+    },
+    {
+      "upstream_path": "complete_parts/part_03.md",
+      "path": "parts/C_image_features_and_reviews_part_03.md",
+      "upstream_sha256": "123caf13bbfefd085bd8eaeb8f5a80b9f56ca1bde933374187d1a30670840b21"
+    },
+    {
+      "upstream_path": "complete_parts/part_04.md",
+      "path": "parts/C_image_features_and_reviews_part_04.md",
+      "upstream_sha256": "50c997deb34dd9ce2dc73b08cfe35c3396d9aaa6e7bdff94c5208ce01e123064"
+    },
+    {
+      "upstream_path": "complete_parts/part_05.md",
+      "path": "parts/C_image_features_and_reviews_part_05.md",
+      "upstream_sha256": "7066c35fc4813a9ef7bbc33eaf03019f17a92a638f3954b008d121204c334b36"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "C_image_features_and_reviews_transcript.md",
+      "bytes": 1304824,
+      "sha256": "d0c18b5da599912fe0302c40bdc7afb1f5e6aa7c2bcb46b3e94dd5a61409c3d2"
+    },
+    {
+      "path": "C_image_features_and_reviews_conversation.md",
+      "bytes": 46654,
+      "sha256": "5ae381359e720518d7de3935bc08a36f7dca8b2ad9c2417beca61d58ad7febe5"
+    },
+    {
+      "path": "C_earlier_work_and_project_conversation.md",
+      "bytes": 95155,
+      "sha256": "ada228e991578789d3e5c1c24f29cfe94a5fb16c86d3a0526545969bf165146c"
+    },
+    {
+      "path": "parts/C_image_features_and_reviews_part_01.md",
+      "bytes": 271554,
+      "sha256": "bdb00438c483812902246ff73dae0fe4c058abcff8cfbebf665449f2d8e8db9f"
+    },
+    {
+      "path": "parts/C_image_features_and_reviews_part_02.md",
+      "bytes": 274415,
+      "sha256": "c408c36221a2725f3d3edf98db6326319d6b43d1ea0f1866882c7d9c1c83c953"
+    },
+    {
+      "path": "parts/C_image_features_and_reviews_part_03.md",
+      "bytes": 278812,
+      "sha256": "ea4138da8b6598033a961d2ac644f80e9d86f635fc8a3a2ada58f2f405f99cf3"
+    },
+    {
+      "path": "parts/C_image_features_and_reviews_part_04.md",
+      "bytes": 225940,
+      "sha256": "b51332146750702cbb5587da89be97fd8d008eeed096a2535102e66e726414ed"
+    },
+    {
+      "path": "parts/C_image_features_and_reviews_part_05.md",
+      "bytes": 252949,
+      "sha256": "1e59ddea8cf93c9760c1ed5ccec2a571d841fcf1f548971d737cffcf78f4f1be"
+    }
+  ],
+  "upstream_export_manifest": {
+    "session_id": "01a1c17a-69ab-7361-8868-8d3722a6551a",
+    "export_cutoff_utc": "2026-12-13T12:12:53.008Z",
+    "source_segments": [
+      {
+        "filename": "rollout-2026-11-10T02-03-08-01a1c17a-69ab-7361-8868-8d3722a6551a.jsonl.zst",
+        "bytes": 3022121,
+        "sha256": "9ce5667554b77d4f9652c86ff7449f1a985c6accc7ac0918a92d4fcc87e60071"
+      },
+      {
+        "filename": "rollout-2026-11-11T02-14-36-01a1c17a-69ab-7361-8868-8d3722a6551a_01a1c6ab-4799-7152-a30f-9b5ca159cec3.jsonl.zst",
+        "bytes": 14673053,
+        "sha256": "9bf525f70722728e7b4717971c636c66bf2d237220d59d86cdfdc020a26b66ee"
+      },
+      {
+        "filename": "rollout-2026-12-02T02-28-47-01a1c17a-69ab-7361-8868-8d3722a6551a_01a232dd-d278-7b52-9464-91a35fa8e8c5.jsonl",
+        "bytes": 6401621,
+        "sha256": "ed171043e3b6729e55f82ccdaa730bff54d2e0bd501b434799768365dfce9ca9"
+      }
+    ],
+    "outputs": [
+      {
+        "path": "C_session_transcript.md",
+        "messages": 77,
+        "roles": {
+          "user": 17,
+          "assistant": 60
+        },
+        "bytes": 46654,
+        "sha256": "5ae381359e720518d7de3935bc08a36f7dca8b2ad9c2417beca61d58ad7febe5"
+      },
+      {
+        "path": "full_session_transcript.md",
+        "messages": 200,
+        "roles": {
+          "user": 52,
+          "assistant": 148
+        },
+        "bytes": 95155,
+        "sha256": "ada228e991578789d3e5c1c24f29cfe94a5fb16c86d3a0526545969bf165146c"
+      }
+    ],
+    "redaction_counts": {
+      "local_home": 41,
+      "wechat_id": 6,
+      "email": 0,
+      "github_token": 0,
+      "openai_token": 0,
+      "url_credential": 0,
+      "secret_query": 0
+    },
+    "excluded": [
+      "system/developer instructions",
+      "internal reasoning",
+      "tool calls/results",
+      "ambient environment/application context",
+      "image binaries"
+    ],
+    "limitations": [
+      "The export ends at the recorded cutoff before the upload completes.",
+      "Attachments are represented only by any existing textual references; no image binaries are published.",
+      "This transcript records historical claims, not new independent certification of those claims."
+    ],
+    "complete_export": {
+      "message_count": 77,
+      "execution_activity_count": 230,
+      "activity_types": {
+        "CommandExecution": 141,
+        "Extension": 10,
+        "McpToolCall": 25,
+        "FileChange": 32,
+        "ImageView": 2,
+        "SubAgentActivity": 20
+      },
+      "execution_scope_utc": [
+        "2026-11-26T10:56:53.600Z",
+        "2026-12-13T00:00:00Z"
+      ],
+      "parts": 5,
+      "redactions": {
+        "local_home": 387,
+        "wechat_id": 0,
+        "email": 7,
+        "github_token": 0,
+        "openai_token": 0,
+        "url_credential": 0,
+        "secret_query": 0
+      },
+      "outputs": [
+        {
+          "path": "C_complete_session_transcript.md",
+          "bytes": 1304942,
+          "sha256": "d3f3af4ecbf96980e4275cb6185d8d113b600c407ef003887413a769837966d0"
+        },
+        {
+          "path": "complete_parts/part_01.md",
+          "bytes": 271553,
+          "sha256": "6bc7397495df18a246cc2f5a90af4b2d2325a7b62e8969f7f2d73d8e0877aa49"
+        },
+        {
+          "path": "complete_parts/part_02.md",
+          "bytes": 274549,
+          "sha256": "94d6a5dab102ad5580e7347e12efcaa744ad9ea68e5a7a8fb0fb338137fb4f50"
+        },
+        {
+          "path": "complete_parts/part_03.md",
+          "bytes": 278832,
+          "sha256": "123caf13bbfefd085bd8eaeb8f5a80b9f56ca1bde933374187d1a30670840b21"
+        },
+        {
+          "path": "complete_parts/part_04.md",
+          "bytes": 225945,
+          "sha256": "50c997deb34dd9ce2dc73b08cfe35c3396d9aaa6e7bdff94c5208ce01e123064"
+        },
+        {
+          "path": "complete_parts/part_05.md",
+          "bytes": 252959,
+          "sha256": "7066c35fc4813a9ef7bbc33eaf03019f17a92a638f3954b008d121204c334b36"
+        }
+      ],
+      "limitations": [
+        "No system/developer prompts, internal reasoning, credentials or binary media.",
+        "Session-export administration tool logs from 13 December are excluded; their visible user/assistant messages remain.",
+        "Tool output truncation in the source remains; no missing output is invented.",
+        "Independent subagent activity/results are from this main session, not full child-session transcripts."
+      ]
+    }
+  },
+  "organization_privacy_followup": {
+    "date": "2026-12-14",
+    "note": "Recursive escaped-Windows-path screening found additional user paths in execution text. Source digests are retained; current output digests reflect these additional redactions.",
+    "changed_files": [
+      {
+        "path": "C_image_features_and_reviews_transcript.md",
+        "redactions": {
+          "home_path": 42
+        }
+      },
+      {
+        "path": "parts/C_image_features_and_reviews_part_04.md",
+        "redactions": {
+          "home_path": 3
+        }
+      },
+      {
+        "path": "parts/C_image_features_and_reviews_part_05.md",
+        "redactions": {
+          "home_path": 4
+        }
+      },
+      {
+        "path": "parts/C_image_features_and_reviews_part_01.md",
+        "redactions": {
+          "home_path": 1
+        }
+      },
+      {
+        "path": "parts/C_image_features_and_reviews_part_02.md",
+        "redactions": {
+          "home_path": 28
+        }
+      },
+      {
+        "path": "parts/C_image_features_and_reviews_part_03.md",
+        "redactions": {
+          "home_path": 6
+        }
+      }
+    ]
+  }
+}

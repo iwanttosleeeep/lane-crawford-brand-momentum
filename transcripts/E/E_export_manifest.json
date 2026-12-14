@@ -1,0 +1,19 @@
+{
+  "member": "E",
+  "source_pr": 27,
+  "source_commit": "7e7b87a70d24f7b73cc9c5bac3ef3f74b6a65af1",
+  "upstream_path": "transcripts/E/E_work_record.md",
+  "record_type": "curated_work_record",
+  "edits": "Filename only; original Markdown bytes retained.",
+  "limitations": [
+    "No original session timestamps, model manifest or raw execution evidence supplied.",
+    "Historical intermediate results and claims are preserved; current analytical outputs and audit resolutions are authoritative."
+  ],
+  "outputs": [
+    {
+      "path": "E_multimodal_forecasting_and_fixes_work_record.md",
+      "bytes": 17069,
+      "sha256": "281faedee30b1d7e5f7448ad27a607a88197cefe654593afdf24366e28fcc331"
+    }
+  ]
+}
