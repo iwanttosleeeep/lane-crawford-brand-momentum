@@ -1,0 +1,222 @@
+\documentclass[conference,a4paper]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,booktabs,amsmath,url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{newunicodechar}
+\newunicodechar{‡}{\ensuremath{\ddagger}}
+\renewcommand{\arraystretch}{1.08}
+
+\begin{document}
+
+\title{Do Official Instagram Images Help Forecast Brand Search Momentum? A Pretrained-Model Study for Lane Crawford Home \& Lifestyle}
+
+\author{\IEEEauthorblockN{CHEN Enqi (1155278000), GONG Xiyue (1155191618), LIU Lingwen (1155251388),\\ ZHANG Jingxuan (1155261505), ZHANG Yihui (1155272837)}
+\IEEEauthorblockA{Group 14, STAT6207 Applied Deep Learning, The Chinese University of Hong Kong}}
+
+\maketitle
+
+\begin{abstract}
+Lane Crawford's buyers choose which Home \& Lifestyle brands to feature and reorder using sales history, intuition and manual trend scouting. We ask whether public signals can forecast which brands gain or lose search momentum over the next three months, and whether pretrained vision models applied to brands' official Instagram images add to a forecast built from Google Trends alone. For 30 brands we collected 12,164 official posts and 60 months of worldwide Google Trends, extracted CLIP, YOLO and OCR features from 5,863 sampled images, and evaluated Ridge regression and a zero-shot Chronos forecaster on a held-out chronological test of 90 brand-months. A Trends-only Ridge reached a mean absolute error (MAE) of 0.204 and a pooled rank correlation of $+0.47$ with realised growth. Adding a CLIP embedding changed MAE by $+0.001$ (95\% brand-bootstrap interval $-0.004$ to $+0.006$); adding YOLO made it worse ($+0.036$). An exploratory composite momentum index correlated $-0.38$ with what followed and did not validate. We turn the Trends forecast into a watchlist and a dashboard for buyers.
+\end{abstract}
+
+\begin{IEEEkeywords}
+brand momentum, Google Trends, CLIP, YOLO, time-series forecasting, retail analytics
+\end{IEEEkeywords}
+
+\section{Introduction}
+Buyers at a department store decide months ahead which brands to back. Historical sales lag the decision, and manual monitoring of runways and trade shows does not scale to a portfolio of hundreds of brands. Public search interest is available monthly and has been used to ``nowcast'' consumer activity \cite{choi2012}. Brands' own Instagram accounts are another public signal, and pretrained vision models can turn their images into features without labelled data \cite{radford2021,yolo11}. The stakes are concrete: a deep reorder placed at the peak of a brand's popularity risks markdowns, and a rising brand noticed late is lost sales. A cheap, forward-looking signal would help buyers time these decisions.
+
+Lane Crawford asked whether Instagram images and Google Trends, processed with pretrained models, can quantify brand momentum. We frame this as two questions:
+\begin{enumerate}
+\item Can public search history forecast each brand's search growth over the next three months?
+\item Do features extracted from official Instagram images by pretrained models improve that forecast?
+\end{enumerate}
+Our answer to the first is a qualified yes; to the second, no demonstrated gain on our test. We make three contributions: (i) a leakage-controlled comparison of six pretrained models on the same held-out test; (ii) evidence that the most expensive component, image collection and processing, added no forecasting value here, so a lighter search-based system suffices; and (iii) a watchlist and dashboard whose monthly data refresh is estimated at US\$1--2 of incremental scraping usage.
+
+\section{Data Processing}
+\subsection{Brand selection}
+We ranked 407 Lane Crawford Home \& Lifestyle brands by Wikipedia pageviews, then kept brands that were on sale, had an official Instagram account and usable Google Trends data, with at most four brands per category. Jellycat and Stanley were included at Lane Crawford's request. Alcohol brands and Riedel were excluded because Instagram restricts those accounts. This purposive selection of 30 brands is not a random sample, so results do not generalise to the full catalogue. Four brands Lane Crawford does not carry (Owala, BAGGU, Our Place, Dusen Dusen) were scored separately and never entered training.
+
+\subsection{Instagram}
+We collected posts from the 30 official accounts with the Apify Instagram scraper, November 2024 to November 2026: 12,164 posts and 22,850 images. To bound compute and avoid over-weighting carousels, we sampled up to ten distinct posts per brand-month with a fixed seed, taking the first image of each post: 5,863 images across 750 brand-months (15 empty).
+
+\subsection{Google Trends}
+We downloaded monthly worldwide Trends for each brand (topic entity where available) from November 2021 to October 2026 (60 months). Each series is scaled 0--100 to its own peak over the full window, so values compare a brand with its own past, not brands with each other, and later peaks can affect earlier values. Hong Kong series were too sparse for the main analysis: 1,084 of 1,800 brand-months were zero.
+
+\subsection{Target and split}
+For brand $b$ at month-end origin $t$, with $G$ the Trends value,
+\begin{equation}
+y_{b,t}=\log\!\big(1+\bar G_{t+1..t+3}\big)-\log\!\big(1+\bar G_{t-2..t}\big),
+\end{equation}
+the log ratio of one plus the next three months' mean to one plus the last three months' mean.
+
+The split is by calendar origin. Training origins are January 2025 to February 2026 (14 months, 420 rows). March and April 2026 are purged, so no training outcome window overlaps a test outcome window. Test origins are May to July 2026 (90 rows), an 82/18 split. All models are evaluated on the same 90 rows, and no hyperparameter was tuned on them (Fig.~\ref{fig:split}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_split.pdf}
+\caption{Chronological split by forecast origin. Lower bar: the first test forecast, made at the end of May 2026, uses March--May search and predicts June--August.}
+\label{fig:split}
+\end{figure}
+
+\section{Data Analytics and Algorithms}
+\subsection{Pretrained feature extraction}
+Table~\ref{tab:models} lists the six pretrained models; none was fine-tuned. For images, CLIP ViT-B/32 \cite{radford2021} gives a 512-dimensional embedding plus eight predefined text--image similarity scores (for example ``product close-up'', ``gift packaging'', ``people using the product''); YOLO11n \cite{yolo11} counts the 80 COCO object classes; EasyOCR \cite{easyocr} summarises text on the image. Image features are averaged over each brand's sampled images in months $t-2..t$; missing months stay missing.
+
+\begin{table}[t]
+\caption{Pretrained models used (inference only)}
+\label{tab:models}
+\centering\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Data & Model & Output per brand-month\\
+\midrule
+Image & CLIP ViT-B/32 & 512-d embedding; 8 theme scores\\
+Image & YOLO11n (COCO) & Counts of 80 object classes\\
+Image & EasyOCR (English) & 6 text-on-image summaries\\
+Series & Chronos-T5-small & Zero-shot 3-month forecast\\
+Caption & DeBERTa-v3 zero-shot & 8 topic labels\\
+Caption & Qwen2.5-3B-Instruct & ``Announces something new?''\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Forecasting models}
+\emph{Trends-only Ridge.} Eight past-only predictors: the last three monthly values, 3- and 6-month rolling means and three one-month log changes. Ridge regression \cite{hoerl1970} suits a small panel with correlated lags.
+
+\emph{Image-feature models.} We add feature blocks in turn: CLIP embedding (reduced by PCA), CLIP theme scores plus a visual-change scalar, YOLO, then OCR, and an images-only model. Imputation, scaling and PCA are fitted inside every training fold. The Ridge penalty (and PCA size) is chosen by calendar-grouped, purged, expanding-window cross-validation on origins October 2025, December 2025 and February 2026, where each training origin $u$ satisfies $u+3\le v$ for validation origin $v$.
+
+\emph{Chronos.} Chronos-T5-small \cite{ansari2024} receives only each brand's own past Trends values, with greedy decoding and predictions clipped to 0--100; it uses no image features and no training.
+
+\emph{Baselines.} No change (predict 0), the training mean, growth continuation (repeat the last three-month change), and the same Ridge trained on a longer history.
+
+\emph{Evaluation.} MAE, Spearman rank correlation, and a brand-cluster bootstrap that resamples the 30 brands, each carrying its three test months, for 95\% intervals on MAE differences \cite{efron1993}.
+
+\subsection{Caption models and output checks}
+We checked model outputs before using them. The caption topic classifier \cite{he2021} agreed with an LLM reference on 25 of 50 posts and was dropped. For ``does this post announce something new?'', two independent LLM reviewers agreed on 55 of 60 posts ($\kappa=0.78$). On those 55, Qwen2.5 \cite{qwen2025} reached precision 0.70, below our preset 0.75, while a transparent keyword rule reached 0.77 (10/13; Wilson interval 0.50--0.92). These references are not human ground truth. No caption feature is a forecast predictor; the keyword rule's announcement share enters only the exploratory index below.
+
+For three brands (Aesop, Artemide, Jo Malone London), sudden, lasting level shifts in the Trends topic series did not appear in plain brand-name searches (Fig.~\ref{fig:shift}); a fresh download on 30 November 2026 reproduced each shift in the topic series only. We flag these readings (‡) rather than act on them.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_shift.pdf}
+\caption{Level-shift check. The Trends topic series used in the models (orange) jumps in late 2025; plain-name searches for the same brand (grey) do not.}
+\label{fig:shift}
+\end{figure}
+
+\subsection{Exploratory momentum index}
+To give buyers a single momentum score, we combined four standardised components with the first principal component, fitted on 89 training rows: search versus the same months last year, the Ridge forecast, change in posting volume and caption announcement share. PC1 explains 31.6\% of their variance. Its protocol was fixed after the forecasting test had been scored, so it is post-hoc.
+
+\section{Experimental Results}
+\subsection{Forecast accuracy}
+Fig.~\ref{fig:mae} shows test MAE. The Trends-only Ridge (0.204) beats the training mean (0.244) and growth continuation (0.404), and ranks brands in the right direction (monthly Spearman 0.22, 0.53, 0.57). Its MAE difference from predicting no change ($-0.026$, interval $-0.068$ to $+0.016$) is uncertain, so the clearer value of the forecast is in ranking rather than in size. The longer-history Ridge (0.189) is the only benchmark whose improvement over the Trends-only Ridge has an interval excluding zero ($-0.015$, $-0.029$ to $-0.001$). Chronos had a lower point MAE (0.192) without any training and also ranked brands correctly (monthly Spearman 0.18, 0.42, 0.62), but its MAE difference is uncertain ($-0.012$, $-0.067$ to $+0.047$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_mae.pdf}
+\caption{Test MAE on the same 90 brand-months. Blue: Trends-based forecasts; orange: models with image features; grey: simple baselines. The dotted line marks the Trends-only Ridge.}
+\label{fig:mae}
+\end{figure}
+
+\subsection{Do images help?}
+Table~\ref{tab:diff} gives the MAE change from adding image features to the Trends-only Ridge. CLIP changed MAE by $+0.001$, with an interval spanning zero. Adding YOLO raised MAE by 0.036, with a lower bound just above zero; these models selected the largest penalty and collapsed toward a constant prediction (prediction s.d. 0.025 against a target s.d. of 0.36). Images alone were worse than the training mean. A separate posting-activity sensitivity (post counts, video share, collaborations) also showed no improvement (MAE 0.204).
+
+\begin{table}[t]
+\caption{MAE change vs. Trends-only Ridge (brand bootstrap, 1,000 draws)}
+\label{tab:diff}
+\centering\footnotesize
+\begin{tabular}{@{}lrrc@{}}
+\toprule
+Model & $\Delta$MAE & 95\% interval & Excludes 0\\
+\midrule
++ CLIP embedding & $+0.001$ & $[-0.004,\,+0.006]$ & no\\
++ CLIP theme scores & $+0.018$ & $[-0.004,\,+0.043]$ & no\\
++ CLIP + YOLO & $+0.036$ & $[+0.00004,\,+0.076]$ & yes\\
++ CLIP + YOLO + OCR & $+0.036$ & $[+0.0003,\,+0.076]$ & yes\\
+Images only & $+0.043$ & $[+0.002,\,+0.087]$ & yes\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two plausible reasons, which we did not test, are that official accounts reflect each brand's marketing calendar rather than consumer demand, and that 420 training rows are too few to exploit them: cross-validation reduced the CLIP embedding to a single principal component and, once YOLO counts were added, chose the strongest penalty.
+
+\subsection{Momentum index}\label{sec:index}
+Fig.~\ref{fig:valid} compares the index with the forecast. On the pooled test, the Ridge forecast correlated $+0.47$ (0.19 to 0.67) with realised growth, the composite index $-0.38$ ($-0.63$ to $-0.09$), and search versus last year alone $-0.23$ ($-0.53$ to $+0.10$). Growth continuation, which simply extends recent change, had mean monthly Spearman $-0.45$. Part of this negative association is mechanical: continuation and the target share the current three-month level with opposite signs. The PCA also gave the forecast a negative loading. We therefore report a failed composite, not evidence that current momentum predicts decline.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_valid.pdf}
+\caption{Spearman correlation with realised growth by test month and pooled, with 95\% brand-bootstrap intervals. Only the forecast is consistently positive.}
+\label{fig:valid}
+\end{figure}
+
+\subsection{Uncertainty and new brands}
+Chronos's nominal 80\% intervals covered only 44 of 90 test outcomes, so we use their width only as a relative caution flag. For the four candidate brands, the Trends Ridge, trained only on the 30 portfolio brands, did not beat predicting no change on 12 backtest cases (Table~\ref{tab:new}), so we do not claim it can select new brands.
+
+\section{Business Value}
+\subsection{Watchlist}
+Because a single composite score failed (Section~\ref{sec:index}), the watchlist keeps two readings separate, at October 2026: search versus the same months last year, and the forecast for November 2026 to January 2027 (Fig.~\ref{fig:watch}). Splitting each at zero gives four groups: 4 brands \emph{Sustained} (above last year, forecast up), 11 \emph{Peak risk} (above, forecast down), 8 \emph{Rebound candidates} (below, forecast up) and 7 \emph{Cooling} (below, forecast down). Fortnum \& Mason is the clearest sustained case ($+0.80$ / $+0.46$) and Trudon the clearest peak risk ($+0.39$ / $-0.26$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_watch.pdf}
+\caption{October 2026 watchlist: search vs. last year against the Ridge forecast. ‡: unconfirmed topic shift; do not act on its group.}
+\label{fig:watch}
+\end{figure}
+
+Each group frames a question for buyers, to be answered with Lane Crawford's own sales and inventory data: a Peak-risk brand prompts a check of stock cover before a deep reorder; a Rebound candidate prompts watching sell-through before adding depth. Weak readings (‡, wide Chronos intervals, or disagreement with a seasonal model) are flagged.
+
+\subsection{Dashboard and content profiles}
+A static dashboard on GitHub Pages shows every brand on the two axes; selecting a brand shows its Trends history, forecast, cautions and CLIP theme profile relative to the portfolio. For example, Fortnum \& Mason's gift-packaging score is about two standard deviations above average. This describes how a brand presents itself and can inform in-store display. At group level (Fig.~\ref{fig:themes}) differences are modest: Sustained brands lean toward product groups and away from text graphics, Cooling brands toward gift packaging and away from lifestyle scenes. With 4 to 11 brands per group, these are descriptive profiles. One script rebuilds the dashboard from saved analytical outputs; data collection and model refits are run separately.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_themes.pdf}
+\caption{Mean CLIP theme score by watchlist group over each brand's last 12 months, in portfolio standard deviations.}
+\label{fig:themes}
+\end{figure}
+
+\subsection{Scouting and cost}
+Owala and BAGGU are searched more than a year ago ($+0.22$, $+0.18$; Table~\ref{tab:new}) while their closest carried comparisons, Stanley and Anya Hindmarch, are flat or mildly up. They are candidates for a scouting list, alongside range fit and terms.
+
+\begin{table}[t]
+\caption{Candidate brands not carried by Lane Crawford}
+\label{tab:new}
+\centering\footnotesize
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Brand & Compare with & Search vs. & Backtest & MAE if\\
+ & & last year & MAE & predict 0\\
+\midrule
+Owala & Stanley & $+0.22$ & 0.264 & 0.264\\
+BAGGU & Anya Hindmarch & $+0.18$ & 0.149 & 0.075\\
+Our Place & Noritake & $+0.01$ & 0.122 & 0.074\\
+Dusen Dusen & Frette & $-0.15$ & 0.208 & 0.211\\
+\bottomrule
+\end{tabular}
+
+\smallskip\parbox{\columnwidth}{\scriptsize Backtest: rolling Trends Ridge fits on the 30 portfolio brands, origins May--July 2026 (3 cases per brand).}
+\end{table} Collecting two years of posts for 30 brands cost about US\$31 including test runs; a monthly refresh is roughly 500 posts, an estimated US\$1--2 of incremental scraping usage, excluding subscription, compute and staff time.
+
+\section{Conclusion}
+Public search history, with a regularised linear model or a zero-shot pretrained forecaster, ranks Lane Crawford brands' next-quarter search growth in the right direction. Pretrained vision features from official Instagram images showed no demonstrated gain, and a single composite momentum score did not validate. Both negative results are informative for Lane Crawford: within this test, a costly image pipeline added no forecasting value, and a single score would have misranked brands. We propose, as an application not yet tested against sales, a monthly watchlist that pairs current search with forecast direction, flags weak readings, and gives buyers a common starting point for reorder and scouting discussions.
+
+\emph{Limitations.} The outcome is search, not sales; data are worldwide, not Hong Kong; the test covers three adjacent summer origins whose outcome windows overlap and does not validate holiday performance; the brands are a purposive sample; and Instagram data cover only what brands post. The watchlist reading, seasonal flag and keyword rule were chosen after results were known and are labelled post-hoc.
+
+\emph{Next steps.} Test the forecast against Lane Crawford's sell-through by brand, add consumer-generated content, and evaluate over a holiday season.
+
+\emph{AI assistance.} We used AI assistants (Claude, ChatGPT/Codex, OpenCode) for coding, review and drafting; every reported number comes from our saved outputs, and each component was reviewed by another member. Code and outputs: \url{https://github.com/iwanttosleeeep/lane-crawford-brand-momentum}.
+
+\begin{thebibliography}{9}\footnotesize
+\bibitem{choi2012} H. Choi and H. Varian, ``Predicting the present with Google Trends,'' \emph{Economic Record}, vol. 88, pp. 2--9, 2012.
+\bibitem{radford2021} A. Radford \emph{et al.}, ``Learning transferable visual models from natural language supervision,'' in \emph{Proc. ICML}, 2021.
+\bibitem{yolo11} G. Jocher and J. Qiu, ``Ultralytics YOLO11,'' 2024. [Online]. Available: \url{https://github.com/ultralytics/ultralytics}
+\bibitem{easyocr} JaidedAI, ``EasyOCR,'' 2020. [Online]. Available: \url{https://github.com/JaidedAI/EasyOCR}
+\bibitem{ansari2024} A. F. Ansari \emph{et al.}, ``Chronos: Learning the language of time series,'' \emph{Trans. Mach. Learn. Res.}, 2024.
+\bibitem{he2021} P. He, J. Gao and W. Chen, ``DeBERTaV3: Improving DeBERTa using ELECTRA-style pre-training with gradient-disentangled embedding sharing,'' in \emph{Proc. ICLR}, 2023.
+\bibitem{qwen2025} Qwen Team, ``Qwen2.5 technical report,'' arXiv:2412.15115, 2024.
+\bibitem{hoerl1970} A. E. Hoerl and R. W. Kennard, ``Ridge regression: Biased estimation for nonorthogonal problems,'' \emph{Technometrics}, vol. 12, no. 1, pp. 55--67, 1970.
+\bibitem{efron1993} B. Efron and R. J. Tibshirani, \emph{An Introduction to the Bootstrap}. New York: Chapman \& Hall, 1993.
+\end{thebibliography}
+
+\end{document}
