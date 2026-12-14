@@ -1,0 +1,174 @@
+{
+  "export_date": "2026-12-14",
+  "cutoff_utc": "2026-12-14T09:00:00Z",
+  "base_main": "cc32b2513919988e4a15041c191b92ec7796d91e",
+  "sessions": [
+    {
+      "session_id": "01a21bb8-8366-7970-aa37-fdfb49254071",
+      "sources": [
+        {
+          "filename": "rollout-2026-11-27T14-36-46-01a21bb8-8366-7970-aa37-fdfb49254071.jsonl.zst",
+          "bytes": 886167,
+          "sha256": "77f84ebc4298cd7e72200b15e977a9ba9adf194540f8727819b91b2cbcb3f2ae"
+        },
+        {
+          "filename": "rollout-2026-11-28T11-14-02-01a21bb8-8366-7970-aa37-fdfb49254071_01a22025-444d-73f2-b94e-2426096b22c5.jsonl",
+          "bytes": 13587514,
+          "sha256": "040af914f8149680fb658c45538589401bad03775b34d9db8f97be8b8106a3b4"
+        }
+      ],
+      "messages": 89,
+      "roles": {
+        "user": 18,
+        "assistant": 71
+      },
+      "activity_count": 399,
+      "first_message": "2026-11-27T06:36:51.488Z",
+      "last_message": "2026-12-01T04:47:38.744Z",
+      "omitted_event_types": {
+        "Reasoning": 342,
+        "ContextCompaction": 1
+      },
+      "outputs": [
+        {
+          "path": "A_project_work.md",
+          "bytes": 52913,
+          "sha256": "4ee72257c4f438c8fec9d083b55957c29b27da75fc8062676f0eb17f67744ff3"
+        },
+        {
+          "path": "A_project_work_execution_ledger.jsonl",
+          "bytes": 200475,
+          "sha256": "798be9e6ea02d12e6b26268f287a0546b3f7ed235415d54f4c963925ccc1fe0f"
+        }
+      ]
+    },
+    {
+      "session_id": "01a23818-f674-7630-a1bb-044f158b77ca",
+      "sources": [
+        {
+          "filename": "rollout-2026-12-03T02-51-29-01a23818-f674-7630-a1bb-044f158b77ca.jsonl",
+          "bytes": 16233958,
+          "sha256": "9631944bb201c57c8cec7f9203ec64c5727a5d40ef9a733d337087c9e481194c"
+        }
+      ],
+      "messages": 37,
+      "roles": {
+        "user": 6,
+        "assistant": 31
+      },
+      "activity_count": 213,
+      "first_message": "2026-12-02T18:51:50.520Z",
+      "last_message": "2026-12-04T03:39:24.670Z",
+      "omitted_event_types": {
+        "Reasoning": 111,
+        "ContextCompaction": 2
+      },
+      "outputs": [
+        {
+          "path": "A_audit_and_release.md",
+          "bytes": 20596,
+          "sha256": "209b5139e51f236b7aab33661f529f65f74faaa4a32a30d2b9b3cff0c6d25261"
+        },
+        {
+          "path": "A_audit_and_release_execution_ledger.jsonl",
+          "bytes": 275222,
+          "sha256": "31737d6517102e768e19c2076ecaa4bf4528aae20930525414f22951d3342840"
+        }
+      ]
+    },
+    {
+      "session_id": "ses_e07577ad8ffeJpzfEfVGdusg1b",
+      "source_title": "Final project brand selection from ranking",
+      "sources": [
+        {
+          "filename": "Final project brand selection from ranking.json",
+          "bytes": 1683477,
+          "sha256": "60b022ac4a71f74b370c37fc38ab70f90abcb75d899b3186a843017e5871032f"
+        }
+      ],
+      "messages": 10,
+      "roles": {
+        "user": 5,
+        "assistant": 5
+      },
+      "activity_count": 156,
+      "first_message": "2026-11-20T11:12:36.171000Z",
+      "last_message": "2026-11-20T13:10:03.228000Z",
+      "omitted_part_types": {
+        "step-start": 125,
+        "reasoning": 116,
+        "step-finish": 120,
+        "patch": 7,
+        "compaction": 1
+      },
+      "outputs": [
+        {
+          "path": "A_brand_selection.md",
+          "bytes": 17063,
+          "sha256": "e68bca544c288dca5c654173b15762e752bb5de57026741b1bf78506d5c7b02b"
+        },
+        {
+          "path": "A_brand_selection_execution_ledger.jsonl",
+          "bytes": 94810,
+          "sha256": "bc8f8b7c1d811999d5d01ae6781e892c9ecc82d5d77f4c4d2709e046dd76c374"
+        }
+      ]
+    },
+    {
+      "session_id": "ses_e0301c929ffeILTowqy6OgUT6j",
+      "source_title": "Fetching brand data via Google Trends with pytrends",
+      "sources": [
+        {
+          "filename": "Fetching brand data via Google Trends.json",
+          "bytes": 1849796,
+          "sha256": "012f965561689fff0f754b73371267703baf4c26391ed68f5ff3d991427140f2"
+        }
+      ],
+      "messages": 17,
+      "roles": {
+        "user": 5,
+        "assistant": 12
+      },
+      "activity_count": 113,
+      "first_message": "2026-11-21T07:24:41.063000Z",
+      "last_message": "2026-11-22T08:50:25.058000Z",
+      "omitted_part_types": {
+        "step-start": 99,
+        "step-finish": 99,
+        "reasoning": 94,
+        "patch": 21,
+        "compaction": 1
+      },
+      "outputs": [
+        {
+          "path": "A_trends_collection.md",
+          "bytes": 23831,
+          "sha256": "6aa99f05fc824f95dbb4ed58e8b254343801ce0237ea571635363ed6d57c4058"
+        },
+        {
+          "path": "A_trends_collection_execution_ledger.jsonl",
+          "bytes": 70873,
+          "sha256": "a3128cd17b63beec1afa1b38b083f8f187bc209af67b82a4e23fcd559953fbb3"
+        }
+      ]
+    }
+  ],
+  "redactions": {
+    "local_home": 240,
+    "windows_home": 0,
+    "email": 5,
+    "credential": 0,
+    "private_url": 0,
+    "media_url": 0,
+    "url_secret": 0
+  },
+  "limitations": [
+    "Four locally available final-project sessions (two Codex, two OpenCode) are exported; other apps/chats and child sessions are not claimed complete.",
+    "Earlier Assignment 4 transcripts are excluded; the first selected session contains project migration/provenance context.",
+    "Execution ledgers retain available command text/status but omit raw results and MCP arguments for privacy. They are not complete execution transcripts.",
+    "Source logs may already omit or compact history; excluded reasoning/context is not reconstructed.",
+    "The live session is exported only before the cutoff, excluding current upload administration.",
+    "Historical results, errors and outdated wording remain historical; current repository outputs and audit resolutions are authoritative."
+  ],
+  "formatting": "Markdown trailing whitespace and final blank lines normalized; message prose otherwise retained apart from stated redactions."
+}
