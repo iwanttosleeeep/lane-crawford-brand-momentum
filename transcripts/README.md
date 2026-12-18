@@ -1,12 +1,13 @@
-# Project session archive — A, B, C and E
+# Project session archive — A, B, C, D and E
 
-A voluntary, public provenance archive. Open the member's README first; it explains which records are conversations, execution evidence or curated summaries. Submission of transcripts/conversation links is not a compulsory final-project requirement under the owner's clarification.
+A voluntary, public provenance archive. Open the member's README first; it explains which records are conversations, execution evidence or curated summaries. The Blackboard submission uses one selected record per member.
 
 | Member | Main purpose | Start here | Record type |
 | --- | --- | --- | --- |
 | A | Brand selection, Trends collection, project work, audit and release | [A/README.md](A/README.md) | Four source-derived conversations; execution metadata ledgers with raw results omitted. |
 | B | Trends targets/baselines, Chronos/HK/CUSUM extension and C review | [B/README.md](B/README.md) | Sanitized OpenCode session JSON with tool results/statuses, plus readable conversation. |
 | C | CLIP/YOLO image features, handoffs and reviews of D/E/A | [C/README.md](C/README.md) | Selected conversation/execution transcript, five previews and text-only views. |
+| D | OCR, monthly image integration and Instagram activity | [D/README.md](D/README.md) | Reconstructed Claude Code work record based on PR #5. Original session unavailable. |
 | E | Multimodal forecasting, evaluation and review fixes | [E/README.md](E/README.md) | Curated work record; original raw session not supplied. |
 
 ## File naming
@@ -29,6 +30,6 @@ The current B public derivative removes personal home paths/email occurrences, r
 
 These records preserve historical plans, intermediate results and errors. They do not replace current code, frozen outputs, review findings or `AUDIT_RESOLUTION.md`. A transcript's assertion is not independent proof of execution or correctness. No analytical files are modified by this organization.
 
-[Transcript check and resolution notes](SESSION_TRANSCRIPT_REVIEW.md) record the initial review and this follow-up. Run `python transcripts/tools/verify_session_archive.py` to check current manifests, import integrity, targeted privacy screening, navigation and analytical preservation. The scanner has stated pattern limits and is not a universal privacy certification.
+[Transcript check and resolution notes](SESSION_TRANSCRIPT_REVIEW.md) record the initial review and this follow-up. Run `python transcripts/tools/verify_session_archive.py` to check the original A/B/C/E manifests, import integrity, targeted privacy screening, navigation and analytical preservation. The scanner has stated pattern limits and is not a universal privacy certification.
 
 This consolidated change includes the transcript-only contents supplied in PRs #26 (C), #27 (E) and #29 (A), with standardized filenames. Review the consolidated #29 version rather than separately merging the old C/E file layouts, which would reintroduce duplicate filenames. Their original branch commits are retained as source evidence in the manifests.
