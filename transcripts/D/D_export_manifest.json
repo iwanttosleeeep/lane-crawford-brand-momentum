@@ -1,0 +1,12 @@
+{
+  "source_commit": "7345bc97ee0f68269bbdc20fdea1050b9ab6d8c5",
+  "source_pr": 5,
+  "record_type": "Member-supplied reconstruction, original Claude Code export unavailable",
+  "outputs": [
+    {
+      "path": "D_ocr_and_monthly_features_work_record.md",
+      "bytes": 3220,
+      "sha256": "557848e8a1c8a4ca795958d3c8773ea7a48d69d7e3a38a8ac3e781b488723abc"
+    }
+  ]
+}
